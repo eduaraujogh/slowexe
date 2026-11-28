@@ -30,6 +30,13 @@ RedirectMatch 404 ^/\.git(/|$)
   # quando alguem pede /) nao entra em laco.
   RewriteCond %{THE_REQUEST} \s/index\.html[\s?#] [NC]
   RewriteRule ^index\.html$ https://slowexe.com/ [R=301,L]
+  # paginas tiradas do ar em 28/11/2026: tinham conteudo inventado (dois
+  # modelos internos dos scripts de build e o rascunho do case Gedisa).
+  # Quem chega por link antigo ou pelo Google cai na pagina certa, num salto
+  # so e de qualquer host. A regra vale mesmo se o arquivo ainda existir no
+  # servidor: o mod_rewrite responde antes de o Apache servir o arquivo.
+  RewriteRule ^(projeto|projeto-gedisa)\.html$ https://slowexe.com/projetos.html [R=301,L]
+  RewriteRule ^blog-post\.html$ https://slowexe.com/blog.html [R=301,L]
   RewriteCond %{HTTPS} !=on
   RewriteRule ^(.*)$ https://slowexe.com/$1 [R=301,L]
   RewriteCond %{HTTP_HOST} ^www\.slowexe\.com$ [NC]

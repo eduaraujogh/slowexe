@@ -36,10 +36,11 @@ via `data-pt`/`data-en`). Publicado no GitHub Pages.
 | `servicos.html` | hub de todos os serviços |
 | `servico-branding.html`, `servico-rebranding.html` | páginas de serviço |
 | `projetos.html` | índice de cases |
-| `projeto.html` | **template**, tem `noindex`. Não editar como página |
+| `projeto.html` | **template**, tem `noindex`. Não editar como página. Fora do ar: 301 para `projetos.html` |
 | `projeto-*.html` | **gerados**. Não editar: mexer em `CASES` no `tools/build-cases.py` |
 | `blog.html` | índice do blog |
-| `blog-post.html` | **template**, tem `noindex` |
+| `blog-post.html` | **template**, tem `noindex`. Fora do ar: 301 para `blog.html` |
+| `projeto-gedisa.html` | rascunho com dado provisório. Fora do ar: 301 para `projetos.html`; o build não gera mais |
 | `blog-*.html` | **gerados**. Mexer em `POSTS` no `tools/build-blog.py` |
 | `contato.html` | contato + modal de agendamento |
 

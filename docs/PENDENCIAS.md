@@ -5,6 +5,26 @@ Marcar aqui quando resolver.
 
 ---
 
+## 0. Apagar do repositório as 3 páginas com conteúdo inventado
+
+**Estado em 28/11/2026:** fora do ar em slowexe.com. `projeto.html`,
+`blog-post.html` e `projeto-gedisa.html` redirecionam com 301 no `.htaccess`
+(as duas de case para `projetos.html`, a de post para `blog.html`), nenhum link
+do site aponta para elas e o `build-case-web.py` parou de gerar a da Gedisa.
+
+**O que falta:** tirar os arquivos do repositório. Enquanto eles existirem, a
+cópia do GitHub Pages (eduaraujogh.github.io/slowexe) ainda os serve, com
+noindex, porque o Pages ignora o `.htaccess`.
+
+- `projeto-gedisa.html`: apagar. Nada no build depende dele.
+- `projeto.html` e `blog-post.html`: são os moldes do `build-cases.py`, do
+  `build-blog.py` e do `build-legal.py`. Apagar quebra o build. Mover para
+  `tools/modelos/` (o `.htaccess` já bloqueia `tools/`), apontar `TPL` e
+  `SHELL` dos três scripts para lá e esvaziar `TEMPLATES` e `RASCUNHOS` no
+  `siteconfig.py`. Aí o `robots.txt` deixa de listar os três no próximo build.
+
+---
+
 ## 1. ~~O formulário de contato não envia nada~~ — resolvido no código, **entrega
 não comprovada**
 

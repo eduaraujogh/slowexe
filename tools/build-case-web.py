@@ -225,7 +225,14 @@ GEDISA = dict(
     ],
 )
 
-CASES = [GEDISA]
+# Fora do ar desde 28/11/2026: o rascunho da Gedisa tinha ano, prazo,
+# resultados e depoimento provisorios ([FICTICIO]) e nao pode ser servido.
+# O endereco projeto-gedisa.html redireciona com 301 pra projetos.html
+# (.htaccess). Os dados ficam aqui so pra quando o conteudo real chegar:
+# trocar o que esta marcado [FICTICIO], voltar com GEDISA pra lista, tirar
+# o slug de RASCUNHOS no siteconfig.py se ja estiver fechado, tirar a regra
+# do .htaccess e rodar o build.
+CASES = []
 
 
 # ---------------------------------------------------------------------------

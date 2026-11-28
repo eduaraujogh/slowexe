@@ -32,6 +32,7 @@ Os motivos reais:
 | H1 e hierarquia | um H1 por página, nenhum título pulando nível (`build-titulos.py`; o `check.py` barra regressão) |
 | Texto alternativo | todas as imagens de portfólio. Ficam vazias, de propósito, as fotos ao lado do nome da pessoa (o leitor de tela leria o nome duas vezes) |
 | Dados estruturados | Organization, WebSite, Service, CreativeWork, BlogPosting, ContactPage e BreadcrumbList nas 22 páginas, mais a política de privacidade |
+| Páginas tiradas do ar | desde 28/11/2026, `projeto.html` e `projeto-gedisa.html` redirecionam com 301 para `projetos.html`, e `blog-post.html` para `blog.html` (`.htaccess`). Tinham conteúdo inventado. Nenhum link do site aponta para elas |
 | Links internos | case leva ao serviço; artigo leva ao serviço e aos projetos; home com um endereço só (`./`, e `/index.html` redireciona com 301) |
 | Links quebrados | zero, inclusive âncoras (`#d-uiux` etc.) |
 | Imagens | WebP, a maior com 241 KB. As 5 do topo da home têm versões de 520 e 760 px (`assets/resp/`) |
