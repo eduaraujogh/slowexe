@@ -1,1664 +1,426 @@
-<!DOCTYPE html>
-<html lang="pt" data-lang="pt">
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Slowexe | Estúdio de design e tecnologia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/site.css" />
-<style>
-/* ============ HERO ============ */
-  /* HERO CLARO. O header e fixo, escuro e com texto branco: sobre fundo
-     branco ele precisa de fundo solido desde o topo, senao o menu some.
-     Por isso header.no-topo abaixo. */
-  .hero{
-    position:relative;overflow:hidden;
-    background:var(--surface);
-    padding-top:calc(var(--header-h) + 64px);padding-bottom:96px;
-  }
-/* 3 palavras numa linha so: sem max-width em ch, senao quebra */
-  .headline{
-    font-family:"Bricolage Grotesque";font-weight:800;
-    font-size:clamp(44px,8.6vw,112px);line-height:1;letter-spacing:-.035em;
-    margin:0 auto;max-width:none;white-space:nowrap;
-    color:var(--text-on-light);
-  }
-/* o subtitulo saiu do hero. Sem ele os botoes encostavam no baralho, entao o
-   respiro que era do paragrafo passa a ser margem do proprio bloco de botoes. */
-.hero-inner .hero-cta{margin-top:76px}
-@media(max-width:760px){.hero-inner .hero-cta{margin-top:44px}}
-/* ============ HERO: BARALHO DE PROJETOS ============ */
-  /* Escala e deslocamento vem do JS, em 2D. Ja foi feito com perspective +
-     translateZ, que e mais elegante, mas o Safari do iOS achata
-     transform-style:preserve-3d quando um ancestral tem overflow diferente de
-     visible, e o .hero tem overflow:hidden. No celular de verdade o Z era
-     ignorado e os cards saiam todos do mesmo tamanho. */
-  .hero-deck{
-    position:relative;z-index:2;
-    margin:clamp(30px,4.4vw,62px) auto 0;
-    height:clamp(340px,37vw,506px);
-  }
-.deck-word{
-    position:absolute;left:50%;top:50%;
-    transform:translate(-50%,-50%);
-    font-family:"Bricolage Grotesque";font-weight:800;
-    font-size:clamp(96px,20vw,300px);line-height:1;letter-spacing:-.05em;
-    color:rgba(10,11,13,.055);
-    white-space:nowrap;pointer-events:none;user-select:none;
-  }
-/* grid com place-items:center empilha todos os cards na mesma celula, ja
-     centrados nos dois eixos. Com position:absolute daria pra centralizar so
-     na horizontal: a altura vem do aspect-ratio e nao da pra usar na margem. */
-  .deck{position:absolute;inset:0;display:grid;place-items:center}
-.deck-card{
-    grid-area:1/1;
-    /* minimo 168: o baralho ocupa 2.14x a largura do card, entao com 196
-       ele daria 419px e vazaria os 375 do celular */
-    width:clamp(168px,26vw,362px);aspect-ratio:3/4;
-    transform-origin:50% 50%;
-    border-radius:22px;overflow:hidden;
-    background:#efeeec;
-    box-shadow:0 18px 46px rgba(10,11,13,.16);
-    /* .9s de movimento. O INTERVALO no JS e maior que isso de proposito:
-       sem um respiro entre as trocas o baralho vira agitacao. */
-    transition:transform .9s cubic-bezier(.22,1,.36,1),
-               opacity .9s cubic-bezier(.22,1,.36,1),
-               box-shadow .4s;
-    will-change:transform;
-  }
-.deck-card.is-front{box-shadow:0 30px 70px rgba(10,11,13,.26)}
-.deck-card img{width:100%;height:100%;object-fit:cover;display:block}
-/* o baralho e vitrine, nao controle: nao reage ao mouse */
-  .hero-deck{pointer-events:none}
-@media(prefers-reduced-motion:reduce){
-    .deck-card{transition:none}
-  }
-/* no hero claro o ghost inverte: borda clara e texto escuro (btn-ghost-d do design system) */
-  .hero .btn-ghost{background:transparent;color:var(--text-on-light);border-color:#d8d4cd}
-.hero .btn-ghost:hover{background:transparent;color:var(--primary);border-color:var(--primary)}
-/* Legenda dentro do card, no rodape, aparecendo no hover.
-     O degrade e o fundo do proprio elemento: a capa de cada case tem cor e
-     brilho muito diferentes (a do Fense e quase branca, a do Duo e preta),
-     entao texto solto por cima nao teria contraste garantido. Com o degrade
-     chegando a 90% de preto embaixo, o branco fica em 14:1 ate sobre uma
-     imagem toda branca. */
-  .scard-foot{
-    position:absolute;left:0;right:0;bottom:0;z-index:2;
-    display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
-    padding:110px 30px 26px;flex-wrap:wrap;
-    color:#fff;
-    background:linear-gradient(to top,
-      rgba(10,11,13,.9) 0%, rgba(10,11,13,.62) 42%, rgba(10,11,13,0) 100%);
-    opacity:0;transform:translateY(12px);
-    transition:opacity .45s cubic-bezier(.22,1,.36,1),
-               transform .45s cubic-bezier(.22,1,.36,1);
-  }
-.scard-meta{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.scard-name{font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(22px,2.4vw,32px);
-    letter-spacing:-.02em;margin:0;color:#fff}
-.scard-date{font-size:15px;color:rgba(255,255,255,.78);font-weight:500}
-.scard-link{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;
-    text-decoration:underline;text-underline-offset:4px;color:#fff}
-/* so revela no hover onde existe hover; no toque fica sempre visivel */
-  @media(hover:hover){
-    .scard:hover .scard-foot,.scard:focus-visible .scard-foot{opacity:1;transform:none}
-  }
-@media(hover:none){
-    .scard-foot{opacity:1;transform:none}
-  }
-@media(prefers-reduced-motion:reduce){
-    .scard-foot{transition:none}
-  }
-@media(max-width:760px){
-    .scard{top:78px}
-    .scard-media{aspect-ratio:3/2}
-    .scard-foot{padding:80px 20px 20px}
-  }
-.tcard{position:sticky;top:calc(var(--cardtop,300px) + var(--i,0)*30px);border-radius:26px;padding:38px 40px 32px;
-    margin-bottom:24px;min-height:240px;display:flex;flex-direction:column;z-index:2;
-    transform:rotate(var(--r,0deg));
-    transition:transform .45s cubic-bezier(.34,1.45,.6,1), box-shadow .4s ease;
-    box-shadow:0 26px 60px rgba(0,0,0,.14)}
-@media(max-width:600px){
-    .tcard{padding:32px 26px;min-height:0}
-    .fb-title{top:80px}
-  }
-/* hero cards: interactive polish */
-  .card-photo .cp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.card-photo:hover .cp-img{transform:scale(1.08)}
-.card-photo::after{z-index:1}
-.card-photo .photo-pill,.card-photo .avatars{z-index:2}
-.avatars img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin-left:-12px;object-fit:cover;background:#cfcfcf;transition:transform .4s cubic-bezier(.34,1.4,.64,1),margin .4s ease}
-.avatars img:first-child{margin-left:0}
-.card-photo:hover .avatars img{margin-left:-4px}
-.card-photo:hover .avatars img:nth-child(2){transform:translateY(-6px)}
-.card-photo:hover .avatars img:nth-child(1),.card-photo:hover .avatars img:nth-child(3){transform:translateY(-3px)}
-.cards .card{will-change:transform;cursor:default}
-.card-stat .num,.card-globe .num{font-variant-numeric:tabular-nums}
-.globe-img{animation:globespin 42s linear infinite;transform-origin:50% 50%}
-.card-globe:hover .globe-img{animation-duration:14s}
-@keyframes globespin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.globe-img{animation:none}}
-/* secao some enquanto nao houver depoimento real assinado */
-.feedback[hidden]{display:none}
-/* monograma no lugar do rosto enquanto nao houver foto real de quem assina */
-.tcard-author .dp-mono{width:52px;height:52px;border-radius:50%;flex:none;display:flex;
-  align-items:center;justify-content:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;
-  font-weight:700;font-size:21px;letter-spacing:-.01em;background:rgba(255,255,255,.16);color:#fff}
-.tcard.light .dp-mono{background:#F1EEE9;color:#0A0B0D}
-</style>
-<style>
-.bpost-img{display:grid;place-items:center}
-.bh-cat{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;color:#fff;opacity:.95}
-.bpost-av{width:40px;height:40px;border-radius:50%;flex:0 0 auto;object-fit:cover;background:#ece9e4}
-</style>
-<style id="mnav-css">/* extraido pra assets/site.css */</style>
-<link rel="icon" href="favicon.ico?v=e4d9f9e5" sizes="any" />
-<link rel="icon" href="favicon.svg?v=5b05566a" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=a4455b7d" />
-<link rel="manifest" href="site.webmanifest?v=18bbb8bd" />
-<meta name="theme-color" content="#0A0B0D" />
-<meta name="description" content="A Slowexe é um estúdio de design e tecnologia. Unimos estratégia, identidade, desenvolvimento e experiência digital para construir marcas e produtos." />
-<link rel="canonical" href="https://slowexe.com/" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Slowexe" />
-<meta property="og:locale" content="pt_BR" />
-<meta property="og:locale:alternate" content="en_US" />
-<meta property="og:title" content="Slowexe | Estúdio de design e tecnologia" />
-<meta property="og:description" content="A Slowexe é um estúdio de design e tecnologia. Unimos estratégia, identidade, desenvolvimento e experiência digital para construir marcas e produtos." />
-<meta property="og:url" content="https://slowexe.com/" />
-<meta property="og:image" content="https://slowexe.com/assets/icons/og-image.png?v=bffc5f53" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Slowexe" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Slowexe | Estúdio de design e tecnologia" />
-<meta name="twitter:description" content="A Slowexe é um estúdio de design e tecnologia. Unimos estratégia, identidade, desenvolvimento e experiência digital para construir marcas e produtos." />
-<meta name="twitter:image" content="https://slowexe.com/assets/icons/og-image.png?v=bffc5f53" />
-<style id="header-glass">
-/* ---- tema claro: para hero branco ou creme ---- */
-  header,.ct-page header{
-    background:rgba(255,255,255,.82);
-    backdrop-filter:blur(20px) saturate(150%);
-    -webkit-backdrop-filter:blur(20px) saturate(150%);
-    border-bottom:1px solid rgba(10,11,13,.07);
-  }
-header.scrolled,.ct-page header.scrolled{
-    background:rgba(255,255,255,.9);
-    backdrop-filter:blur(24px) saturate(160%);
-    -webkit-backdrop-filter:blur(24px) saturate(160%);
-    border-bottom-color:rgba(10,11,13,.1);
-  }
-header .logo{color:#0A0B0D}
-header .nav-links a{color:#3a3f47}
-header .nav-links a:hover{color:#0A0B0D;background:rgba(10,11,13,.06)}
-header .lang-toggle{border-color:rgba(10,11,13,.12);background:rgba(10,11,13,.04)}
-header .lang-toggle button{color:#6b7078}
-header .bell{border-color:rgba(10,11,13,.12);background:rgba(10,11,13,.04)}
-header .bell:hover{background:rgba(10,11,13,.08)}
-header .bell svg{stroke:#3a3f47}
-header .menu-toggle{border-color:rgba(10,11,13,.12)}
-header .menu-toggle svg{stroke:#0A0B0D}
-@supports not (backdrop-filter: blur(1px)){
-    header,header.scrolled,.ct-page header{background:rgba(255,255,255,.97)}
-  }
-</style>
-<style id="arrow-slide">/* extraido pra assets/site.css */</style>
-<style id="foot-priv-css">/* extraido pra assets/site.css */</style>
-<style id="mobile-fixes">
-  /* ============ AJUSTES DE MOBILE ============ */
-  @media(max-width:760px){
-    /* --- respiro proporcional a tela, nao ao desktop ---
-       eram 96 a 140px por secao, somando 2.024px de vazio */
-    .about,.works,.projects,.solutions,.feedback,.blog{
-      padding-top:64px;padding-bottom:64px;
-    }
-    .hero{padding-top:calc(var(--header-h) + 40px);padding-bottom:56px}
-    .cta{padding-top:64px}
-    .foot{padding-top:56px}
-
-    /* --- cards com a altura do proprio conteudo --- */
-    .sol-card{min-height:0;padding:22px 20px}
-
-    /* --- depoimentos: MANTEM o baralho empilhado, so dimensionado ---
-       O titulo sai do sticky pra nao comer 244px de tela, e os cards
-       grudam logo abaixo do header. O deslocamento entre eles cai de 30
-       pra 10px e o giro pra 45%, senao em 390px viram uma pilha confusa. */
-    .fb-title{position:static;top:auto;margin-bottom:20px}
-    .tcard{
-      position:sticky;
-      top:calc(var(--header-h) + 12px + var(--i,0) * 10px);
-      padding:26px 22px;
-      transform:rotate(calc(var(--r,0deg) * .45));
-      box-shadow:0 18px 44px rgba(0,0,0,.16);
-    }
-
-    /* --- fitas do CTA: duas faixas, nao uma em cima da outra ---
-       As duas nasciam em top:50px e, com giro de 5 graus numa largura de
-       390px, se cobriam no meio. Agora sao duas faixas separadas, com giro
-       menor, mantendo a leitura em X do desktop. */
-    .ribbons{height:214px}
-    .ribbon{padding:14px 0}
-    .ribbon.r1{top:14px;transform:rotate(-3.2deg)}
-    .ribbon.r2{top:112px;transform:rotate(3.2deg)}
-    .ribbon-item{font-size:19px;gap:14px}
-    .ribbon-item svg{width:16px;height:16px}
-
-    /* --- alvo de toque de 44px, o minimo confortavel --- */
-    .foot-col .flink,.foot-cols a{min-height:44px;display:flex;align-items:center}
-    .foot-social a{min-width:44px;min-height:44px}
-
-    /* --- rodape em duas colunas ---
-       Eram tres colunas iguais tambem no celular, 109px cada em 375px de
-       tela: "Por que a Slowexe" saia cortado no meio da palavra. */
-    .foot-cols{grid-template-columns:repeat(2,1fr);gap:24px 20px}
-
-    /* --- texto miudo demais --- */
-    .promo-tag,.promo-tag span{font-size:12px}
-
-    /* ============ PAGINAS INTERNAS ============
-       Medido em 375x812 nas 21 paginas. O bloco acima foi calibrado nas
-       classes da home, entao nada dele alcanca .svc-, .px-, .pc-, .blog-,
-       .art- ou .leg-: essas secoes continuavam com a medida do desktop.
-       A pior era servicos.html, com 20,4 telas de rolagem, das quais 1.344px
-       eram so o padding dos 8 blocos .svc-detail. */
-
-    /* --- respiro de secao: era 84 a 124px --- */
-    .svc-menu,.svc-alltype,.svc-detail,
-    .svc-sec,.svc-cta,
-    .px-grid-wrap,
-    .pc-overview,.pc-results,.pc-quote,.pc-navwrap,
-    .blog-list,.art-related{
-      padding-top:56px;padding-bottom:56px;
-    }
-    .pc-navwrap{padding-bottom:20px}
-    .cta-inner{padding-bottom:56px}
-
-    /* --- baralho de cada servico: 682px de altura, oito vezes na pagina,
-       eram 5,4 telas so de baralho. Em 560px, que e o proprio min-height
-       do design, a carta fica 345x414, retrato, sem achatar a arte --- */
-    .svc-deck{min-height:0;height:560px}
-    .svc-d-grid{gap:28px}
-
-    /* --- topo de pagina: o header e fixo, entao o respiro conta a partir
-       dele, como ja acontece no .hero da home. Eram 120 a 158px fixos --- */
-    .svc-vhero,.svc-hero,.px-hero,.pc-hero,
-    .blog-hero,.art-hero,.leg-hero,.contact{
-      padding-top:calc(var(--header-h) + 32px);
-    }
-    .svc-vhero{padding-bottom:48px}
-    .pc-hero{padding-bottom:32px}
-    .contact{padding-bottom:56px}
-
-    /* --- alvo de toque nas internas ---
-       O .menu-toggle, que e o unico caminho de navegacao no celular,
-       renderizava com 42px. Os demais sao link de texto, de 17px de altura. */
-    .menu-toggle{min-width:44px;min-height:44px}
-    .foot-priv,.pc-all,.cw-todos,.svc-d-cta,.art-back,.leg-back{
-      min-height:44px;display:inline-flex;align-items:center;
-    }
-    .px-filter{min-height:44px}
-
-    /* --- no celular o formulario vem antes dos depoimentos ---
-       O baralho de citacoes ocupava a primeira tela inteira e empurrava o
-       formulario pra baixo da dobra, na unica pagina que existe pra captar
-       lead. No desktop as duas colunas aparecem juntas e a ordem nao pesa. */
-    .contact .grid > .fcard{order:-1}
-    .contact .grid > .qdeck{margin-top:8px}
-
-    /* --- campos do formulario de contato ---
-       E a pagina que converte, e os campos vinham com 35 a 37px. O
-       font-size de 16px ja esta certo e nao muda: abaixo disso o iOS
-       da zoom sozinho ao focar o campo. */
-    .contact .inp,.contact select{min-height:44px}
-    .contact textarea.inp{min-height:120px}
-  }
-
-  @media(max-width:430px){
-    .about,.works,.projects,.solutions,.feedback,.blog{
-      padding-top:56px;padding-bottom:56px;
-    }
-    .ribbons{height:196px}
-    .ribbon.r2{top:100px}
-    .ribbon-item{font-size:17px}
-
-    /* O `.headline` tinha aqui um teto de min(44px,10vw), de quando o
-       titulo era "Marcas que duram": tres palavras, white-space:nowrap e
-       piso de 44px que nao cabia em 375px. O titulo novo e uma frase de
-       duas linhas, com clamp e max-width em ch no bloco `hero-titulo` do
-       index.html, e se vira sozinho. A regra daqui saiu junto com o
-       motivo dela. */
-
-    .svc-menu,.svc-alltype,.svc-detail,
-    .svc-sec,.svc-cta,
-    .px-grid-wrap,
-    .pc-overview,.pc-results,.pc-quote,
-    .blog-list,.art-related{
-      padding-top:48px;padding-bottom:48px;
-    }
-  }
-</style>
-<style id="mnav-v2">
-  /* ============ MENU DO CELULAR ============ */
-  /* Este bloco e o ultimo do <head>, entao vence o .mnav que ficou no
-     assets/site.css sem precisar de !important nem de seletor inflado. */
-  .mnav-backdrop{background:rgba(10,11,13,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  /* O `body.mnav-open{overflow:hidden}` sozinho nao tira a barra de rolagem
-     quando quem rola e o <html>. Ficando a barra, o painel (que e fixed, e
-     por isso mede a tela inteira, barra inclusa) empurrava 14px do proprio
-     conteudo pra tras dela: o X e o botao do CTA saiam cortados. Isso so
-     acontece em navegador de mesa estreito, porque no celular a barra e
-     sobreposta, mas o conserto vale nos dois. */
-  html:has(> body.mnav-open){overflow:hidden}
-  .mnav{
-    /* left:0 em vez de width:100%. Com right:0 e largura de 100%, o painel
-       nascia 14px pra fora no navegador de mesa emulando celular, onde a
-       barra de rolagem entra na conta. Esticado entre as duas bordas, nao. */
-    left:0;width:auto;max-width:none;border-left:0;
-    padding:18px 22px 26px;
-    background:
-      radial-gradient(125% 70% at 100% 0%,rgba(240,122,101,.18) 0%,rgba(240,122,101,0) 58%),
-      #0A0B0D;
-    transition:transform .55s cubic-bezier(.22,1,.36,1);
-  }
-  .mnav-top{margin-bottom:14px}
-  .mnav-close{width:44px;height:44px}
-
-  /* --- as linhas do menu, com o numero de indice --- */
-  .mnav-body{gap:0}
-  .mnav-row{position:relative}
-  .mnav-row::after{
-    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
-    background:var(--border);transform:scaleX(0);transform-origin:left;
-    transition:transform .6s cubic-bezier(.22,1,.36,1);
-  }
-  .mnav-rowsub::after{display:none}
-  .mnav-link{
-    display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-    font-size:34px;line-height:1.1;padding:16px 0;border-bottom:0;
-    transition:color .25s,transform .35s cubic-bezier(.22,1,.36,1);
-  }
-  .mnav-txt{display:block}
-  .mnav-num{
-    font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:11.5px;
-    letter-spacing:.14em;color:#6b7078;flex:0 0 auto;transition:color .25s;
-  }
-  .mnav-link:hover,.mnav-link:focus-visible,.mnav-link:active{color:var(--primary);transform:translateX(5px)}
-  .mnav-link:hover .mnav-num,.mnav-link:focus-visible .mnav-num{color:var(--primary)}
-  .mnav-row.aqui .mnav-link,.mnav-row.aqui .mnav-num{color:var(--primary)}
-  /* oito servicos em duas colunas: cabem na mesma altura que tres em fila */
-  .mnav-sub{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;padding:12px 0 18px}
-  .mnav-sub a:last-child{grid-column:1/-1}
-
-  /* --- entrada em cascata: 60ms entre as linhas --- */
-  .mnav-row{opacity:0;transform:translateY(20px);
-    transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
-  .mnav.on .mnav-row{opacity:1;transform:none}
-  .mnav.on .mnav-row:nth-child(1),.mnav.on .mnav-row:nth-child(1)::after{transition-delay:.10s}
-  .mnav.on .mnav-row:nth-child(2),.mnav.on .mnav-row:nth-child(2)::after{transition-delay:.16s}
-  .mnav.on .mnav-row:nth-child(3),.mnav.on .mnav-row:nth-child(3)::after{transition-delay:.22s}
-  .mnav.on .mnav-row:nth-child(4),.mnav.on .mnav-row:nth-child(4)::after{transition-delay:.28s}
-  .mnav.on .mnav-row:nth-child(5),.mnav.on .mnav-row:nth-child(5)::after{transition-delay:.34s}
-  .mnav.on .mnav-row:nth-child(6),.mnav.on .mnav-row:nth-child(6)::after{transition-delay:.40s}
-  .mnav.on .mnav-row::after{transform:scaleX(1)}
-  .mnav-foot{opacity:0;transform:translateY(14px);
-    transition:opacity .5s cubic-bezier(.22,1,.36,1) .42s,transform .5s cubic-bezier(.22,1,.36,1) .42s}
-  .mnav.on .mnav-foot{opacity:1;transform:none}
-
-  /* --- rodape do painel: assinatura, idioma, redes, CTA e o legal --- */
-  .mnav-tag{
-    font-size:13.5px;line-height:1.5;color:var(--text-muted);
-    max-width:30ch;margin:0 0 4px;
-  }
-  .mnav-legal{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    flex-wrap:wrap;font-size:12px;color:#6b7078;
-  }
-  .mnav-legal a{color:#8b9098;transition:color .25s}
-  .mnav-legal a:hover,.mnav-legal a:focus-visible{color:var(--primary)}
-  .mnav-fline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .mnav-social{display:flex;gap:9px}
-  .mnav-social a{
-    width:44px;height:44px;display:grid;place-items:center;
-    border:1px solid var(--border);border-radius:12px;color:#cfd2d8;
-    transition:background .25s,border-color .25s,color .25s,transform .25s;
-  }
-  .mnav-social a:hover,.mnav-social a:focus-visible{
-    background:var(--primary);border-color:var(--primary);color:#fff;transform:translateY(-2px);
-  }
-  .mnav-social svg{width:17px;height:17px}
-  .mnav-lang button{min-height:38px}
-  .mnav-cta{padding:17px 26px}
-
-  @media(max-width:360px){
-    .mnav-link{font-size:29px;padding:14px 0}
-  }
-
-  /* Quem pediu menos movimento recebe o menu pronto, sem cascata. */
-  @media(prefers-reduced-motion:reduce){
-    .mnav,.mnav-row,.mnav-row::after,.mnav-foot{transition:none}
-    .mnav-row,.mnav-foot{opacity:1;transform:none}
-    .mnav-row::after{transform:scaleX(1)}
-  }
-</style>
-<style id="a11y">
-  /* ============ ACESSIBILIDADE ============ */
-
-  /* --- atalho pro conteudo: aparece so no Tab --- */
-  .skip-link{
-    position:fixed;top:0;left:50%;transform:translate(-50%,-130%);z-index:200;
-    padding:13px 24px;border-radius:0 0 10px 10px;
-    background:#0A0B0D;color:#fff;font-size:14.5px;font-weight:600;
-    transition:transform .25s cubic-bezier(.22,1,.36,1);
-  }
-  .skip-link:focus{transform:translate(-50%,0)}
-
-  /* --- anel de foco, nos dois temas ---
-     O contorno escuro resolve o fundo claro e some no escuro; o halo salmao
-     faz o contrario. Os dois juntos funcionam em qualquer fundo do site.
-     So no teclado: :focus-visible nao dispara no clique de mouse. */
-  a:focus-visible,button:focus-visible,[tabindex]:focus-visible,
-  input:focus-visible,select:focus-visible,textarea:focus-visible{
-    outline:2px solid #0A0B0D;
-    outline-offset:2px;
-    box-shadow:0 0 0 5px rgba(240,122,101,.65);
-  }
-  /* Os campos apagavam o contorno e deixavam so a borda salmao, de 2,74:1.
-     Estes seletores repoem o anel: mesma especificidade da regra que apaga,
-     e este bloco e o ultimo do <head>, entao vence sem !important. */
-  .contact .inp:focus-visible,.contact select.sel:focus-visible,
-  .contact .ct-ddbtn:focus-visible,.cal-inp:focus-visible{
-    outline:2px solid #0A0B0D;
-    outline-offset:2px;
-    box-shadow:0 0 0 5px rgba(240,122,101,.65);
-  }
-
-  /* --- contraste de texto cinza ---
-     O tom depende do fundo: o mesmo cinza que passa no branco reprova no
-     creme. Por isso tres tons, nao um, e todos sao o cinza do projeto
-     escurecido ate cruzar 4,5. O span entra junto do seletor porque varios
-     desses rotulos guardam o texto dentro dos spans de idioma, que tem cor
-     propria e nao herdam a do pai.
-     (E este comentario nao escreve o nome do atributo de idioma de
-     proposito: o check.py conta essas ocorrencias no arquivo inteiro, e
-     cita-lo aqui desequilibra a contagem de PT contra EN.) */
-  .mega-group h5,.mega-group h5 span,
-  .about-label,.about-label span,
-  .bpost-date,.bpost-date span,
-  .pg-cat,.pg-cat span,
-  .pc-tag,.pc-tag span,
-  .pc-meta span,.pc-meta span span{color:#71767c}      /* sobre branco: 4,58 */
-
-  .svc-mnum,.svc-mnum span,
-  .svc-mcat,.svc-mcat span{color:#6e7379}              /* sobre faf9f7: 4,54 */
-
-  /* `.wa-numlabel` e `.wa-desc` estavam aqui e sairam junto com a secao
-     "Por Que Nos Escolher", removida da home em 21/10/2026. */
-  .faq p,.faq span{color:#686d75}                      /* sobre f4f2ee: 4,56 */
-
-  /* `.svc-d-fn .fn-n` tem especificidade 0,2,0 na origem: um seletor de
-     classe so perderia a disputa e a cor nao mudaria. */
-  .svc-d-fn .fn-n{color:#747a82}                       /* sobre 0A0B0D: 4,55 */
-</style>
-<style id="hero-titulo">
-  /* ============ TITULO DO HERO ============ */
-  /* Era "Marcas que duram", tres palavras em uma linha so, com
-     white-space:nowrap e ate 112px. O titulo novo nomeia a categoria e a
-     promessa, no formato da referencia, e ocupa DUAS linhas.
-     O max-width em ch e o que decide onde a frase quebra: medida em
-     caracteres acompanha o tamanho da fonte, ao contrario de px. Em 27ch
-     as duas versoes partem no meio, a de 51 caracteres e a inglesa de 56,
-     e o text-wrap:balance iguala o peso das duas linhas. */
-  .headline{
-    white-space:normal;
-    font-size:clamp(30px,4.4vw,64px);
-    line-height:1.05;
-    letter-spacing:-.025em;
-    max-width:27ch;
-    margin-left:auto;
-    margin-right:auto;
-    text-wrap:balance;
-  }
-</style>
-<style id="razoes">
-  /* ============ POR QUE A SLOWEXE (seis razoes) ============ */
-  /* Reaproveita .why, .why-label e .why-head, que ja existiam e continuam
-     servindo: fundo branco, eyebrow salmao centralizado e titulo Bricolage.
-     O que e novo leva prefixo wr-, porque os nomes da secao antiga
-     (.why-card, .why-a ate .why-d, .wa-*, .wc-*, .wd-*) continuam no
-     assets/site.css, e o .why-d de la era um CARD, nao a descricao. */
-  .wr-top{max-width:880px;margin:0 auto 58px}
-  /* o h2 tem largura propria, herdada do .why-head, e ela estava em 551px:
-     "Tecnologia com proposito." sozinho ja pede 601px, entao a frase caia em
-     tres linhas com a ultima quase orfa. Com 760 ela resolve em duas, e o
-     balance distribui o peso entre elas. */
-  .wr-top .why-head{max-width:760px;margin-left:auto;margin-right:auto;text-wrap:balance}
-  .wr-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ece9e4}
-  .wr-item{
-    padding:40px 34px 44px;
-    border-bottom:1px solid #ece9e4;
-    border-right:1px solid #ece9e4;
-  }
-  .wr-item:nth-child(3n){border-right:0}
-  /* Traco de cabelo e desenho geometrico, nao pictograma: a referencia que o
-     Eduardo mandou constroi cada icone dentro de um circulo ou de uma moldura
-     de cantos. Em 38px o stroke de 1 e o que sustenta essa delicadeza. */
-  .wr-ico{
-    width:38px;height:38px;display:block;margin-bottom:24px;
-    fill:none;stroke:#0A0B0D;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;
-    transition:stroke .3s,transform .45s cubic-bezier(.22,1,.36,1);
-  }
-  .wr-item:hover .wr-ico{stroke:var(--primary);transform:translateY(-3px)}
-  .wr-t{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;margin:0 0 12px}
-  .wr-d{font-size:15px;line-height:1.65;color:#686d75;margin:0;max-width:34ch}
-
-  @media(max-width:1024px){
-    .wr-grid{grid-template-columns:repeat(2,1fr)}
-    .wr-item:nth-child(3n){border-right:1px solid #ece9e4}
-    .wr-item:nth-child(2n){border-right:0}
-  }
-  @media(max-width:760px){
-    .wr-top{margin-bottom:38px}
-    .wr-grid{grid-template-columns:1fr}
-    .wr-item{padding:30px 0 32px;border-right:0}
-    .wr-item:nth-child(3n),.wr-item:nth-child(2n){border-right:0}
-    .wr-ico{margin-bottom:18px}
-    .wr-d{max-width:none}
-  }
-</style>
-<style id="ritmo">
-  /* ============ RITMO VERTICAL ============ */
-  @media (min-width:1024px) and (min-height:700px){
-
-    /* --- 1. o hero ocupa a tela, em qualquer monitor ---
-       grid-template-columns de uma coluna inteira NAO e enfeite: sem ela, a
-       coluna implicita se dimensiona pelo conteudo, e o .hero-deck, que so
-       tem filho absoluto, vira uma coluna de largura zero. Foi o que
-       descentralizou o baralho de cards 173px pra direita.
-       O `safe` no align-content faz o conteudo encostar no topo quando nao
-       couber, em vez de vazar metade pra cima e sumir atras do header. */
-    .hero,.svc-hero,.svc-vhero,.px-hero,
-    .blog-hero,.art-hero,.leg-hero,.cw-hero{
-      min-height:100svh;
-      display:grid;
-      grid-template-columns:minmax(0,1fr);
-      align-content:safe center;
-    }
-    /* O hero nasce debaixo do header fixo, entao o respiro de cima conta a
-       partir dele; sem isso o conteudo centrado sobe demais. */
-    .hero,.svc-hero,.svc-vhero,.px-hero,
-    .blog-hero,.art-hero,.leg-hero,.cw-hero{
-      padding-top:calc(var(--header-h) + 24px);
-    }
-    /* A pagina de case e a excecao: aqui o hero de tela cheia empurrava a
-       capa pra fora da primeira tela, e quem abria um case via uma pagina de
-       texto. O titulo ocupa so o que precisa e a imagem entra logo abaixo. */
-    .pc-hero{
-      min-height:0;
-      display:block;
-      padding-top:calc(var(--header-h) + 36px);
-    }
-
-    /* --- 2. respiro proporcional, no lugar do px fixo --- */
-    .about,.solutions,.why,.blog,.feedback,.projects,.cta,
-    .svc-sec,.svc-cta,.svc-menu,.svc-alltype,.svc-detail,
-    .px-grid-wrap,.pc-overview,.pc-results,.pc-quote,
-    .blog-list,.art-related{
-      padding-top:clamp(64px,9vh,190px);
-      padding-bottom:clamp(64px,9vh,190px);
-    }
-    .cta{padding-bottom:0}
-    .projects{padding-top:clamp(30px,3vh,60px)}
-
-    /* --- 3. quem fecha um assunto ocupa a tela --- */
-    .about,.solutions,.why,.blog,.cta,.contact,.blog-list{
-      min-height:100svh;
-      display:grid;
-      grid-template-columns:minmax(0,1fr);
-      align-content:safe center;
-    }
-    .contact{padding-top:calc(var(--header-h) + clamp(40px,5vh,90px))}
-
-    /* --- 4. o baralho do hero cabendo na altura da tela ---
-       `.hero-deck` tinha height:clamp(340px,37vw,506px) e `.deck-card`
-       width:clamp(168px,26vw,362px): as duas medidas olham so pra LARGURA.
-       Num monitor largo e baixo, 1440x900 por exemplo, o baralho ficava com
-       506px de altura e empurrava o subtitulo e os botoes pra fora da tela,
-       que e o oposto do que esta secao quer. O min() poe um teto em altura
-       de tela, e so aperta onde precisa: acima de 1100px de altura as
-       medidas antigas continuam valendo inteiras. */
-    /* O width:100% e o que conserta a centralizacao do baralho. Como item
-       de grid, o .hero-deck nao estica sozinho: ele so tem filho absoluto,
-       entao o conteudo em fluxo mede zero e nem justify-self:stretch o
-       alarga. Com largura cheia, o .deck de dentro volta a se centrar na
-       tela em vez de nascer no meio dela. */
-    .hero-deck{
-      width:100%;
-      height:min(clamp(340px,37vw,506px), 42svh);
-      margin-top:clamp(24px,4svh,62px);
-    }
-    .deck-card{width:min(clamp(168px,26vw,362px), 31svh)}
-
-    /* --- 5. a secao Sobre, pela mesma conta ---
-       `.about-text` era clamp(27px,3.5vw,46px) e as fotos tiravam a altura
-       da propria largura: as duas medidas de novo olhando so pro lado. Num
-       notebook de 768px de altura a secao dava 1.079px, 1,41 tela, e o
-       Eduardo via ela cortada. Com teto de altura, cabe. */
-    .about-text{font-size:min(clamp(27px,3.5vw,46px), 4.6svh)}
-    .about-img{max-height:30svh}
-    .about-img img{height:100%;object-fit:cover}
-    .about-media{margin-top:clamp(28px,4svh,70px)}
-  }
-
-  /* --- 6. notebook de tela baixa ---
-     Em 1366x768, que ainda e a tela mais comum em notebook, o blog dava
-     1,24 tela e as seis razoes 1,11. O que domina a altura nos dois e
-     facil de ceder: a capa do post e o respiro dentro de cada razao. */
-  @media (min-width:1024px) and (min-height:700px) and (max-height:860px){
-    .bpost-img{max-height:22svh}
-    .bpost-img img{height:100%;object-fit:cover}
-    .blog-head{margin-bottom:34px}
-    .wr-item{padding-top:26px;padding-bottom:28px}
-    .wr-top{margin-bottom:32px}
-  }
-</style>
-<style id="video-capa-css">
-.pg-media video{width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform .7s cubic-bezier(.22,1,.36,1)}
-.pg-card:hover .pg-media video{transform:scale(1.06)}
-.scard-media video{width:100%;height:100%;object-fit:cover;display:block}
-</style>
-<style id="about-equipe">
-  /* As duas fotos da secao passam a ser os socios. O bloco .about-img continua
-     com a proporcao e o grayscale de antes; o que entra e o nome embaixo, por
-     isso cada um virou um .about-pessoa, com a foto e a legenda empilhadas. */
-  .about-pessoa{display:flex;flex-direction:column;gap:14px}
-  .about-nome{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;
-    font-size:16.5px;letter-spacing:-.01em;margin:0;line-height:1.25}
-  .about-cargo{display:block;margin-top:3px;font-family:Inter,system-ui,sans-serif;
-    font-weight:400;font-size:13.5px;color:#6b7078;letter-spacing:0}
-</style>
-<style id="logo-css">
-  /* logo de verdade, em assets/logo-slowexe.svg (ver tools/build-logo.py) */
-  .logo .logo-svg{height:26px;width:126.2px;display:block}
-  .logo{gap:0}
-  .mnav-brand .logo-svg{height:24px;width:116.5px;display:block}
-  .mnav-brand{gap:0}
-  .foot-brand .logo-svg,.ft-logo .logo-svg{height:24px;width:116.5px;display:block}
-  @media(max-width:760px){
-    .logo .logo-svg{height:23px;width:111.7px}
-  }
-</style>
-<style id="titulos-css">
-  /* tools/build-titulos.py: mesmas medidas das tags antigas */
-  .foot-col .foot-h{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-weight:600;margin:0 0 16px}
-  .mega-group .mega-h{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#71767c;font-weight:600;margin:0 0 14px}
-  .about-caption h2{font-family:"Bricolage Grotesque";font-weight:700;font-size:23px;line-height:1.18;margin-bottom:20px;color:#0A0B0D}
-  .pc-grid h2{font-family:"Bricolage Grotesque";font-weight:700;font-size:25px;margin:0 0 14px}
-  .art-body h2{font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.01em;color:#0A0B0D;margin:44px 0 14px}
-</style>
-<script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://slowexe.com/#org","name":"Slowexe","url":"https://slowexe.com/","logo":"https://slowexe.com/assets/icons/icon-512.png","image":"https://slowexe.com/assets/icons/og-image.png","description":"Estúdio de design e tecnologia. Une estratégia, identidade, desenvolvimento e experiência digital para construir marcas e produtos.","email":"hello@slowexe.com","founder":[{"@type":"Person","name":"Eduardo Araujo"},{"@type":"Person","name":"Bruna Eich"}],"knowsAbout":["UI/UX Design","Design de App","Auditoria de Produto","Web Design","Landing Pages","Web Redesign","Branding","Rebranding","Identidade visual","Estratégia de marca"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"hello@slowexe.com","url":"https://slowexe.com/contato.html","availableLanguage":["pt-BR","en"]}},{"@type":"WebSite","@id":"https://slowexe.com/#site","url":"https://slowexe.com/","name":"Slowexe","description":"Estúdio de design e tecnologia. Une estratégia, identidade, desenvolvimento e experiência digital para construir marcas e produtos.","inLanguage":"pt-BR","publisher":{"@id":"https://slowexe.com/#org"}}]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slowexe · Estúdio de design e tecnologia</title>
+<meta name="description" content="Estúdio de design e tecnologia para empresas que cresceram mais rápido que a própria imagem.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/novo.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="lang-pt">
-  <!-- atalho de teclado (tools/build-a11y.py) -->
-  <a class="skip-link" href="#conteudo"><span data-pt>Pular para o conteúdo</span><span data-en>Skip to content</span></a>
+<body>
 
-  <!-- ============ HEADER ============ -->
-  <header id="header">
-    <nav class="nav">
-      <a href="./" class="logo" aria-label="Slowexe, home"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475.57 97.94" aria-hidden="true" focusable="false"><g transform="translate(-52.15 -1388.8)"><g>
-        <path fill="#d85a4d" d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95ZM136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
-        <g>
-          <path fill="currentColor" d="M209.16,1470.4c-4.17,0-7.88-.44-11.14-1.33-3.26-.89-6.02-2.18-8.29-3.89-2.28-1.71-4.01-3.82-5.21-6.35-1.2-2.53-1.8-5.4-1.8-8.62l12.23-3.41c.06,2.97.74,5.4,2.04,7.3,1.29,1.9,3.06,3.29,5.31,4.17,2.24.89,4.75,1.33,7.54,1.33,2.59,0,4.8-.33,6.63-.99,1.83-.66,3.24-1.55,4.22-2.65.98-1.1,1.47-2.35,1.47-3.74,0-1.64-.63-2.99-1.9-4.03-1.27-1.04-2.97-1.91-5.12-2.61-2.15-.7-4.58-1.39-7.3-2.09-2.97-.69-5.88-1.48-8.72-2.37-2.84-.89-5.43-2.02-7.77-3.41-2.34-1.39-4.22-3.18-5.64-5.35-1.42-2.18-2.13-4.94-2.13-8.29,0-3.85.98-7.19,2.94-10,1.96-2.81,4.77-4.99,8.44-6.54,3.66-1.55,8.02-2.32,13.08-2.32s9.48.79,13.27,2.37c3.79,1.58,6.71,3.86,8.77,6.82,2.05,2.97,3.05,6.51,2.99,10.62l-12.42,2.94c.06-1.96-.21-3.69-.81-5.21-.6-1.52-1.44-2.76-2.51-3.74s-2.42-1.74-4.03-2.28c-1.61-.54-3.46-.81-5.54-.81-2.34,0-4.35.32-6.02.95-1.67.63-2.94,1.47-3.79,2.51-.85,1.04-1.28,2.26-1.28,3.65,0,1.7.65,3.08,1.94,4.12,1.3,1.04,3.06,1.91,5.31,2.61,2.24.7,4.75,1.39,7.53,2.08,2.72.63,5.47,1.37,8.25,2.23,2.78.85,5.35,1.98,7.72,3.36,2.37,1.39,4.28,3.24,5.73,5.54,1.45,2.31,2.18,5.2,2.18,8.67,0,3.92-1.03,7.28-3.08,10.09-2.05,2.81-5.04,4.96-8.95,6.45-3.92,1.48-8.63,2.23-14.12,2.23Z"/>
-          <path fill="currentColor" d="M241.19,1469.08v-67.01h13.46v67.01h-13.46Z"/>
-          <path fill="currentColor" d="M285.45,1470.4c-4.87,0-9.18-.98-12.94-2.94-3.76-1.96-6.7-4.88-8.82-8.77-2.12-3.89-3.18-8.74-3.18-14.55s1.07-10.84,3.22-14.69c2.15-3.86,5.12-6.73,8.91-8.63s8.06-2.84,12.8-2.84,9.27.98,13.03,2.94c3.76,1.96,6.7,4.87,8.82,8.72,2.12,3.86,3.17,8.72,3.17,14.59s-1.09,10.85-3.27,14.74c-2.18,3.89-5.17,6.76-8.95,8.62-3.79,1.87-8.06,2.8-12.8,2.8ZM285.83,1460.26c2.34,0,4.31-.58,5.93-1.75,1.61-1.17,2.84-2.9,3.69-5.21.85-2.3,1.28-5.07,1.28-8.29,0-3.48-.44-6.41-1.33-8.82s-2.2-4.25-3.93-5.55c-1.74-1.29-3.84-1.94-6.3-1.94-2.34,0-4.31.57-5.92,1.71-1.61,1.14-2.84,2.86-3.69,5.17-.85,2.31-1.28,5.1-1.28,8.39,0,5.25,1.01,9.27,3.03,12.09,2.02,2.81,4.87,4.22,8.53,4.22Z"/>
-          <path fill="currentColor" d="M323.74,1469.08l-12.32-49.76h14.31l6.92,38.67h1.23l8.06-38.67h15.83l8.06,38.67h1.23l7.11-38.67h13.74l-12.32,49.76h-18.39l-7.11-37.25h-1.14l-7.01,37.25h-18.2Z"/>
-          <path fill="currentColor" d="M414.07,1470.4c-4.3,0-8.02-.6-11.18-1.8-3.16-1.2-5.8-2.92-7.91-5.17-2.12-2.24-3.7-4.91-4.74-8.01-1.04-3.1-1.56-6.54-1.56-10.33s.52-7.33,1.56-10.62c1.04-3.28,2.58-6.16,4.6-8.62,2.02-2.46,4.57-4.39,7.63-5.78,3.06-1.39,6.62-2.08,10.66-2.08s7.36.66,10.33,1.99c2.97,1.33,5.4,3.22,7.3,5.69,1.9,2.46,3.24,5.45,4.03,8.96.79,3.51,1,7.44.62,11.8l-38.01.47v-7.58l29.1-.38-3.6,4.08c.38-3.22.19-5.89-.57-8.01-.76-2.12-1.93-3.69-3.51-4.74s-3.44-1.57-5.59-1.57c-2.46,0-4.55.65-6.26,1.94-1.7,1.3-3,3.13-3.89,5.5-.89,2.37-1.33,5.23-1.33,8.58,0,5.31,1.09,9.23,3.27,11.75,2.18,2.53,5.2,3.79,9.05,3.79,1.77,0,3.25-.24,4.45-.71,1.2-.47,2.18-1.1,2.94-1.9.76-.79,1.34-1.7,1.75-2.75s.68-2.1.81-3.18l12.13,1.8c-.25,2.27-.85,4.42-1.8,6.45-.95,2.02-2.29,3.81-4.03,5.35-1.74,1.55-3.95,2.78-6.63,3.7-2.69.91-5.89,1.37-9.62,1.37Z"/>
-          <path fill="currentColor" d="M433.41,1469.08l16.3-24.93-16.3-24.83h15.83l8.82,18.01h1.14l8.72-18.01h15.73l-16.11,24.83,16.3,24.93h-15.92l-8.72-18.01h-1.14l-8.91,18.01h-15.73Z"/>
-          <path fill="currentColor" d="M505.65,1470.4c-4.3,0-8.02-.6-11.18-1.8-3.16-1.2-5.8-2.92-7.92-5.17s-3.69-4.91-4.74-8.01c-1.04-3.1-1.56-6.54-1.56-10.33s.52-7.33,1.56-10.62c1.04-3.28,2.57-6.16,4.6-8.62,2.02-2.46,4.56-4.39,7.63-5.78,3.06-1.39,6.62-2.08,10.66-2.08s7.36.66,10.33,1.99c2.97,1.33,5.4,3.22,7.3,5.69,1.89,2.46,3.24,5.45,4.03,8.96.79,3.51.99,7.44.62,11.8l-38.01.47v-7.58l29.1-.38-3.6,4.08c.38-3.22.19-5.89-.57-8.01-.76-2.12-1.93-3.69-3.51-4.74-1.58-1.04-3.44-1.57-5.59-1.57-2.46,0-4.55.65-6.26,1.94-1.71,1.3-3,3.13-3.89,5.5-.89,2.37-1.33,5.23-1.33,8.58,0,5.31,1.09,9.23,3.27,11.75,2.18,2.53,5.2,3.79,9.05,3.79,1.77,0,3.25-.24,4.45-.71,1.2-.47,2.18-1.1,2.94-1.9.76-.79,1.34-1.7,1.75-2.75s.68-2.1.81-3.18l12.13,1.8c-.25,2.27-.85,4.42-1.8,6.45-.95,2.02-2.29,3.81-4.03,5.35-1.74,1.55-3.95,2.78-6.63,3.7-2.69.91-5.89,1.37-9.62,1.37Z"/>
+<!-- o símbolo da Slowexe: trabalha sozinho, separado da palavra -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="simbolo" viewBox="52.15 1388.8 97.93 97.94">
+    <path d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95ZM136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
+  </symbol>
+</svg>
+
+<div class="pagina">
+<header class="topo" id="topo">
+  <a class="marca" href="./" aria-label="Slowexe, início">
+    <span class="palavra">Slowexe<span class="r" aria-hidden="true">®</span></span>
+  </a>
+  <div class="topo-dir">
+    <div class="idioma" role="group" aria-label="Idioma">
+      <button type="button" data-idioma="pt" aria-pressed="true">PT</button><span aria-hidden="true">/</span><button type="button" data-idioma="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="contato-topo linha-link" href="contato.html"><span data-en="Start a project">Vamos começar</span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+
+<!-- o menu em pílula fica sempre à vista (no celular, embaixo, perto do polegar).
+     A marca preta desliza até o item sob o mouse e volta para a página atual ao sair -->
+<nav class="pilula" aria-label="Principal">
+  <span class="pilula-marca" aria-hidden="true"></span>
+  <a href="./" class="ativo" aria-current="page" data-en="Home">Início</a>
+  <a href="projetos.html" data-en="Work">Projetos</a>
+  <a href="servicos.html" data-en="Services">Serviços</a>
+  <a href="contato.html" class="so-celular" data-en="Contact">Contato</a>
+</nav>
+
+<main id="conteudo">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="hero-lado">
+      <!-- símbolo vivo: a estrela cresce até comer a base, volta pequena e sólida e cresce até virar o logo de novo -->
+      <span class="com-r"><svg class="simbolo-vivo" viewBox="52.15 1388.8 97.93 97.94" aria-hidden="true">
+        <defs>
+          <clipPath id="sv-base-1"><path d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95Z"/></clipPath>
+          <mask id="sv-furo-1" maskUnits="userSpaceOnUse" x="52.15" y="1388.8" width="97.93" height="97.94">
+            <rect x="52.15" y="1388.8" width="97.93" height="97.94" fill="#fff"/>
+            <path class="sv-furo" fill="#000" d="M136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
+          </mask>
+        </defs>
+        <g clip-path="url(#sv-base-1)">
+          <path class="sv-base" d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95Z" mask="url(#sv-furo-1)"/>
+          <path class="sv-nucleo" d="M136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
         </g>
-      </g></g></svg></a>
+      </svg><span class="r" aria-hidden="true">®</span></span>
+      <p data-en="Visual identity, websites and apps. Imagined by people, built with technology.">Identidade visual, sites e apps. Pensados por gente, construídos com tecnologia.</p>
+      <a class="link linha-link" href="projetos.html"><span data-en="See the work">Ver projetos</span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+    <h1 id="titulo" data-en="Human creativity, amplified. <span class=&quot;apagado&quot;>Brands, websites and digital products. The idea comes from people; design and technology take it further.</span>">Criatividade humana, amplificada. <span class="apagado">Marca, sites e produtos digitais. A ideia nasce de gente; o design e a tecnologia levam ela mais longe.</span></h1>
+  </section>
 
-      <div class="nav-links">
-        <div class="nav-item has-mega">
-          <a href="servicos.html"><span class="roll" data-pt>Serviços</span><span class="roll" data-en>Services</span>
-            <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
-          </a>
-          <div class="mega">
-            <div class="mega-group">
-              <p class="mega-h">Design</p>
-              <div class="mega-items">
-                <a class="mega-link" href="servicos.html#d-uiux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M9 9v12"/></svg>UI/UX Design</a>
-                <a class="mega-link" href="servicos.html#d-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Web Design</a>
-                <a class="mega-link" href="servicos.html#d-audit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span data-pt>Auditoria de Produto</span><span data-en>Product Audit</span></a>
-                <a class="mega-link" href="servicos.html#d-lp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h7"/></svg>Landing Pages</a>
-                <a class="mega-link" href="servico-branding.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.4L20 9l-4.5 3.6L17 18l-5-3-5 3 1.5-5.4L4 9l5.8-.6z"/></svg>Branding</a>
-                <a class="mega-link" href="servicos.html#d-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span data-pt>Design de App</span><span data-en>Mobile App Design</span></a>
-                <a class="mega-link" href="servico-rebranding.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 0 1 14-4M20 14a8 8 0 0 1-14 4"/><path d="M18 3v3h-3M6 21v-3h3"/></svg>Rebranding</a>
-                <a class="mega-link" href="servicos.html#d-redesign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18"/><path d="M8.5 13.2h7l-2-2M15.5 16.4h-7l2 2"/></svg>Web Redesign</a>
-              </div>
+  <section class="vitrine" aria-label="Projetos da Slowexe">
+    <video class="vitrine-video" src="assets/videos/servicos-reel.mp4" poster="assets/videos/servicos-reel-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Reel com projetos de marca e site da Slowexe"></video>
+  </section>
+
+  <section class="apresentacao" id="sobre" aria-labelledby="apresentacao-titulo">
+    <div class="sobre-intro">
+      <h2 id="apresentacao-titulo" class="rotulo" data-en="About Slowexe">Sobre a Slowexe</h2>
+      <p class="sobre-texto" data-en="Slowexe is a design and technology studio. &lt;span class=&quot;apagado&quot;&gt;Every strong brand starts with a human idea. We amplify it with strategy, identity, websites and digital products.&lt;/span&gt;">A Slowexe é um estúdio de design e tecnologia. <span class="apagado">Toda marca forte começa com uma ideia humana. A gente amplifica essa ideia com estratégia, identidade, sites e produtos digitais.</span></p>
+    </div>
+  </section>
+
+  <section class="clientes" aria-labelledby="clientes-titulo">
+    <h2 id="clientes-titulo" class="rotulo" data-en="(Clients)">(Clientes)</h2>
+    <div class="esteira">
+      <ul class="clientes-lista">
+        <li><img src="assets/clientes/artta.svg" alt="Artta" style="--h: 30px" decoding="async"></li>
+        <li><img src="assets/clientes/sba.png" alt="Grupo SBA" style="--h: 38px" decoding="async"></li>
+        <li><img src="assets/clientes/fense.png" alt="Fense Seguros" style="--h: 30px" decoding="async"></li>
+        <li><img src="assets/clientes/duo.png" alt="Duo Garage" style="--h: 30px" decoding="async"></li>
+        <li><img src="assets/clientes/sabores.png" alt="Sabores de Curitiba" style="--h: 34px" decoding="async"></li>
+        <li><img src="assets/clientes/thalles.png" alt="Thalles Consultoria" style="--h: 17px" decoding="async"></li>
+        <li><img src="assets/clientes/gedisa.svg" alt="Gedisa" style="--h: 36px" decoding="async"></li>
+        <li><img src="assets/clientes/bioerde.png" alt="Bioerde" style="--h: 32px" decoding="async"></li>
+        <li><img src="assets/clientes/riverside.png" alt="Riverside" style="--h: 20px" decoding="async"></li>
+        <li><img src="assets/clientes/golden-vibes.png" alt="Golden Vibes" style="--h: 50px" decoding="async"></li>
+        <li><img src="assets/clientes/four-pink.png" alt="Four Pink" style="--h: 44px" decoding="async"></li>
+        <li><img src="assets/clientes/marozi.png" alt="Marozi" style="--h: 26px" decoding="async"></li>
+      </ul>
+      <ul class="clientes-lista" aria-hidden="true">
+        <li><img src="assets/clientes/artta.svg" alt="" style="--h: 30px" decoding="async"></li>
+        <li><img src="assets/clientes/sba.png" alt="" style="--h: 38px" decoding="async"></li>
+        <li><img src="assets/clientes/fense.png" alt="" style="--h: 30px" decoding="async"></li>
+        <li><img src="assets/clientes/duo.png" alt="" style="--h: 30px" decoding="async"></li>
+        <li><img src="assets/clientes/sabores.png" alt="" style="--h: 34px" decoding="async"></li>
+        <li><img src="assets/clientes/thalles.png" alt="" style="--h: 17px" decoding="async"></li>
+        <li><img src="assets/clientes/gedisa.svg" alt="" style="--h: 36px" decoding="async"></li>
+        <li><img src="assets/clientes/bioerde.png" alt="" style="--h: 32px" decoding="async"></li>
+        <li><img src="assets/clientes/riverside.png" alt="" style="--h: 20px" decoding="async"></li>
+        <li><img src="assets/clientes/golden-vibes.png" alt="" style="--h: 50px" decoding="async"></li>
+        <li><img src="assets/clientes/four-pink.png" alt="" style="--h: 44px" decoding="async"></li>
+        <li><img src="assets/clientes/marozi.png" alt="" style="--h: 26px" decoding="async"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="obras" aria-labelledby="obras-titulo">
+    <div class="abertura">
+      <h2 id="obras-titulo" data-en="Selected&lt;br&gt;work">Trabalhos<br>selecionados</h2>
+      <a class="linha-link" href="projetos.html"><span data-en="See all projects">Ver todos os projetos</span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="obras-par">
+      <article class="obra">
+        <a class="obra-link" href="projeto-artta.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img desfocada" src="assets/videos/artta-quadrado-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="obra-img nitida" src="assets/videos/artta-quadrado-poster.webp" alt="Artta, branding e ux/ui para mercado financeiro" loading="lazy" decoding="async">
+              <video class="obra-video" src="assets/videos/artta-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-tags" aria-hidden="true">
+              <span class="tag">Artta</span>
+              <span class="obra-tags-fim"><span class="tag" data-en="Finance">Mercado financeiro</span><span class="tag" data-en="Branding &amp; UX/UI">Branding e UX/UI</span></span>
             </div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
           </div>
-        </div>
-        <a href="projetos.html"><span class="roll" data-pt>Projetos</span><span class="roll" data-en>Works</span></a>
-        <a href="blog.html"><span class="roll">Blog</span></a>
-      </div>
-
-      <div class="nav-right">
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button data-set-lang="pt" class="active">PT</button>
-          <button data-set-lang="en">EN</button>
-        </div>
-        <a href="contato.html" class="btn btn-contact"><span class="roll" data-pt>Fale Conosco</span><span class="roll" data-en>Contact Now</span></a>
-        <button class="menu-toggle" aria-label="Menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- ============ MENU MOBILE (tools/build-menu.py) ============ -->
-  <div class="mnav-backdrop" id="mnavBackdrop" hidden></div>
-  <aside class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-    <div class="mnav-top">
-      <a href="./" class="mnav-brand" aria-label="Slowexe, home"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475.57 97.94" aria-hidden="true" focusable="false"><g transform="translate(-52.15 -1388.8)"><g>
-        <path fill="#d85a4d" d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95ZM136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
-        <g>
-          <path fill="currentColor" d="M209.16,1470.4c-4.17,0-7.88-.44-11.14-1.33-3.26-.89-6.02-2.18-8.29-3.89-2.28-1.71-4.01-3.82-5.21-6.35-1.2-2.53-1.8-5.4-1.8-8.62l12.23-3.41c.06,2.97.74,5.4,2.04,7.3,1.29,1.9,3.06,3.29,5.31,4.17,2.24.89,4.75,1.33,7.54,1.33,2.59,0,4.8-.33,6.63-.99,1.83-.66,3.24-1.55,4.22-2.65.98-1.1,1.47-2.35,1.47-3.74,0-1.64-.63-2.99-1.9-4.03-1.27-1.04-2.97-1.91-5.12-2.61-2.15-.7-4.58-1.39-7.3-2.09-2.97-.69-5.88-1.48-8.72-2.37-2.84-.89-5.43-2.02-7.77-3.41-2.34-1.39-4.22-3.18-5.64-5.35-1.42-2.18-2.13-4.94-2.13-8.29,0-3.85.98-7.19,2.94-10,1.96-2.81,4.77-4.99,8.44-6.54,3.66-1.55,8.02-2.32,13.08-2.32s9.48.79,13.27,2.37c3.79,1.58,6.71,3.86,8.77,6.82,2.05,2.97,3.05,6.51,2.99,10.62l-12.42,2.94c.06-1.96-.21-3.69-.81-5.21-.6-1.52-1.44-2.76-2.51-3.74s-2.42-1.74-4.03-2.28c-1.61-.54-3.46-.81-5.54-.81-2.34,0-4.35.32-6.02.95-1.67.63-2.94,1.47-3.79,2.51-.85,1.04-1.28,2.26-1.28,3.65,0,1.7.65,3.08,1.94,4.12,1.3,1.04,3.06,1.91,5.31,2.61,2.24.7,4.75,1.39,7.53,2.08,2.72.63,5.47,1.37,8.25,2.23,2.78.85,5.35,1.98,7.72,3.36,2.37,1.39,4.28,3.24,5.73,5.54,1.45,2.31,2.18,5.2,2.18,8.67,0,3.92-1.03,7.28-3.08,10.09-2.05,2.81-5.04,4.96-8.95,6.45-3.92,1.48-8.63,2.23-14.12,2.23Z"/>
-          <path fill="currentColor" d="M241.19,1469.08v-67.01h13.46v67.01h-13.46Z"/>
-          <path fill="currentColor" d="M285.45,1470.4c-4.87,0-9.18-.98-12.94-2.94-3.76-1.96-6.7-4.88-8.82-8.77-2.12-3.89-3.18-8.74-3.18-14.55s1.07-10.84,3.22-14.69c2.15-3.86,5.12-6.73,8.91-8.63s8.06-2.84,12.8-2.84,9.27.98,13.03,2.94c3.76,1.96,6.7,4.87,8.82,8.72,2.12,3.86,3.17,8.72,3.17,14.59s-1.09,10.85-3.27,14.74c-2.18,3.89-5.17,6.76-8.95,8.62-3.79,1.87-8.06,2.8-12.8,2.8ZM285.83,1460.26c2.34,0,4.31-.58,5.93-1.75,1.61-1.17,2.84-2.9,3.69-5.21.85-2.3,1.28-5.07,1.28-8.29,0-3.48-.44-6.41-1.33-8.82s-2.2-4.25-3.93-5.55c-1.74-1.29-3.84-1.94-6.3-1.94-2.34,0-4.31.57-5.92,1.71-1.61,1.14-2.84,2.86-3.69,5.17-.85,2.31-1.28,5.1-1.28,8.39,0,5.25,1.01,9.27,3.03,12.09,2.02,2.81,4.87,4.22,8.53,4.22Z"/>
-          <path fill="currentColor" d="M323.74,1469.08l-12.32-49.76h14.31l6.92,38.67h1.23l8.06-38.67h15.83l8.06,38.67h1.23l7.11-38.67h13.74l-12.32,49.76h-18.39l-7.11-37.25h-1.14l-7.01,37.25h-18.2Z"/>
-          <path fill="currentColor" d="M414.07,1470.4c-4.3,0-8.02-.6-11.18-1.8-3.16-1.2-5.8-2.92-7.91-5.17-2.12-2.24-3.7-4.91-4.74-8.01-1.04-3.1-1.56-6.54-1.56-10.33s.52-7.33,1.56-10.62c1.04-3.28,2.58-6.16,4.6-8.62,2.02-2.46,4.57-4.39,7.63-5.78,3.06-1.39,6.62-2.08,10.66-2.08s7.36.66,10.33,1.99c2.97,1.33,5.4,3.22,7.3,5.69,1.9,2.46,3.24,5.45,4.03,8.96.79,3.51,1,7.44.62,11.8l-38.01.47v-7.58l29.1-.38-3.6,4.08c.38-3.22.19-5.89-.57-8.01-.76-2.12-1.93-3.69-3.51-4.74s-3.44-1.57-5.59-1.57c-2.46,0-4.55.65-6.26,1.94-1.7,1.3-3,3.13-3.89,5.5-.89,2.37-1.33,5.23-1.33,8.58,0,5.31,1.09,9.23,3.27,11.75,2.18,2.53,5.2,3.79,9.05,3.79,1.77,0,3.25-.24,4.45-.71,1.2-.47,2.18-1.1,2.94-1.9.76-.79,1.34-1.7,1.75-2.75s.68-2.1.81-3.18l12.13,1.8c-.25,2.27-.85,4.42-1.8,6.45-.95,2.02-2.29,3.81-4.03,5.35-1.74,1.55-3.95,2.78-6.63,3.7-2.69.91-5.89,1.37-9.62,1.37Z"/>
-          <path fill="currentColor" d="M433.41,1469.08l16.3-24.93-16.3-24.83h15.83l8.82,18.01h1.14l8.72-18.01h15.73l-16.11,24.83,16.3,24.93h-15.92l-8.72-18.01h-1.14l-8.91,18.01h-15.73Z"/>
-          <path fill="currentColor" d="M505.65,1470.4c-4.3,0-8.02-.6-11.18-1.8-3.16-1.2-5.8-2.92-7.92-5.17s-3.69-4.91-4.74-8.01c-1.04-3.1-1.56-6.54-1.56-10.33s.52-7.33,1.56-10.62c1.04-3.28,2.57-6.16,4.6-8.62,2.02-2.46,4.56-4.39,7.63-5.78,3.06-1.39,6.62-2.08,10.66-2.08s7.36.66,10.33,1.99c2.97,1.33,5.4,3.22,7.3,5.69,1.89,2.46,3.24,5.45,4.03,8.96.79,3.51.99,7.44.62,11.8l-38.01.47v-7.58l29.1-.38-3.6,4.08c.38-3.22.19-5.89-.57-8.01-.76-2.12-1.93-3.69-3.51-4.74-1.58-1.04-3.44-1.57-5.59-1.57-2.46,0-4.55.65-6.26,1.94-1.71,1.3-3,3.13-3.89,5.5-.89,2.37-1.33,5.23-1.33,8.58,0,5.31,1.09,9.23,3.27,11.75,2.18,2.53,5.2,3.79,9.05,3.79,1.77,0,3.25-.24,4.45-.71,1.2-.47,2.18-1.1,2.94-1.9.76-.79,1.34-1.7,1.75-2.75s.68-2.1.81-3.18l12.13,1.8c-.25,2.27-.85,4.42-1.8,6.45-.95,2.02-2.29,3.81-4.03,5.35-1.74,1.55-3.95,2.78-6.63,3.7-2.69.91-5.89,1.37-9.62,1.37Z"/>
-        </g>
-      </g></g></svg></a>
-      <button class="mnav-close" id="mnavClose" type="button" aria-label="Fechar menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <nav class="mnav-body">
-      <div class="mnav-row">
-        <a class="mnav-link" href="servicos.html"><span class="mnav-txt"><span data-pt>Serviços</span><span data-en>Services</span></span><span class="mnav-num">01</span></a>
-      </div>
-      <div class="mnav-row mnav-rowsub">
-        <div class="mnav-sub">
-          <a href="servicos.html#d-uiux"><span data-pt>UI/UX Design</span><span data-en>UI/UX Design</span></a>
-          <a href="servicos.html#d-web"><span data-pt>Web Design</span><span data-en>Web Design</span></a>
-          <a href="servicos.html#d-audit"><span data-pt>Auditoria de Produto</span><span data-en>Product Audit</span></a>
-          <a href="servicos.html#d-lp"><span data-pt>Landing Pages</span><span data-en>Landing Pages</span></a>
-          <a href="servico-branding.html"><span data-pt>Branding</span><span data-en>Branding</span></a>
-          <a href="servicos.html#d-app"><span data-pt>Design de App</span><span data-en>Mobile App Design</span></a>
-          <a href="servico-rebranding.html"><span data-pt>Rebranding</span><span data-en>Rebranding</span></a>
-          <a href="servicos.html#d-redesign"><span data-pt>Web Redesign</span><span data-en>Web Redesign</span></a>
-          <a href="servicos.html"><span data-pt>Ver todos os serviços</span><span data-en>See all services</span></a>
-        </div>
-      </div>
-      <div class="mnav-row">
-        <a class="mnav-link" href="projetos.html"><span class="mnav-txt"><span data-pt>Projetos</span><span data-en>Works</span></span><span class="mnav-num">02</span></a>
-      </div>
-      <div class="mnav-row">
-        <a class="mnav-link" href="blog.html"><span class="mnav-txt"><span data-pt>Blog</span><span data-en>Blog</span></span><span class="mnav-num">03</span></a>
-      </div>
-      <div class="mnav-row">
-        <a class="mnav-link" href="contato.html"><span class="mnav-txt"><span data-pt>Contato</span><span data-en>Contact</span></span><span class="mnav-num">04</span></a>
-      </div>
-    </nav>
-    <div class="mnav-foot">
-      <p class="mnav-tag"><span data-pt>Design e tecnologia para marcas que não param de crescer.</span><span data-en>Design and technology for brands that never stop growing.</span></p>
-      <div class="mnav-fline">
-        <div class="mnav-lang" role="group" aria-label="Language">
-          <button data-set-lang="pt" type="button" class="active">PT</button>
-          <button data-set-lang="en" type="button">EN</button>
-        </div>
-        <div class="mnav-social">
-          <a href="https://www.instagram.com/hascunho/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
-          <a href="https://www.behance.net/edu_ardoara85a" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg></a>
-        </div>
-      </div>
-      <a href="contato.html" class="mnav-cta">
-        <span data-pt>Fale Conosco</span><span data-en>Contact Now</span>
-        <span class="arr-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-      <div class="mnav-legal">
-        <a href="privacidade.html"><span data-pt>Política de Privacidade</span><span data-en>Privacy Policy</span></a>
-        <span>© 2026 Slowexe</span>
-      </div>
-    </div>
-  </aside>
-
-  <!-- ============ HERO ============ -->
-  <span id="conteudo" tabindex="-1"></span>
-  <section class="hero">
-    <!-- os aneis concentricos e o glow salmao sairam com o fundo claro:
-         eram brancos sobre escuro e nao existem na referencia -->
-
-    <div class="wrap hero-inner">
-      <h1 class="headline" data-reveal>
-        <span data-pt>Design e tecnologia para a marca alcançar o negócio</span>
-        <span data-en>Design and technology for brands that outgrew their image</span>
-      </h1>
-    </div>
-
-    <!-- baralho de projetos: conteudo gerado por tools/build-cases.py -->
-    <div class="hero-deck" id="heroDeck">
-      <span class="deck-word" aria-hidden="true">SLOWEXE</span>
-      <div class="deck" id="deckTrack">
-        <div class="deck-card">
-          <img src="assets/cases/artta-marca-02.webp" srcset="assets/resp/artta-marca-02-520.webp 520w, assets/resp/artta-marca-02-760.webp 760w, assets/cases/artta-marca-02.webp 1920w" sizes="(max-width: 760px) 46vw, 362px" alt="Artta, Mercado financeiro · Branding e UX/UI" loading="eager" fetchpriority="high" decoding="async">
-        </div>
-        <div class="deck-card">
-          <img src="assets/cases/sba-deck.webp" srcset="assets/resp/sba-deck-520.webp 520w, assets/resp/sba-deck-760.webp 760w, assets/cases/sba-deck.webp 1000w" sizes="(max-width: 760px) 46vw, 362px" alt="Grupo SBA, Mercado financeiro · Identidade Visual" loading="eager" decoding="async">
-        </div>
-        <div class="deck-card">
-          <img src="assets/cases/sabores-17.webp" srcset="assets/resp/sabores-17-520.webp 520w, assets/resp/sabores-17-760.webp 760w, assets/cases/sabores-17.webp 1338w" sizes="(max-width: 760px) 46vw, 362px" alt="Sabores de Curitiba, Gastronomia · Identidade Visual" loading="eager" decoding="async">
-        </div>
-        <div class="deck-card">
-          <img src="assets/cases/thalles-12.webp" srcset="assets/resp/thalles-12-520.webp 520w, assets/resp/thalles-12-760.webp 760w, assets/cases/thalles-12.webp 961w" sizes="(max-width: 760px) 46vw, 362px" alt="Thalles Consultoria, Consultoria financeira · Identidade Visual" loading="lazy" decoding="async">
-        </div>
-        <div class="deck-card">
-          <img src="assets/cases/fense-03.webp" srcset="assets/resp/fense-03-520.webp 520w, assets/resp/fense-03-760.webp 760w, assets/cases/fense-03.webp 1338w" sizes="(max-width: 760px) 46vw, 362px" alt="Fense Seguros, Corretora de seguros · Identidade Visual" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </div>
-
-    <div class="wrap hero-inner">
-
-      <div class="hero-cta" data-reveal>
-        <a href="contato.html" class="btn btn-primary">
-          <span class="roll" data-pt>Começar Agora</span><span class="roll" data-en>Get Started</span>
-          <span class="arr-wrap"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="obra-info"><h3>Artta</h3><p><span data-en="Finance">Mercado financeiro</span> · <span data-en="Branding &amp; UX/UI">Branding e UX/UI</span></p></div>
         </a>
-        <a href="projetos.html" class="btn btn-ghost">
-          <span class="roll" data-pt>Ver Projetos</span><span class="roll" data-en>View Works</span>
-          <span class="arr-wrap"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </article>
+      <article class="obra">
+        <a class="obra-link" href="projeto-sba.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img desfocada" src="assets/videos/sba-quadrado-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="obra-img nitida" src="assets/videos/sba-quadrado-poster.webp" alt="Grupo SBA, identidade visual para mercado financeiro" loading="lazy" decoding="async">
+              <video class="obra-video" src="assets/videos/sba-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-tags" aria-hidden="true">
+              <span class="tag">Grupo SBA</span>
+              <span class="obra-tags-fim"><span class="tag" data-en="Finance">Mercado financeiro</span><span class="tag" data-en="Visual Identity">Identidade Visual</span></span>
+            </div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info"><h3>Grupo SBA</h3><p><span data-en="Finance">Mercado financeiro</span> · <span data-en="Visual Identity">Identidade Visual</span></p></div>
         </a>
-      </div>
+      </article>
     </div>
-
+    <div class="obras-par">
+      <article class="obra">
+        <a class="obra-link" href="projeto-sabores.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img desfocada" src="assets/videos/sabores-quadrado-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="obra-img nitida" src="assets/videos/sabores-quadrado-poster.webp" alt="Sabores de Curitiba, identidade visual para gastronomia" loading="lazy" decoding="async">
+              <video class="obra-video" src="assets/videos/sabores-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-tags" aria-hidden="true">
+              <span class="tag">Sabores de Curitiba</span>
+              <span class="obra-tags-fim"><span class="tag" data-en="Food &amp; Drink">Gastronomia</span><span class="tag" data-en="Visual Identity">Identidade Visual</span></span>
+            </div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info"><h3>Sabores de Curitiba</h3><p><span data-en="Food &amp; Drink">Gastronomia</span> · <span data-en="Visual Identity">Identidade Visual</span></p></div>
+        </a>
+      </article>
+      <article class="obra">
+        <a class="obra-link" href="projeto-thalles.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img desfocada" src="assets/videos/thalles-quadrado-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="obra-img nitida" src="assets/videos/thalles-quadrado-poster.webp" alt="Thalles Consultoria, identidade visual para consultoria financeira" loading="lazy" decoding="async">
+              <video class="obra-video" src="assets/videos/thalles-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-tags" aria-hidden="true">
+              <span class="tag">Thalles Consultoria</span>
+              <span class="obra-tags-fim"><span class="tag" data-en="Financial consulting">Consultoria financeira</span><span class="tag" data-en="Visual Identity">Identidade Visual</span></span>
+            </div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info"><h3>Thalles Consultoria</h3><p><span data-en="Financial consulting">Consultoria financeira</span> · <span data-en="Visual Identity">Identidade Visual</span></p></div>
+        </a>
+      </article>
+    </div>
+    <div class="obras-par">
+      <article class="obra">
+        <a class="obra-link" href="projeto-fense.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img desfocada" src="assets/videos/fense-quadrado-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="obra-img nitida" src="assets/videos/fense-quadrado-poster.webp" alt="Fense Seguros, identidade visual para corretora de seguros" loading="lazy" decoding="async">
+              <video class="obra-video" src="assets/videos/fense-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-tags" aria-hidden="true">
+              <span class="tag">Fense Seguros</span>
+              <span class="obra-tags-fim"><span class="tag" data-en="Insurance broker">Corretora de seguros</span><span class="tag" data-en="Visual Identity">Identidade Visual</span></span>
+            </div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info"><h3>Fense Seguros</h3><p><span data-en="Insurance broker">Corretora de seguros</span> · <span data-en="Visual Identity">Identidade Visual</span></p></div>
+        </a>
+      </article>
+      <article class="obra">
+        <a class="obra-link" href="projeto-duo.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img desfocada" src="assets/videos/duo-quadrado-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="obra-img nitida" src="assets/videos/duo-quadrado-poster.webp" alt="Duo Garage, identidade visual para revenda de veículos" loading="lazy" decoding="async">
+              <video class="obra-video" src="assets/videos/duo-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-tags" aria-hidden="true">
+              <span class="tag">Duo Garage</span>
+              <span class="obra-tags-fim"><span class="tag" data-en="Car dealership">Revenda de veículos</span><span class="tag" data-en="Visual Identity">Identidade Visual</span></span>
+            </div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info"><h3>Duo Garage</h3><p><span data-en="Car dealership">Revenda de veículos</span> · <span data-en="Visual Identity">Identidade Visual</span></p></div>
+        </a>
+      </article>
+    </div>
   </section>
 
-  <!-- ============ ABOUT ============ -->
-  <section class="about" id="about">
-    <div class="wrap about-grid">
-      <div class="about-label"><span data-pt>Sobre a Slowexe</span><span data-en>About Slowexe</span></div>
-      <p class="about-text fill-block">
-        <span class="fill" data-pt>A Slowexe é um estúdio de design e tecnologia. Unimos estratégia, identidade, desenvolvimento e experiência digital para construir marcas e produtos que traduzem o verdadeiro potencial de cada negócio. Mais do que criar peças ou colocar projetos no ar, trabalhamos para conectar o que uma empresa é, o que ela entrega e como o mundo a percebe.</span>
-        <span class="fill" data-en>Slowexe is a design and technology studio. We bring together strategy, identity, development and digital experience to build brands and products that carry the real potential of each business. More than making pieces or putting projects live, we work to connect what a company is, what it delivers and how the world sees it.</span>
+  <section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
+    <div class="abertura">
+      <h2 id="servicos-titulo" data-en="What we do">O que fazemos</h2>
+      <a class="linha-link" href="servicos.html"><span data-en="See all services">Ver todos os serviços</span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="sv-grade">
+      <div class="sv-palco" aria-hidden="true">
+        <div class="sv-moldura">
+          <figure class="sv-quadro ativo" data-g="0" data-t="cortina" data-tempo="1500" data-cliente="Sabores de Curitiba" data-tipo="Identidade visual" data-tipo-en="Visual identity"><video src="assets/videos/sabores-quadrado.mp4" poster="assets/videos/sabores-quadrado-poster.webp" muted loop playsinline preload="none"></video></figure>
+          <figure class="sv-quadro" data-g="0" data-t="cortina" data-tempo="1500" data-cliente="Grupo SBA" data-tipo="Identidade visual" data-tipo-en="Visual identity"><video src="assets/videos/sba-quadrado.mp4" poster="assets/videos/sba-quadrado-poster.webp" muted loop playsinline preload="none"></video></figure>
+          <figure class="sv-quadro" data-g="0" data-t="cortina" data-tempo="1500" data-cliente="Fense Seguros" data-tipo="Identidade visual" data-tipo-en="Visual identity"><video src="assets/videos/fense-quadrado.mp4" poster="assets/videos/fense-quadrado-poster.webp" muted loop playsinline preload="none"></video></figure>
+          <figure class="sv-quadro" data-g="0" data-t="cortina" data-tempo="1500" data-cliente="Duo Garage" data-tipo="Identidade visual" data-tipo-en="Visual identity"><video src="assets/videos/duo-quadrado.mp4" poster="assets/videos/duo-quadrado-poster.webp" muted loop playsinline preload="none"></video></figure>
+          <figure class="sv-quadro" data-g="0" data-t="cortina" data-tempo="1500" data-cliente="Thalles Consultoria" data-tipo="Identidade visual" data-tipo-en="Visual identity"><video src="assets/videos/thalles-quadrado.mp4" poster="assets/videos/thalles-quadrado-poster.webp" muted loop playsinline preload="none"></video></figure>
+          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Alva" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/alva-desk.webp" alt="" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Vesta" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/vesta-desk.webp" alt="" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Sálvia" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/salvia-desk.webp" alt="" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Albuquerque" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/albuquerque-desk.webp" alt="" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sv-quadro" data-g="2" data-t="sobe" data-tempo="8000" data-cliente="Meu Estúdio IA" data-tipo="Plataforma de agentes de conteúdo" data-tipo-en="Content agents platform"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><video src="assets/videos/meuestudio-desk.mp4" poster="assets/videos/meuestudio-desk-poster.webp" muted loop playsinline preload="none"></video></div></div></figure>
+          <figure class="sv-quadro" data-g="2" data-t="sobe" data-tempo="1500" data-cliente="Artta" data-tipo="Painel da plataforma" data-tipo-en="Platform dashboard"><img src="assets/cases/artta-plataformas-02.webp" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="sv-quadro" data-g="2" data-t="sobe" data-tempo="5500" data-cliente="Artta" data-tipo="Plataforma financeira" data-tipo-en="Financial platform"><video src="assets/videos/artta-quadrado.mp4" poster="assets/videos/artta-quadrado-poster.webp" muted loop playsinline preload="none"></video></figure>
+          <figure class="sv-quadro" data-g="2" data-t="sobe" data-tempo="1500" data-cliente="Artta" data-tipo="Calculadora de BaaS" data-tipo-en="BaaS calculator"><img src="assets/cases/artta-calculadora-01.webp" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+        <p class="sv-legenda"><span class="sv-cliente">Sabores de Curitiba</span><span class="sv-tipo">Identidade visual</span></p>
+      </div>
+      <ol class="sv-lista">
+        <li class="sv-item ativo">
+          <button class="sv-cabeca" type="button" aria-expanded="true"><span class="num">01</span><span class="sv-nome" data-en="Brand">Marca</span></button>
+          <div class="sv-corpo"><div>
+            <p data-en="Strategy, identity and a visual system so the company is recognized and remembered.">Estratégia, identidade e sistema visual para a empresa ser reconhecida e lembrada.</p>
+            <ul class="sv-links"><li><a class="linha-link" href="servicos.html#marca">Branding</a></li><li><a class="linha-link" href="servicos.html#marca">Rebranding</a></li></ul>
+          </div></div>
+          <span class="sv-progresso" aria-hidden="true"></span>
+        </li>
+        <li class="sv-item">
+          <button class="sv-cabeca" type="button" aria-expanded="false"><span class="num">02</span><span class="sv-nome" data-en="Websites">Sites</span></button>
+          <div class="sv-corpo"><div>
+            <p data-en="Websites and landing pages that build trust and turn visits into conversations.">Sites e landing pages que passam confiança e transformam visita em conversa.</p>
+            <ul class="sv-links"><li><a class="linha-link" href="servicos.html#sites">Web design</a></li><li><a class="linha-link" href="servicos.html#sites">Landing pages</a></li><li><a class="linha-link" href="servicos.html#sites" data-en="Website redesign">Redesign de site</a></li></ul>
+          </div></div>
+          <span class="sv-progresso" aria-hidden="true"></span>
+        </li>
+        <li class="sv-item">
+          <button class="sv-cabeca" type="button" aria-expanded="false"><span class="num">03</span><span class="sv-nome" data-en="Digital product">Produto digital</span></button>
+          <div class="sv-corpo"><div>
+            <p data-en="Apps and platforms that are easy to use, designed to grow with the business.">Apps e plataformas fáceis de usar, desenhados para crescer junto com o negócio.</p>
+            <ul class="sv-links"><li><a class="linha-link" href="servicos.html#produto">UI/UX design</a></li><li><a class="linha-link" href="servicos.html#produto" data-en="App design">Design de app</a></li><li><a class="linha-link" href="servicos.html#produto" data-en="Product audit">Auditoria de produto</a></li></ul>
+          </div></div>
+          <span class="sv-progresso" aria-hidden="true"></span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="depoimentos" aria-labelledby="depo-titulo">
+    <div class="abertura">
+      <h2 id="depo-titulo" data-en="What clients&lt;br&gt;say">O que dizem<br>os clientes</h2>
+      <div class="depo-lado">
+        <p data-en="What business owners say about working with Slowexe.">O que donos de empresa dizem sobre trabalhar com a Slowexe.</p>
+        <span class="depo-contador" aria-hidden="true"><b>1</b> — 5</span>
+      </div>
+    </div>
+    <div class="depo-cursor" aria-hidden="true"><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+    <div class="depo-trilho" tabindex="0" aria-label="Depoimentos, arraste para ver mais" data-en-label="Testimonials, drag to see more">
+      <ul class="depo-lista">
+        <li class="depo-card">
+          <div class="depo-quem"><img src="assets/depoimentos/vinicius-franca.webp" alt="" loading="lazy" decoding="async"><p><b>Vinicius França</b><span>Sabores de Curitiba</span></p></div>
+          <blockquote data-en="“They did not simply design the brand we had at that moment. They helped design a brand that could keep up with what we want to build.”">“Eles não desenharam simplesmente a marca que a gente tinha naquele momento. Ajudaram a desenhar uma marca que pudesse acompanhar o que a gente quer construir.”</blockquote>
+        </li>
+        <li class="depo-card">
+          <div class="depo-quem"><img src="assets/depoimentos/bruno-mello.webp" alt="" loading="lazy" decoding="async"><p><b>Bruno Mello</b><span>Duo Garage</span></p></div>
+          <blockquote data-en="“You do not need to draw a car to talk about cars. That is what ended up making the brand far more sophisticated.”">“Você não precisa desenhar um carro para falar de automóvel. E isso acabou deixando a marca muito mais sofisticada.”</blockquote>
+        </li>
+        <li class="depo-card">
+          <div class="depo-quem"><img src="assets/depoimentos/danilo-veiga.webp" alt="" loading="lazy" decoding="async"><p><b>Danilo Veiga</b><span>Fense Seguradora</span></p></div>
+          <blockquote data-en="“It was not simply swapping a logo, it gave the company a clearer personality. Now, when Fense talks about protection, there is an identity behind the message.”">“Não foi simplesmente trocar um logo, foi dar uma personalidade mais clara para a empresa. Agora, quando a Fense fala de proteção, existe uma identidade por trás dessa mensagem.”</blockquote>
+        </li>
+        <li class="depo-card">
+          <div class="depo-quem"><img src="assets/depoimentos/rafaela-santos.webp" alt="" loading="lazy" decoding="async"><p><b>Rafaela Santos</b><span>Golden Vibes</span></p></div>
+          <blockquote data-en="“The green brought a much more interesting sophistication. Gold stops being the whole identity and becomes a detail, and that makes the product stand out more.”">“O verde trouxe uma sofisticação muito mais interessante. O dourado deixa de ser a identidade inteira e passa a ser um detalhe, e isso faz o produto aparecer mais.”</blockquote>
+        </li>
+        <li class="depo-card">
+          <div class="depo-quem"><img src="assets/depoimentos/rute-souza.webp" alt="" loading="lazy" decoding="async"><p><b>Rute Souza</b><span>Bioerde</span></p></div>
+          <blockquote data-en="“When you look at the identity and can picture the future of the company inside it, the branding was done well. The brand feels ready to grow with the company.”">“Quando você olha para a identidade e consegue imaginar o futuro da empresa dentro dela, o branding foi bem feito. A marca parece preparada para crescer com a empresa.”</blockquote>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chamada" aria-labelledby="chamada-titulo">
+    <div class="chamada-lado">
+    <span class="com-r"><svg class="simbolo-vivo chamada-logo" viewBox="52.15 1388.8 97.93 97.94" aria-hidden="true">
+        <defs>
+          <clipPath id="sv-base-2"><path d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95Z"/></clipPath>
+          <mask id="sv-furo-2" maskUnits="userSpaceOnUse" x="52.15" y="1388.8" width="97.93" height="97.94">
+            <rect x="52.15" y="1388.8" width="97.93" height="97.94" fill="#fff"/>
+            <path class="sv-furo" fill="#000" d="M136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
+          </mask>
+        </defs>
+        <g clip-path="url(#sv-base-2)">
+          <path class="sv-base" d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95Z" mask="url(#sv-furo-2)"/>
+          <path class="sv-nucleo" d="M136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
+        </g>
+      </svg><span class="r" aria-hidden="true">®</span></span>
+    <h2 id="chamada-titulo" class="chamada-titulo" data-en="Let's talk about your project">Vamos conversar sobre seu projeto</h2>
+  </div>
+  <div class="chamada-acao">
+    <form class="frase-form" novalidate aria-labelledby="chamada-titulo">
+      <p class="frase">
+        <span data-en="Hi, my name is">Oi, meu nome é</span>
+        <label class="campo"><span class="sr" data-en="Your name">Seu nome</span><input name="nome" type="text" autocomplete="name" required placeholder="seu nome" data-pt-ph="seu nome" data-en-ph="your name"></label><span data-en=". You can reach me at">. Você me encontra em</span>
+        <label class="campo"><span class="sr" data-en="Your email">Seu e-mail</span><input name="email" type="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com" data-pt-ph="seu@email.com" data-en-ph="you@email.com"></label>
+        <span data-en="or at">ou no</span>
+        <label class="campo"><span class="sr" data-en="Your phone">Seu telefone</span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(41) 90000-0000" data-pt-ph="(41) 90000-0000" data-en-ph="+1 555 000 0000"></label>.
       </p>
+      <div class="frase-acoes">
+        <button class="frase-enviar" type="submit"><span class="frase-enviar-texto" data-en="Send">Enviar</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><svg class="frase-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        <p class="frase-status" aria-live="polite"></p>
+      </div>
+    </form>
+    <div class="frase-obrigado" hidden tabindex="-1">
+      <p class="frase-obrigado-titulo"></p>
+      <p class="frase-obrigado-sub" data-en="We reply within 24 hours.">A resposta chega em até 24 horas.</p>
     </div>
+    <p class="chamada-email"><span data-en="Rather write?">Prefere escrever?</span> <a class="linha-link" href="mailto:hello@slowexe.com">hello@slowexe.com</a></p>
+  </div>
+</section>
+</main>
+</div>
 
-    <div class="wrap about-media">
-      <div class="about-pessoa" data-reveal>
-        <div class="about-img"><img src="assets/equipe/bruna-eich.webp" alt="Bruna Eich, cofundadora da Slowexe" loading="lazy" decoding="async"></div>
-        <p class="about-nome">Bruna Eich<span class="about-cargo"><span data-pt>Cofundadora, marketing</span><span data-en>Co-founder, marketing</span></span></p>
-      </div>
-      <div class="about-pessoa" data-reveal>
-        <div class="about-img"><img src="assets/equipe/eduardo-araujo.webp" alt="Eduardo Araujo, cofundador da Slowexe" loading="lazy" decoding="async"></div>
-        <p class="about-nome">Eduardo Araujo<span class="about-cargo"><span data-pt>Cofundador, design</span><span data-en>Co-founder, design</span></span></p>
-      </div>
-      <div class="about-caption" data-reveal>
-        <h2><span data-pt>Quem atende<br>é quem faz</span><span data-en>You talk to<br>the people who build it</span></h2>
-        <a href="projetos.html" class="btn btn-cta-light">
-          <span class="roll" data-pt>Saiba Mais</span><span class="roll" data-en>Learn More</span>
-          <span class="arr-wrap"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-      </div>
+<footer class="rodape" id="contato">
+  <div class="rodape-topo">
+    <a class="rodape-simbolo" href="./" aria-label="Slowexe, início" data-en-label="Slowexe, home">
+      <span class="com-r"><svg class="simbolo-vivo" viewBox="52.15 1388.8 97.93 97.94" aria-hidden="true">
+        <defs>
+          <clipPath id="sv-base-3"><path d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95Z"/></clipPath>
+          <mask id="sv-furo-3" maskUnits="userSpaceOnUse" x="52.15" y="1388.8" width="97.93" height="97.94">
+            <rect x="52.15" y="1388.8" width="97.93" height="97.94" fill="#fff"/>
+            <path class="sv-furo" fill="#000" d="M136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
+          </mask>
+        </defs>
+        <g clip-path="url(#sv-base-3)">
+          <path class="sv-base" d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95Z" mask="url(#sv-furo-3)"/>
+          <path class="sv-nucleo" d="M136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
+        </g>
+      </svg><span class="r" aria-hidden="true">®</span></span>
+    </a>
+    <p class="rodape-palavra" aria-hidden="true">Slowexe<span class="r" aria-hidden="true">®</span></p>
+  </div>
+
+  <div class="rodape-colunas">
+    <nav class="rodape-col" aria-labelledby="rc-estudio">
+      <h2 id="rc-estudio" data-en="Studio">Estúdio</h2>
+      <ul>
+        <li><a href="./" data-en="Home">Início</a></li>
+        <li><a href="projetos.html" data-en="Work">Projetos</a></li>
+        <li><a href="servicos.html" data-en="Services">Serviços</a></li>
+        <li><a href="contato.html" data-en="Contact">Contato</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-col" aria-labelledby="rc-servicos">
+      <h2 id="rc-servicos" data-en="Services">Serviços</h2>
+      <ul>
+        <li><a href="servicos.html#marca">Branding</a></li>
+        <li><a href="servicos.html#marca">Rebranding</a></li>
+        <li><a href="servicos.html#sites" data-en="Websites">Sites</a></li>
+        <li><a href="servicos.html#produto">UI/UX</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-col" aria-labelledby="rc-conteudo">
+      <h2 id="rc-conteudo" data-en="Legal">Legal</h2>
+      <ul>
+        <li><a href="privacidade.html" data-en="Privacy">Privacidade</a></li>
+      </ul>
+    </nav>
+    <div class="rodape-contato">
+      <p data-en="Have a project in mind? Write to us and the reply arrives within 24 hours.">Tem um projeto em mente? Escreva para a gente e a resposta chega em até 24 horas.</p>
+      <a class="rodape-email" href="mailto:hello@slowexe.com"><span>hello@slowexe.com</span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     </div>
-  </section>
+  </div>
 
-  <!-- ============ OUR BEST WORKS (all-type, single line, 3D intro) ============ -->
-  <section class="works" id="works">
-    <div class="wrap">
-      <h2 class="works-head" data-en><span class="ln">Our Best Works</span></h2>
-      <h2 class="works-head" data-pt><span class="ln">Nossos Trabalhos</span></h2>
-    </div>
-  </section>
-
-  <!-- ============ PROJECTS (stacking cards) ============ -->
-  <section class="projects" id="projects">
-    <div class="wrap">
-      <!-- cards no HTML (antes so via JS): o Google segue estes links para os cases.
-           O script abaixo reaproveita os cards que ja existem. -->
-      <div class="stack">
-        <a class="scard" href="projeto-artta.html" style="--i:0"><div class="scard-media"><video class="scard-vid" muted loop playsinline preload="none" poster="assets/videos/artta-poster.webp" aria-label="Artta, Mercado financeiro"><source src="assets/videos/artta.mp4" type="video/mp4"></video><div class="scard-foot"><div class="scard-meta"><h3 class="scard-name">Artta</h3><span class="scard-date">Mercado financeiro</span></div><span class="scard-link"><span class="lk">Ver projeto</span><span class="arr-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></div></a>
-        <a class="scard" href="projeto-sabores.html" style="--i:1"><div class="scard-media"><video class="scard-vid" muted loop playsinline preload="none" poster="assets/videos/sabores-poster.webp" aria-label="Sabores de Curitiba, Gastronomia"><source src="assets/videos/sabores.mp4" type="video/mp4"></video><div class="scard-foot"><div class="scard-meta"><h3 class="scard-name">Sabores de Curitiba</h3><span class="scard-date">Gastronomia</span></div><span class="scard-link"><span class="lk">Ver projeto</span><span class="arr-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></div></a>
-        <a class="scard" href="projeto-duo.html" style="--i:2"><div class="scard-media"><video class="scard-vid" muted loop playsinline preload="none" poster="assets/videos/duo-poster.webp" aria-label="Duo Garage, Automotivo"><source src="assets/videos/duo.mp4" type="video/mp4"></video><div class="scard-foot"><div class="scard-meta"><h3 class="scard-name">Duo Garage</h3><span class="scard-date">Automotivo</span></div><span class="scard-link"><span class="lk">Ver projeto</span><span class="arr-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></div></a>
-        <a class="scard" href="projeto-fense.html" style="--i:3"><div class="scard-media"><video class="scard-vid" muted loop playsinline preload="none" poster="assets/videos/fense-poster.webp" aria-label="Fense Seguros, Seguros"><source src="assets/videos/fense.mp4" type="video/mp4"></video><div class="scard-foot"><div class="scard-meta"><h3 class="scard-name">Fense Seguros</h3><span class="scard-date">Seguros</span></div><span class="scard-link"><span class="lk">Ver projeto</span><span class="arr-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></div></a>
-      </div>
-      <div class="works2-cta">
-        <a href="projetos.html" class="btn btn-cta-light">
-          <span class="roll" data-pt>Ver todos os projetos</span><span class="roll" data-en>View all works</span>
-          <span class="arr-wrap"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SOLUTIONS (Design services) ============ -->
-  <section class="solutions" id="solutions">
-    <div class="wrap">
-      <div class="sol-head">
-        <h2 class="sol-title">
-          <span data-pt>Um time só, do logo ao código</span>
-          <span data-en>One team, from logo to code</span>
-        </h2>
-        <div class="sol-aside">
-          <p class="sol-sub">
-            <span data-pt>Começa na marca e termina com ela no ar: identidade, site e o material que a sua equipe usa para vender.</span>
-            <span data-en>It starts with the brand and ends with it live: identity, website and the material your team sells with.</span>
-          </p>
-          <a href="contato.html" class="btn btn-primary">
-            <span class="roll" data-pt>Começar</span><span class="roll" data-en>Get Started</span>
-            <span class="arr-wrap"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-        </div>
-      </div>
-
-      <div class="sol-cards">
-        <a href="servicos.html#d-uiux" class="sol-card" data-reveal>
-          <svg class="sc-ico" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          <h3 class="sc-title"><span data-pt>UI/UX Design</span><span data-en>UI/UX Design</span></h3>
-          <p class="sc-desc"><span data-pt>Interfaces intuitivas que encantam e convertem.</span><span data-en>Intuitive interfaces that delight and convert.</span></p>
-        </a>
-        <a href="servicos.html#d-web" class="sol-card" data-reveal>
-          <svg class="sc-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
-          <h3 class="sc-title"><span data-pt>Web Design</span><span data-en>Web Design</span></h3>
-          <p class="sc-desc"><span data-pt>Sites que combinam estética e performance.</span><span data-en>Websites that pair aesthetics with performance.</span></p>
-        </a>
-        <a href="servicos.html#d-app" class="sol-card" data-reveal>
-          <svg class="sc-ico" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
-          <h3 class="sc-title"><span data-pt>Design de App</span><span data-en>Mobile App Design</span></h3>
-          <p class="sc-desc"><span data-pt>Experiências móveis fluidas e memoráveis.</span><span data-en>Fluid, memorable mobile experiences.</span></p>
-        </a>
-        <a href="servicos.html#d-lp" class="sol-card" data-reveal>
-          <svg class="sc-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
-          <h3 class="sc-title"><span data-pt>Landing Pages</span><span data-en>Landing Page Design</span></h3>
-          <p class="sc-desc"><span data-pt>Páginas focadas em conversão e impacto.</span><span data-en>Pages built for conversion and impact.</span></p>
-        </a>
-        <a href="servico-branding.html" class="sol-card" data-reveal>
-          <svg class="sc-ico" viewBox="0 0 24 24"><path d="M12 2l2.5 7 7 .5-5.6 4.4 2 6.9L12 17l-5.9 3.8 2-6.9L2.5 9.5l7-.5z"/></svg>
-          <h3 class="sc-title"><span data-pt>Branding</span><span data-en>Branding</span></h3>
-          <p class="sc-desc"><span data-pt>Identidades visuais que marcam presença.</span><span data-en>Visual identities that command attention.</span></p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ POR QUE A SLOWEXE (seis razoes) ============ -->
-  <section class="why" id="why">
-    <div class="wrap">
-      <div class="wr-top">
-        <div class="why-label">
-          <svg viewBox="0 0 24 24"><path d="M12 0c.6 6 5.4 10.8 12 12-6.6 1.2-11.4 6-12 12-.6-6-5.4-10.8-12-12C6.6 10.8 11.4 6 12 0z"/></svg>
-          <span data-pt>Por que a Slowexe</span><span data-en>Why Slowexe</span>
-        </div>
-        <h2 class="why-head">
-          <span data-pt>Design com intenção. Tecnologia com propósito.</span>
-          <span data-en>Design with intent. Technology with purpose.</span>
-        </h2>
-      </div>
-
-      <div class="wr-grid">
-        <div class="wr-item" data-reveal>
-          <svg class="wr-ico" viewBox="0 0 24 24"><circle cx="9.1" cy="12" r="6.3"/><circle cx="14.9" cy="12" r="6.3"/></svg>
-          <h3 class="wr-t"><span data-pt>Ideia e execução no mesmo lugar.</span><span data-en>Idea and execution in one place.</span></h3>
-          <p class="wr-d"><span data-pt>Estratégia, design e desenvolvimento trabalham juntos. Do primeiro conceito à experiência funcionando, sem ruído entre quem pensa e quem faz.</span><span data-en>Strategy, design and development work together. From the first concept to a working experience, with no noise between who thinks and who builds.</span></p>
-        </div>
-
-        <div class="wr-item" data-reveal>
-          <svg class="wr-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="1.5"/><path d="M6.2 6.2l4.4 4.4"/></svg>
-          <h3 class="wr-t"><span data-pt>Primeiro, entender. Depois, criar.</span><span data-en>First understand. Then create.</span></h3>
-          <p class="wr-d"><span data-pt>Cada projeto começa com perguntas, não com referências visuais. Entendemos o negócio, identificamos oportunidades e só então definimos o caminho.</span><span data-en>Every project starts with questions, not with visual references. We understand the business, identify opportunities and only then define the path.</span></p>
-        </div>
-
-        <div class="wr-item" data-reveal>
-          <svg class="wr-ico" viewBox="0 0 24 24"><circle cx="10.4" cy="13.3" r="6.5"/><path d="M18.7 3.9l.64 1.74 1.74.64-1.74.64-.64 1.74-.64-1.74-1.74-.64 1.74-.64z"/></svg>
-          <h3 class="wr-t"><span data-pt>IA acelera. Critério continua humano.</span><span data-en>AI accelerates. Judgement stays human.</span></h3>
-          <p class="wr-d"><span data-pt>Usamos inteligência artificial para ganhar velocidade, explorar possibilidades e eliminar tarefas repetitivas. As decisões que importam continuam nas mãos de quem entende do projeto.</span><span data-en>We use artificial intelligence to gain speed, explore possibilities and remove repetitive work. The decisions that matter stay with the people who understand the project.</span></p>
-        </div>
-
-        <div class="wr-item" data-reveal>
-          <svg class="wr-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="5.3"/><circle cx="12" cy="12" r="2.2"/></svg>
-          <h3 class="wr-t"><span data-pt>Feito para funcionar amanhã também.</span><span data-en>Built to work tomorrow too.</span></h3>
-          <p class="wr-d"><span data-pt>Criamos identidades, interfaces e sistemas preparados para evoluir. Não pensamos apenas na próxima entrega, mas no que o negócio vai precisar construir depois dela.</span><span data-en>We create identities, interfaces and systems ready to evolve. We do not think only about the next delivery, but about what the business will need to build after it.</span></p>
-        </div>
-
-        <div class="wr-item" data-reveal>
-          <svg class="wr-ico" viewBox="0 0 24 24"><circle cx="5.3" cy="12" r="2.5"/><circle cx="18.7" cy="12" r="2.5"/><path d="M8.4 12h7.2"/></svg>
-          <h3 class="wr-t"><span data-pt>Sem intermediários. Sem ruído.</span><span data-en>No middlemen. No noise.</span></h3>
-          <p class="wr-d"><span data-pt>Você conversa diretamente com quem pensa e executa o projeto. Mais proximidade, decisões mais rápidas e uma relação de trabalho transparente.</span><span data-en>You talk directly to the people who think and execute the project. More closeness, faster decisions and a transparent working relationship.</span></p>
-        </div>
-
-        <div class="wr-item" data-reveal>
-          <svg class="wr-ico" viewBox="0 0 24 24"><path d="M2.4 12s3.5-5.7 9.6-5.7S21.6 12 21.6 12s-3.5 5.7-9.6 5.7S2.4 12 2.4 12z"/><circle cx="12" cy="12" r="2.9"/></svg>
-          <h3 class="wr-t"><span data-pt>Transparência do início ao fim.</span><span data-en>Transparent from start to finish.</span></h3>
-          <p class="wr-d"><span data-pt>Você acompanha o processo, entende as decisões e sabe o que está sendo construído. Nada de promessas vagas ou entregas misteriosas.</span><span data-en>You follow the process, understand the decisions and know what is being built. No vague promises, no mysterious deliveries.</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FEEDBACK (stacking testimonials) ============ -->
-  <section class="feedback" id="feedback">
-    <div class="wrap">
-      <div class="fb-title">
-        <h2 class="fb-head"><span data-pt>O que diz quem já contratou</span><span data-en>What the people who hired us say</span></h2>
-        <p class="fb-sub"><span data-pt>Veja o que nossos clientes realmente alcançaram, relatos honestos, projeto a projeto.</span><span data-en>See what our clients are truly accomplishing with honest, project-based reviews.</span></p>
-      </div>
-
-      <div class="fb-stack">
-        <article class="tcard dark" style="--i:0;--r:-2.4deg">
-          <svg class="tq" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-2 5-5 5v-2c1.4 0 2.5-1 2.7-2H7V7zm8 0h4v4c0 3-2 5-5 5v-2c1.4 0 2.5-1 2.7-2H15V7z"/></svg>
-          <p class="tcard-text"><span data-pt>Eles não desenharam simplesmente a marca que a gente tinha naquele momento. Ajudaram a desenhar uma marca que pudesse acompanhar o que a gente quer construir.</span><span data-en>They did not simply design the brand we had at that moment. They helped design a brand that could keep up with what we want to build.</span></p>
-          <div class="tcard-author">
-            <img src="assets/depoimentos/vinicius-franca.webp" alt="" loading="lazy" decoding="async">
-            <div><div class="tcard-name">Vinicius França</div><div class="tcard-role"><span data-pt>Fundador</span><span data-en>Founder</span></div></div>
-          </div>
-        </article>
-        <article class="tcard light" style="--i:1;--r:2deg">
-          <svg class="tq" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-2 5-5 5v-2c1.4 0 2.5-1 2.7-2H7V7zm8 0h4v4c0 3-2 5-5 5v-2c1.4 0 2.5-1 2.7-2H15V7z"/></svg>
-          <p class="tcard-text"><span data-pt>Você não precisa desenhar um carro para falar de automóvel. E isso acabou deixando a marca muito mais sofisticada.</span><span data-en>You do not need to draw a car to talk about cars. That is what ended up making the brand far more sophisticated.</span></p>
-          <div class="tcard-author">
-            <img src="assets/depoimentos/bruno-mello.webp" alt="" loading="lazy" decoding="async">
-            <div><div class="tcard-name">Bruno Mello</div><div class="tcard-role"><span data-pt>Proprietário</span><span data-en>Owner</span></div></div>
-          </div>
-        </article>
-        <article class="tcard brand" style="--i:2;--r:-1.8deg">
-          <svg class="tq" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-2 5-5 5v-2c1.4 0 2.5-1 2.7-2H7V7zm8 0h4v4c0 3-2 5-5 5v-2c1.4 0 2.5-1 2.7-2H15V7z"/></svg>
-          <p class="tcard-text"><span data-pt>Não foi simplesmente trocar um logo, foi dar uma personalidade mais clara para a empresa. Agora, quando a Fense fala de proteção, existe uma identidade por trás dessa mensagem.</span><span data-en>It was not simply swapping a logo, it gave the company a clearer personality. Now, when Fense talks about protection, there is an identity behind the message.</span></p>
-          <div class="tcard-author">
-            <img src="assets/depoimentos/danilo-veiga.webp" alt="" loading="lazy" decoding="async">
-            <div><div class="tcard-name">Danilo Veiga</div><div class="tcard-role"><span data-pt>Proprietário</span><span data-en>Owner</span></div></div>
-          </div>
-        </article>
-        <article class="tcard dark" style="--i:3;--r:2.4deg">
-          <svg class="tq" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-2 5-5 5v-2c1.4 0 2.5-1 2.7-2H7V7zm8 0h4v4c0 3-2 5-5 5v-2c1.4 0 2.5-1 2.7-2H15V7z"/></svg>
-          <p class="tcard-text"><span data-pt>O verde trouxe uma sofisticação muito mais interessante. O dourado deixa de ser a identidade inteira e passa a ser um detalhe, e isso faz o produto aparecer mais.</span><span data-en>The green brought a much more interesting sophistication. Gold stops being the whole identity and becomes a detail, and that makes the product stand out more.</span></p>
-          <div class="tcard-author">
-            <img src="assets/depoimentos/rafaela-santos.webp" alt="" loading="lazy" decoding="async">
-            <div><div class="tcard-name">Rafaela Santos</div><div class="tcard-role"><span data-pt>Proprietária</span><span data-en>Owner</span></div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ BLOG / INSIGHTS ============ -->
-  <section class="blog" id="blog">
-    <div class="wrap">
-      <div class="blog-head">
-        <h2 class="blog-title"><span data-pt>O que a gente aprende, escrito por extenso</span><span data-en>What we learn, written out</span></h2>
-        <div class="blog-aside">
-          <p class="blog-sub"><span data-pt>Ideias ousadas e o pensamento por trás de cada projeto que entregamos.</span><span data-en>We fuel bold ideas, driving them forward with sharp strategy.</span></p>
-          <a href="blog.html" class="btn btn-primary">
-            <span class="roll" data-pt>Ver o Blog</span><span class="roll" data-en>View Blog</span>
-            <span class="arr-wrap"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-        </div>
-      </div>
-
-      <div class="blog-grid">
-        <a href="blog-rebranding-2026.html" class="bpost" data-reveal>
-          <div class="bpost-img" style="background-image:linear-gradient(180deg,rgba(10,11,13,.18),rgba(10,11,13,.62)),url(assets/blog/rebranding-2026.webp);background-size:cover;background-position:center"><span class="bh-cat"><span data-pt>Branding</span><span data-en>Branding</span></span></div>
-          <span class="bpost-cat"><span data-pt>Branding</span><span data-en>Branding</span></span>
-          <h3 class="bpost-title"><span data-pt>Rebranding em 2026: quando sua marca precisa mudar de verdade</span><span data-en>Rebranding in 2026: when your brand actually needs to change</span></h3>
-          <p class="bpost-desc"><span data-pt>Amazon, Jaguar, Dunkin e Avon mudaram de identidade. Os sinais reais de que sua marca precisa de rebranding e os riscos de errar a mão.</span><span data-en>Amazon, Jaguar, Dunkin and Avon all changed identity. The real signs your brand needs a rebrand, total versus partial, and the risks of getting it wrong.</span></p>
-          <div class="bpost-author">
-            <img class="bpost-av" src="assets/equipe/eduardo-avatar.webp" alt="" loading="lazy" decoding="async">
-            <div><div class="bpost-name">Eduardo Araujo</div><div class="bpost-date"><span data-pt>20 jul 2026</span><span data-en>jul 20, 2026</span></div></div>
-          </div>
-        </a>
-        <a href="blog-algoritmos-ia-marcas.html" class="bpost" data-reveal>
-          <div class="bpost-img" style="background-image:linear-gradient(180deg,rgba(10,11,13,.18),rgba(10,11,13,.62)),url(assets/blog/algoritmos-ia-marcas.webp);background-size:cover;background-position:center"><span class="bh-cat"><span data-pt>Estratégia</span><span data-en>Strategy</span></span></div>
-          <span class="bpost-cat"><span data-pt>Estratégia</span><span data-en>Strategy</span></span>
-          <h3 class="bpost-title"><span data-pt>Do algoritmo à IA: como as marcas são encontradas em 2026</span><span data-en>From algorithm to AI: how brands get found in 2026</span></h3>
-          <p class="bpost-desc"><span data-pt>O grafo social morreu e o grafo de interesse tomou o lugar. O que mudou nos algoritmos e por que storytelling virou requisito técnico.</span><span data-en>The social graph is dead and the interest graph took over. What changed in the algorithms, what Generative Engine Optimization is, and why storytelling became a technical requirement.</span></p>
-          <div class="bpost-author">
-            <img class="bpost-av" src="assets/equipe/eduardo-avatar.webp" alt="" loading="lazy" decoding="async">
-            <div><div class="bpost-name">Eduardo Araujo</div><div class="bpost-date"><span data-pt>6 jul 2026</span><span data-en>jul 6, 2026</span></div></div>
-          </div>
-        </a>
-        <a href="blog-la28-superbloom.html" class="bpost" data-reveal>
-          <div class="bpost-img" style="background-image:linear-gradient(180deg,rgba(10,11,13,.18),rgba(10,11,13,.62)),url(assets/blog/la28-superbloom.webp);background-size:cover;background-position:center"><span class="bh-cat"><span data-pt>Design</span><span data-en>Design</span></span></div>
-          <span class="bpost-cat"><span data-pt>Design</span><span data-en>Design</span></span>
-          <h3 class="bpost-title"><span data-pt>LA28: o Superbloom e a identidade que muda de forma</span><span data-en>LA28: the Superbloom and an identity that changes shape</span></h3>
-          <p class="bpost-desc"><span data-pt>Los Angeles revelou o Look of the Games em março de 2026: treze padrões inspirados no superflorescimento da Califórnia e um &quot;A&quot; que nunca é o mesmo.</span><span data-en>Los Angeles revealed the Look of the Games in March 2026. Thirteen patterns inspired by the California superbloom, custom type and an &quot;A&quot; that is never the same.</span></p>
-          <div class="bpost-author">
-            <img class="bpost-av" src="assets/equipe/eduardo-avatar.webp" alt="" loading="lazy" decoding="async">
-            <div><div class="bpost-name">Eduardo Araujo</div><div class="bpost-date"><span data-pt>15 jun 2026</span><span data-en>jun 15, 2026</span></div></div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FINAL CTA ============ -->
-  <section class="cta" id="contact">
-    <div class="wrap cta-inner">
-      <span class="cta-label"><svg viewBox="0 0 24 24"><path d="M12 0c.6 6 5.4 10.8 12 12-6.6 1.2-11.4 6-12 12-.6-6-5.4-10.8-12-12C6.6 10.8 11.4 6 12 0z"/></svg><span data-pt>Pronto pra começar?</span><span data-en>Ready to start?</span></span>
-      <h2 class="cta-head"><span data-pt>Vamos tirar a sua ideia do papel</span><span data-en>Let's bring your idea to life</span></h2>
-      <a href="contato.html" class="btn btn-primary">
-        <span class="roll" data-pt>Começar um projeto</span><span class="roll" data-en>Start a project</span>
-        <span class="arr-wrap"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  <div class="rodape-base">
+    <p>© 2026 Slowexe</p>
+    <div class="rodape-redes">
+      <a href="https://www.instagram.com/hascunho/" target="_blank" rel="noopener" aria-label="Instagram da Slowexe" data-en-label="Slowexe on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="ponto" cx="17.3" cy="6.7" r="1.1"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/company/slowexe/" target="_blank" rel="noopener" aria-label="LinkedIn da Slowexe" data-en-label="Slowexe on LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8.2 10.6v5.9M11.8 16.5v-5.9M11.8 13.4c0-1.7 1.1-2.9 2.5-2.9s2.4 1 2.4 2.9v3.1"/><circle class="ponto" cx="8.2" cy="7.6" r="1.1"/></svg>
       </a>
     </div>
-    <div class="ribbons">
-      <a href="contato.html" class="ribbon r1"><div class="ribbon-track">
-        <span class="ribbon-item"><span data-pt>Vamos Começar</span><span data-en>Let's Get Started</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6 5.4 10.8 12 12-6.6 1.2-11.4 6-12 12-.6-6-5.4-10.8-12-12C6.6 10.8 11.4 6 12 0z"/></svg></span>
-        <span class="ribbon-item"><span data-pt>Vamos Começar</span><span data-en>Let's Get Started</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6 5.4 10.8 12 12-6.6 1.2-11.4 6-12 12-.6-6-5.4-10.8-12-12C6.6 10.8 11.4 6 12 0z"/></svg></span>
-        <span class="ribbon-item"><span data-pt>Vamos Começar</span><span data-en>Let's Get Started</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6 5.4 10.8 12 12-6.6 1.2-11.4 6-12 12-.6-6-5.4-10.8-12-12C6.6 10.8 11.4 6 12 0z"/></svg></span>
-        <span class="ribbon-item"><span data-pt>Vamos Começar</span><span data-en>Let's Get Started</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6 5.4 10.8 12 12-6.6 1.2-11.4 6-12 12-.6-6-5.4-10.8-12-12C6.6 10.8 11.4 6 12 0z"/></svg></span>
-      </div></a>
-      <a href="contato.html" class="ribbon r2"><div class="ribbon-track">
-        <span class="ribbon-item"><span data-pt>Design • Tecnologia</span><span data-en>Design • Technology</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6 5.4 10.8 12 12-6.6 1.2-11.4 6-12 12-.6-6-5.4-10.8-12-12C6.6 10.8 11.4 6 12 0z"/></svg></span>
-        <span class="ribbon-item"><span data-pt>Design • Tecnologia</span><span data-en>Design • Technology</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6 5.4 10.8 12 12-6.6 1.2-11.4 6-12 12-.6-6-5.4-10.8-12-12C6.6 10.8 11.4 6 12 0z"/></svg></span>
-        <span class="ribbon-item"><span data-pt>Design • Tecnologia</span><span data-en>Design • Technology</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6 5.4 10.8 12 12-6.6 1.2-11.4 6-12 12-.6-6-5.4-10.8-12-12C6.6 10.8 11.4 6 12 0z"/></svg></span>
-        <span class="ribbon-item"><span data-pt>Design • Tecnologia</span><span data-en>Design • Technology</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6 5.4 10.8 12 12-6.6 1.2-11.4 6-12 12-.6-6-5.4-10.8-12-12C6.6 10.8 11.4 6 12 0z"/></svg></span>
-      </div></a>
-    </div>
-  </section>
+    <p class="fraco" data-en="Design and technology">Design e tecnologia</p>
+  </div>
+</footer>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot-top">
-        <div class="foot-brand">
-          <a href="./" class="logo" aria-label="Slowexe, home"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475.57 97.94" aria-hidden="true" focusable="false"><g transform="translate(-52.15 -1388.8)"><g>
-        <path fill="#d85a4d" d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95ZM136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
-        <g>
-          <path fill="currentColor" d="M209.16,1470.4c-4.17,0-7.88-.44-11.14-1.33-3.26-.89-6.02-2.18-8.29-3.89-2.28-1.71-4.01-3.82-5.21-6.35-1.2-2.53-1.8-5.4-1.8-8.62l12.23-3.41c.06,2.97.74,5.4,2.04,7.3,1.29,1.9,3.06,3.29,5.31,4.17,2.24.89,4.75,1.33,7.54,1.33,2.59,0,4.8-.33,6.63-.99,1.83-.66,3.24-1.55,4.22-2.65.98-1.1,1.47-2.35,1.47-3.74,0-1.64-.63-2.99-1.9-4.03-1.27-1.04-2.97-1.91-5.12-2.61-2.15-.7-4.58-1.39-7.3-2.09-2.97-.69-5.88-1.48-8.72-2.37-2.84-.89-5.43-2.02-7.77-3.41-2.34-1.39-4.22-3.18-5.64-5.35-1.42-2.18-2.13-4.94-2.13-8.29,0-3.85.98-7.19,2.94-10,1.96-2.81,4.77-4.99,8.44-6.54,3.66-1.55,8.02-2.32,13.08-2.32s9.48.79,13.27,2.37c3.79,1.58,6.71,3.86,8.77,6.82,2.05,2.97,3.05,6.51,2.99,10.62l-12.42,2.94c.06-1.96-.21-3.69-.81-5.21-.6-1.52-1.44-2.76-2.51-3.74s-2.42-1.74-4.03-2.28c-1.61-.54-3.46-.81-5.54-.81-2.34,0-4.35.32-6.02.95-1.67.63-2.94,1.47-3.79,2.51-.85,1.04-1.28,2.26-1.28,3.65,0,1.7.65,3.08,1.94,4.12,1.3,1.04,3.06,1.91,5.31,2.61,2.24.7,4.75,1.39,7.53,2.08,2.72.63,5.47,1.37,8.25,2.23,2.78.85,5.35,1.98,7.72,3.36,2.37,1.39,4.28,3.24,5.73,5.54,1.45,2.31,2.18,5.2,2.18,8.67,0,3.92-1.03,7.28-3.08,10.09-2.05,2.81-5.04,4.96-8.95,6.45-3.92,1.48-8.63,2.23-14.12,2.23Z"/>
-          <path fill="currentColor" d="M241.19,1469.08v-67.01h13.46v67.01h-13.46Z"/>
-          <path fill="currentColor" d="M285.45,1470.4c-4.87,0-9.18-.98-12.94-2.94-3.76-1.96-6.7-4.88-8.82-8.77-2.12-3.89-3.18-8.74-3.18-14.55s1.07-10.84,3.22-14.69c2.15-3.86,5.12-6.73,8.91-8.63s8.06-2.84,12.8-2.84,9.27.98,13.03,2.94c3.76,1.96,6.7,4.87,8.82,8.72,2.12,3.86,3.17,8.72,3.17,14.59s-1.09,10.85-3.27,14.74c-2.18,3.89-5.17,6.76-8.95,8.62-3.79,1.87-8.06,2.8-12.8,2.8ZM285.83,1460.26c2.34,0,4.31-.58,5.93-1.75,1.61-1.17,2.84-2.9,3.69-5.21.85-2.3,1.28-5.07,1.28-8.29,0-3.48-.44-6.41-1.33-8.82s-2.2-4.25-3.93-5.55c-1.74-1.29-3.84-1.94-6.3-1.94-2.34,0-4.31.57-5.92,1.71-1.61,1.14-2.84,2.86-3.69,5.17-.85,2.31-1.28,5.1-1.28,8.39,0,5.25,1.01,9.27,3.03,12.09,2.02,2.81,4.87,4.22,8.53,4.22Z"/>
-          <path fill="currentColor" d="M323.74,1469.08l-12.32-49.76h14.31l6.92,38.67h1.23l8.06-38.67h15.83l8.06,38.67h1.23l7.11-38.67h13.74l-12.32,49.76h-18.39l-7.11-37.25h-1.14l-7.01,37.25h-18.2Z"/>
-          <path fill="currentColor" d="M414.07,1470.4c-4.3,0-8.02-.6-11.18-1.8-3.16-1.2-5.8-2.92-7.91-5.17-2.12-2.24-3.7-4.91-4.74-8.01-1.04-3.1-1.56-6.54-1.56-10.33s.52-7.33,1.56-10.62c1.04-3.28,2.58-6.16,4.6-8.62,2.02-2.46,4.57-4.39,7.63-5.78,3.06-1.39,6.62-2.08,10.66-2.08s7.36.66,10.33,1.99c2.97,1.33,5.4,3.22,7.3,5.69,1.9,2.46,3.24,5.45,4.03,8.96.79,3.51,1,7.44.62,11.8l-38.01.47v-7.58l29.1-.38-3.6,4.08c.38-3.22.19-5.89-.57-8.01-.76-2.12-1.93-3.69-3.51-4.74s-3.44-1.57-5.59-1.57c-2.46,0-4.55.65-6.26,1.94-1.7,1.3-3,3.13-3.89,5.5-.89,2.37-1.33,5.23-1.33,8.58,0,5.31,1.09,9.23,3.27,11.75,2.18,2.53,5.2,3.79,9.05,3.79,1.77,0,3.25-.24,4.45-.71,1.2-.47,2.18-1.1,2.94-1.9.76-.79,1.34-1.7,1.75-2.75s.68-2.1.81-3.18l12.13,1.8c-.25,2.27-.85,4.42-1.8,6.45-.95,2.02-2.29,3.81-4.03,5.35-1.74,1.55-3.95,2.78-6.63,3.7-2.69.91-5.89,1.37-9.62,1.37Z"/>
-          <path fill="currentColor" d="M433.41,1469.08l16.3-24.93-16.3-24.83h15.83l8.82,18.01h1.14l8.72-18.01h15.73l-16.11,24.83,16.3,24.93h-15.92l-8.72-18.01h-1.14l-8.91,18.01h-15.73Z"/>
-          <path fill="currentColor" d="M505.65,1470.4c-4.3,0-8.02-.6-11.18-1.8-3.16-1.2-5.8-2.92-7.92-5.17s-3.69-4.91-4.74-8.01c-1.04-3.1-1.56-6.54-1.56-10.33s.52-7.33,1.56-10.62c1.04-3.28,2.57-6.16,4.6-8.62,2.02-2.46,4.56-4.39,7.63-5.78,3.06-1.39,6.62-2.08,10.66-2.08s7.36.66,10.33,1.99c2.97,1.33,5.4,3.22,7.3,5.69,1.89,2.46,3.24,5.45,4.03,8.96.79,3.51.99,7.44.62,11.8l-38.01.47v-7.58l29.1-.38-3.6,4.08c.38-3.22.19-5.89-.57-8.01-.76-2.12-1.93-3.69-3.51-4.74-1.58-1.04-3.44-1.57-5.59-1.57-2.46,0-4.55.65-6.26,1.94-1.71,1.3-3,3.13-3.89,5.5-.89,2.37-1.33,5.23-1.33,8.58,0,5.31,1.09,9.23,3.27,11.75,2.18,2.53,5.2,3.79,9.05,3.79,1.77,0,3.25-.24,4.45-.71,1.2-.47,2.18-1.1,2.94-1.9.76-.79,1.34-1.7,1.75-2.75s.68-2.1.81-3.18l12.13,1.8c-.25,2.27-.85,4.42-1.8,6.45-.95,2.02-2.29,3.81-4.03,5.35-1.74,1.55-3.95,2.78-6.63,3.7-2.69.91-5.89,1.37-9.62,1.37Z"/>
-        </g>
-      </g></g></svg></a>
-          <p class="foot-tag"><span data-pt>Design e tecnologia para marcas que não param de crescer.</span><span data-en>Design and technology for brands that never stop growing.</span></p>
-          <div class="foot-social">
-            <a href="https://www.instagram.com/hascunho/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
-            <a href="https://www.behance.net/edu_ardoara85a" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg></a>
-          </div>
-        </div>
-        <div class="foot-cols">
-          <div class="foot-col">
-            <p class="foot-h"><span data-pt>Serviços</span><span data-en>Services</span></p>
-            <a href="servicos.html#d-uiux" class="flink"><span data-pt>UI/UX Design</span><span data-en>UI/UX Design</span></a>
-            <a href="servicos.html#d-web" class="flink"><span data-pt>Web Design</span><span data-en>Web Design</span></a>
-            <a href="servicos.html#d-app" class="flink"><span data-pt>Design de App</span><span data-en>Mobile App</span></a>
-            <a href="servicos.html#d-lp" class="flink"><span data-pt>Landing Pages</span><span data-en>Landing Pages</span></a>
-            <a href="servico-branding.html" class="flink"><span data-pt>Branding</span><span data-en>Branding</span></a>
-          </div>
-          <div class="foot-col">
-            <p class="foot-h"><span data-pt>Empresa</span><span data-en>Company</span></p>
-            <a href="#about" class="flink"><span data-pt>Sobre</span><span data-en>About</span></a>
-            <a href="projetos.html" class="flink"><span data-pt>Projetos</span><span data-en>Works</span></a>
-            <a href="blog.html" class="flink"><span>Blog</span></a>
-            <a href="contato.html" class="flink"><span data-pt>Contato</span><span data-en>Contact</span></a>
-          </div>
-          <div class="foot-col">
-            <p class="foot-h"><span data-pt>Recursos</span><span data-en>Resources</span></p>
-            <a href="#why" class="flink"><span data-pt>Por que a Slowexe</span><span data-en>Why Slowexe</span></a>
-            <a href="#feedback" class="flink"><span data-pt>Avaliações</span><span data-en>Reviews</span></a>
-            <a href="#solutions" class="flink"><span data-pt>Soluções</span><span data-en>Solutions</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="foot-bottom">
-          <a class="foot-priv" href="privacidade.html"><span data-pt>Política de Privacidade</span><span data-en>Privacy Policy</span></a>
-        <span>© 2026 Slowexe. <span data-pt>Todos os direitos reservados.</span><span data-en>All rights reserved.</span></span>
-        <span><span data-pt>Feito com cuidado em cada pixel.</span><span data-en>Crafted with care, pixel by pixel.</span></span>
-      </div>
-    </div>
-  </footer>
-
-<script>
-  // header scroll state + hide on scroll down / show on scroll up
-  const header=document.getElementById('header');
-  let lastY=window.scrollY;
-  const onScroll=()=>{
-    const y=window.scrollY;
-    header.classList.toggle('scrolled',y>20);
-    if(y>lastY && y>140){ header.classList.add('hide'); }     // scrolling down
-    else if(y<lastY){ header.classList.remove('hide'); }       // scrolling up
-    lastY=y;
-  };
-  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
-
-  // notification promo panel: toggle on bell, close on outside click / Esc
-  (function(){
-    const notif=document.querySelector('.notif'); if(!notif) return;
-    const bell=document.getElementById('bellBtn');
-    bell.addEventListener('click',(e)=>{
-      e.stopPropagation();
-      const open=notif.classList.toggle('open');
-      bell.setAttribute('aria-expanded',open);
-    });
-    document.addEventListener('click',(e)=>{ if(!notif.contains(e.target)) notif.classList.remove('open'); });
-    document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') notif.classList.remove('open'); });
-  })();
-
-  // split labels into per-letter stacked copies (Halo-style text roll)
-  document.querySelectorAll('.roll').forEach(el=>{
-    const text=el.textContent;el.textContent='';
-    [...text].forEach((ch,i)=>{
-      const c=ch===' '?' ':ch;
-      const ltr=document.createElement('span');
-      ltr.className='ltr';ltr.style.setProperty('--i',i);
-      const ch2=c===' '?' ':c;
-      const c3=(c===String.fromCharCode(32))?String.fromCharCode(160):c;
-      const a=document.createElement('span');a.className='a';a.textContent=c3;
-      const b=document.createElement('span');b.className='b';b.textContent=c3;b.setAttribute('aria-hidden','true');
-      ltr.appendChild(a);ltr.appendChild(b);el.appendChild(ltr);
-    });
-  });
-
-  // mega-menu: add a chevron that slides in on hover
-  document.querySelectorAll('.mega-link').forEach(a=>{
-    a.insertAdjacentHTML('beforeend','<svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>');
-  });
-
-  // footer links: whole-text roll (duplicate the line, slide up on hover)
-  document.querySelectorAll('.flink').forEach(a=>{
-    const inner=a.innerHTML;
-    a.innerHTML='<span class="flink-mask"><span class="flink-in"><span class="flink-row">'+inner+'</span><span class="flink-row">'+inner+'</span></span></span>';
-  });
-  // footer social icons: duplicate the icon for the slide-swap (same as the arrow)
-  document.querySelectorAll('.foot-social a').forEach(a=>{
-    const svg=a.querySelector('svg'); if(svg) a.appendChild(svg.cloneNode(true));
-  });
-
-  // language toggle
-  const body=document.body;
-  const setLang=(lang)=>{
-    body.classList.toggle('lang-en',lang==='en');
-    body.classList.toggle('lang-pt',lang==='pt');
-    document.documentElement.lang=lang;
-    document.querySelectorAll('[data-set-lang]').forEach(b=>b.classList.toggle('active',b.dataset.setLang===lang));
-    try{localStorage.setItem('slowexe-lang',lang)}catch(e){}
-    document.dispatchEvent(new Event('langchange'));
-  };
-  document.querySelectorAll('[data-set-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.setLang)));
-  try{const saved=localStorage.getItem('slowexe-lang');if(saved)setLang(saved);}catch(e){}
-
-  // staggered reveal on load + on scroll
-  const reveals=[...document.querySelectorAll('[data-reveal]')];
-  const io=new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{if(e.isIntersecting){
-      const group=e.target.closest('.cards')?[...e.target.closest('.cards').children].indexOf(e.target):0;
-      setTimeout(()=>e.target.classList.add('in'),group*90);
-      io.unobserve(e.target);
-    }});
-  },{threshold:.15});
-  // hero text reveals with quick stagger
-  window.addEventListener('load',()=>{
-    const heroItems=[...document.querySelectorAll('.hero-inner [data-reveal]')];
-    heroItems.forEach((el,i)=>setTimeout(()=>el.classList.add('in'),120+i*120));
-    document.querySelectorAll('.cards [data-reveal], .about [data-reveal], .works [data-reveal], .solutions [data-reveal], .why [data-reveal], .blog [data-reveal]').forEach(el=>io.observe(el));
-  });
-
-  // ===== Our Best Works: build 3D cube letters, play 3D intro once on enter =====
-  (function(){
-    const heads=[...document.querySelectorAll('.works-head')];
-    if(!heads.length) return;
-    heads.forEach(head=>{
-      let idx=0;
-      head.querySelectorAll('.ln').forEach(ln=>{
-        [...ln.childNodes].forEach(node=>{
-          if(node.nodeType!==3) return;
-          const frag=document.createDocumentFragment();
-          [...node.textContent].forEach(ch=>{
-            if(ch===' '){frag.appendChild(document.createTextNode(' '));return;}
-            const cube=document.createElement('span');
-            cube.className='cube3d';cube.style.setProperty('--i',idx++);
-            ['front','top','back','bottom'].forEach(f=>{
-              const face=document.createElement('span');
-              face.className='cf cf-'+f;face.textContent=ch;cube.appendChild(face);
-            });
-            frag.appendChild(cube);
-          });
-          ln.replaceChild(frag,node);
-        });
-      });
-    });
-    // play once when it enters view; reset when fully out so it replays on return-to-top / refresh
-    const obs=new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting && e.intersectionRatio>=0.35){ e.target.classList.add('in'); }
-        else if(e.intersectionRatio===0){ e.target.classList.remove('in'); }
-      });
-    },{threshold:[0,0.35,1]});
-    heads.forEach(h=>obs.observe(h));
-
-    // fit each title to the viewport width so it stays centered and never overflows
-    //
-    // Em tela estreita a medida NAO e a linha inteira, e sim a maior palavra.
-    // Cabendo tudo numa linha so, "Nossos Trabalhos" caia pra 38px no celular,
-    // menor que o h1 do hero: a secao do display gigante virava a menor da
-    // pagina. Deixando quebrar por palavra, o tipo volta a ser display.
-    // A medicao PRECISA acontecer com nowrap. Com o texto ja quebrado, o
-    // retangulo do Range vira a uniao das linhas e devolve a largura do
-    // container, nao a da palavra: foi isso que deixou "TRABALHOS" cortado
-    // no meio, porque a conta achava que cabia.
-    function larguraDaMaiorPalavra(ln){
-      const antes=ln.style.whiteSpace;
-      ln.style.whiteSpace='nowrap';
-      const grupos=[]; let atual=[];
-      [...ln.childNodes].forEach(n=>{
-        if(n.nodeType===3 && !n.textContent.trim()){ if(atual.length){grupos.push(atual);atual=[];} return; }
-        atual.push(n);
-      });
-      if(atual.length) grupos.push(atual);
-      let maior=0;
-      grupos.forEach(g=>{
-        const r=document.createRange();
-        r.setStartBefore(g[0]); r.setEndAfter(g[g.length-1]);
-        maior=Math.max(maior, r.getBoundingClientRect().width);
-      });
-      ln.style.whiteSpace=antes;
-      return maior;
-    }
-    function fitWorks(){
-      const estreito=window.innerWidth<=760;
-      heads.forEach(h=>{
-        const ln=h.querySelector('.ln'); if(!ln) return;
-        ln.style.whiteSpace='';
-        h.style.fontSize='100px';
-        const w=estreito?larguraDaMaiorPalavra(ln):ln.scrollWidth;
-        if(!w) return;                                       // skip hidden language
-        const box=h.closest('.wrap');
-        const avail=(box?box.clientWidth:window.innerWidth)-48;  // align to content column (24px padding each side)
-        let size=100*avail/w;
-        size=Math.max(28,Math.min(size,170));
-        h.style.fontSize=size.toFixed(1)+'px';
-        // so libera a quebra depois de dimensionado, e sempre entre palavras
-        ln.style.whiteSpace=estreito?'normal':'';
-      });
-    }
-    fitWorks();
-    window.addEventListener('resize',fitWorks);
-    document.addEventListener('langchange',fitWorks);
-    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitWorks);}
-  })();
-
-  // ===== scroll-driven text fill (About + Why) =====
-  (function(){
-    const blocks=[...document.querySelectorAll('.fill-block')];
-    if(!blocks.length) return;
-    const LIGHT=[210,204,193], DARK=[10,11,13];
-    blocks.forEach(block=>{
-      block.querySelectorAll('.fill').forEach(el=>{
-        const tokens=el.textContent.split(/(\s+)/); el.textContent='';
-        tokens.forEach(tok=>{
-          if(tok==='') return;
-          if(/^\s+$/.test(tok)){ el.appendChild(document.createTextNode(tok)); }
-          else{ const s=document.createElement('span'); s.className='fw'; s.textContent=tok; el.appendChild(s); }
-        });
-      });
-    });
-    const wordsFor=(block)=>{const lang=document.documentElement.lang==='en'?'en':'pt';return [...block.querySelectorAll('.fill[data-'+lang+'] .fw')];};
-    const paint=()=>{
-      const vh=window.innerHeight;
-      blocks.forEach(block=>{
-        const words=block.__words||(block.__words=wordsFor(block));
-        const r=block.getBoundingClientRect();
-        let p=(vh*0.85 - r.top)/(r.height + vh*0.45);
-        p=Math.max(0,Math.min(1,p));
-        const N=words.length, W=5;
-        for(let i=0;i<N;i++){
-          let local=(p*(N+W) - i)/W; local=local<0?0:local>1?1:local;
-          words[i].style.color='rgb('+Math.round(LIGHT[0]+(DARK[0]-LIGHT[0])*local)+','+Math.round(LIGHT[1]+(DARK[1]-LIGHT[1])*local)+','+Math.round(LIGHT[2]+(DARK[2]-LIGHT[2])*local)+')';
-        }
-      });
-    };
-    const rebuild=()=>{blocks.forEach(b=>b.__words=wordsFor(b));paint();};
-    let ticking=false;
-    window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{paint();ticking=false;});}},{passive:true});
-    window.addEventListener('resize',rebuild);
-    document.addEventListener('langchange',rebuild);
-    rebuild();
-  })();
-
-  // ===== Projects: stacking cards on scroll (Scalient style) =====
-  (function(){
-    const stack=document.querySelector('.stack'); if(!stack) return;
-    // vid: case com capa animada. A caixa aqui e 2/1 e o mp4 e 16:9, entao o
-    // recorte tira 11% da altura, que a arte centralizada absorve.
-    const data=[
-      {name:'Artta',date:'Mercado financeiro',dateEn:'Finance',img:'assets/cases/artta-01.webp',vid:'artta',href:'projeto-artta.html'},
-      {name:'Sabores de Curitiba',date:'Gastronomia',dateEn:'Food & Drink',img:'assets/cases/sabores-01.webp',vid:'sabores',href:'projeto-sabores.html'},
-      {name:'Duo Garage',date:'Automotivo',dateEn:'Automotive',img:'assets/cases/duo-01.webp',vid:'duo',href:'projeto-duo.html'},
-      {name:'Fense Seguros',date:'Seguros',dateEn:'Insurance',img:'assets/cases/fense-01.webp',vid:'fense',href:'projeto-fense.html'}
-    ];
-    const L=()=>document.documentElement.lang==='en'?'en':'pt';
-    const refs=[];
-    const pre=[...stack.querySelectorAll('.scard')];
-    data.forEach((p,i)=>{
-      if(pre[i]){const a=pre[i];refs.push({lk:a.querySelector('.lk'),dt:a.querySelector('.scard-date'),p:p});return;}
-      const a=document.createElement('a');a.className='scard';a.href=p.href||'projetos.html';a.style.setProperty('--i',i);
-      a.innerHTML=
-        // a legenda vive DENTRO da midia: entra por cima da imagem no hover
-        '<div class="scard-media">'+
-          (p.vid
-            ? '<video class="scard-vid" muted loop playsinline preload="none" poster="assets/videos/'+p.vid+'-poster.webp" aria-label="'+p.name+', '+p.date+'"><source src="assets/videos/'+p.vid+'.mp4" type="video/mp4"></video>'
-            : '<img src="'+p.img+'" alt="'+p.name+', '+p.date+'" loading="lazy" decoding="async">')+
-          '<div class="scard-foot">'+
-            '<div class="scard-meta"><h3 class="scard-name">'+p.name+'</h3><span class="scard-date">'+p.date+'</span></div>'+
-            '<span class="scard-link"><span class="lk"></span>'+
-              '<span class="arr-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'+
-            '</span>'+
-          '</div>'+
-        '</div>';
-      stack.appendChild(a);
-      refs.push({lk:a.querySelector('.lk'),dt:a.querySelector('.scard-date'),p:p});
-    });
-    const fill=()=>{const en=L()==='en',t=en?'View Project':'Ver projeto';
-      refs.forEach(r=>{r.lk.textContent=t;if(r.dt)r.dt.textContent=(en&&r.p.dateEn)?r.p.dateEn:r.p.date;});};
-    document.addEventListener('langchange',fill); fill();
-
-    // stacking depth: as the next card rises to cover, the current one lifts + scales down a touch
-    const cards=[...stack.querySelectorAll('.scard')];
-    const update=()=>{
-      const vh=window.innerHeight, top=96;
-      cards.forEach((c,i)=>{
-        const next=cards[i+1];
-        if(!next){c.style.transform='';return;}
-        const nr=next.getBoundingClientRect();
-        let p=(vh*0.9 - nr.top)/(vh*0.9 - top);
-        p=Math.max(0,Math.min(1,p));
-        c.style.transformOrigin='center top';
-        c.style.transform='translateY('+(-24*p).toFixed(1)+'px) scale('+(1-0.06*p).toFixed(3)+')';
-      });
-    };
-    let t=false;
-    window.addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(()=>{update();t=false;});}},{passive:true});
-    window.addEventListener('resize',update); update();
-  })();
-
-  // ===== feedback: position stacking cards below the sticky title =====
-  (function(){
-    const sec=document.querySelector('.feedback'); if(!sec) return;
-    const title=sec.querySelector('.fb-title'), stack=sec.querySelector('.fb-stack');
-    const fit=()=>{
-      const stickTop=parseInt(getComputedStyle(title).top)||88;
-      stack.style.setProperty('--cardtop',(stickTop + title.offsetHeight + 18)+'px');
-    };
-    fit();
-    window.addEventListener('resize',fit);
-    document.addEventListener('langchange',fit);
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-  })();
-
-  // ===== infinite logo marquee (duplicate track for a seamless loop) =====
-  (function(){
-    document.querySelectorAll('.sol-track,.wc-track,.ribbon-track').forEach(track=>{
-      track.insertAdjacentHTML('beforeend', track.innerHTML);
-    });
-  })();
-</script>
-<script>
-  (function(){
-    var cards=[].slice.call(document.querySelectorAll('.cards .card'));
-    var fine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-    if(fine){cards.forEach(function(card){
-      card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(760px) rotateX('+(-py*7).toFixed(2)+'deg) rotateY('+(px*9).toFixed(2)+'deg) translateY(-8px)';});
-      card.addEventListener('mouseleave',function(){card.style.transform='';});
-    });}
-    var nums=[].slice.call(document.querySelectorAll('.cards .num[data-count]'));
-    function countUp(el){var target=+el.getAttribute('data-count'),suf=el.getAttribute('data-suffix')||'',start=null,dur=1300;function step(t){if(!start)start=t;var p=Math.min((t-start)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(e*target)+suf;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
-    if('IntersectionObserver' in window && nums.length){
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);io.unobserve(e.target);}});},{threshold:.4});
-      nums.forEach(function(n){n.textContent='0'+(n.getAttribute('data-suffix')||'');io.observe(n);});
-    }
-  })();
-</script>
-<script id="deck-js">
-/* ============ HERO: BARALHO DE PROJETOS ============ */
-(function(){
-  var deck=document.getElementById('deckTrack');
-  if(!deck) return;
-  var cards=[].slice.call(deck.querySelectorAll('.deck-card'));
-  if(cards.length<3) return;
-
-  // .9s de movimento + .9s de descanso. O card precisa parar pra ser lido:
-  // com o intervalo colado na duracao a animacao nunca assenta.
-  var INTERVALO=1800;
-
-  // Cada posicao e a distancia do centro: escala e deslocamento X, ja no
-  // valor final que aparece na tela.
-  //
-  // Antes isso era translate3d(x,0,z) e a perspectiva do container encolhia
-  // os cards sozinha. Funcionava no desktop e QUEBRAVA no celular de verdade:
-  // o Safari do iOS achata transform-style:preserve-3d quando um ancestral
-  // tem overflow diferente de visible, e o .hero tem overflow:hidden. Achatado,
-  // o eixo Z e ignorado e todos os cards saem do mesmo tamanho.
-  //
-  // Os numeros abaixo sao exatamente o que a perspectiva de 1500px produzia
-  // (1500/(1500+z)), entao o desenho e o mesmo, sem depender de 3D:
-  //   z=-520 -> escala .743      z=-940 -> escala .615
-  // O X e razao da largura do card, pra o leque encolher junto com a tela.
-  var POS=[
-    {rx:0,      s:1,    o:1},
-    {rx:0.4602, s:0.743, o:1},
-    {rx:0.7624, s:0.615, o:1}
-  ];
-
-  var atual=0, timer=null, larguraCard=0;
-  var n=cards.length;
-
-  function posicionar(){
-    // offsetWidth, nao getBoundingClientRect: o rect ja vem com a escala
-    // aplicada, e aqui precisamos da largura de layout
-    larguraCard=cards[0].offsetWidth || 262;
-    for(var i=0;i<n;i++){
-      var d=((i-atual)%n+n)%n;           // 0..n-1 a partir do card da frente
-      var off=d>n/2 ? d-n : d;           // -metade .. +metade
-      var k=Math.min(Math.abs(off),POS.length-1);
-      var p=POS[k];
-      var lado=off<0?-1:1;
-      var c=cards[i];
-      c.style.transform='translateX('+(lado*p.rx*larguraCard).toFixed(1)+'px) scale('+p.s+')';
-      c.style.opacity=p.o;
-      c.style.zIndex=String(50-Math.abs(off));
-      c.classList.toggle('is-front',off===0);
-    }
-  }
-  function avancar(){ atual=(atual+1)%n; posicionar(); }
-  function tocar(){ if(!timer) timer=setInterval(avancar,INTERVALO); }
-  function parar(){ if(timer){ clearInterval(timer); timer=null; } }
-
-  posicionar();
-
-  var reduz=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  if(!(reduz && reduz.matches)) tocar();
-
-  // SEM pausa no hover. O baralho ocupa ~65% da tela (1265x474px), entao o
-  // mouse parado em qualquer lugar do meio da pagina congelava a rotacao e
-  // parecia que o carrossel tinha quebrado. Como os cards nao sao mais links,
-  // nao ha nada pra "segurar parado" pra clicar.
-
-  // nao gasta bateria rodando em aba escondida
-  document.addEventListener('visibilitychange',function(){
-    document.hidden?parar():tocar();
-  });
-  // o card muda de largura com a viewport: reposiciona sem animar o salto
-  var reTimer=null;
-  window.addEventListener('resize',function(){
-    clearTimeout(reTimer);
-    reTimer=setTimeout(posicionar,120);
-  });
-})();
-</script>
-<script id="mnav-js">
-/* ============ MENU MOBILE ============ */
-(function(){
-  var btn=document.querySelector('.menu-toggle');
-  var panel=document.getElementById('mnav');
-  var back=document.getElementById('mnavBackdrop');
-  if(!btn||!panel||!back)return;
-  var closeBtn=document.getElementById('mnavClose');
-  var lastFocus=null,timer=null;
-  panel.id='mnav';
-  btn.setAttribute('aria-controls','mnav');
-  btn.setAttribute('aria-expanded','false');
-  function open(){
-    clearTimeout(timer);
-    lastFocus=document.activeElement;
-    panel.hidden=false;back.hidden=false;
-    void panel.offsetWidth;
-    panel.classList.add('on');back.classList.add('on');
-    document.body.classList.add('mnav-open');
-    btn.setAttribute('aria-expanded','true');
-    if(closeBtn)closeBtn.focus();
-  }
-  function close(){
-    panel.classList.remove('on');back.classList.remove('on');
-    document.body.classList.remove('mnav-open');
-    btn.setAttribute('aria-expanded','false');
-    clearTimeout(timer);
-    timer=setTimeout(function(){panel.hidden=true;back.hidden=true;},500);
-    if(lastFocus&&lastFocus.focus)lastFocus.focus();
-  }
-  btn.addEventListener('click',function(){panel.classList.contains('on')?close():open();});
-  if(closeBtn)closeBtn.addEventListener('click',close);
-  back.addEventListener('click',close);
-  panel.addEventListener('click',function(e){if(e.target.closest('a'))close();});
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&panel.classList.contains('on'))close();
-  });
-  panel.addEventListener('keydown',function(e){
-    if(e.key!=='Tab')return;
-    var f=panel.querySelectorAll('a[href],button:not([disabled])');
-    if(!f.length)return;
-    var first=f[0],last=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
-  });
-  window.addEventListener('resize',function(){
-    if(window.innerWidth>760&&panel.classList.contains('on'))close();
-  });
-})();
-</script>
-<script id="cover-video-js">
-(function(){
-  var vs=[].slice.call(document.querySelectorAll('.pc-cover-video,.pg-vid,.scard-vid'));
-  if(!vs.length)return;
-  var parado=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(parado)return;
-  if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.play().catch(function(){})});return;}
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      var v=e.target;
-      if(e.isIntersecting){v.play().catch(function(){});}
-      else if(!v.paused){v.pause();}
-    });
-  },{threshold:0,rootMargin:'100px'});
-  vs.forEach(function(v){io.observe(v);});
-})();
-</script>
+<script src="assets/novo.js"></script>
 </body>
 </html>

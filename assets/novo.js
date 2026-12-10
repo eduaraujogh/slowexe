@@ -407,7 +407,7 @@ addEventListener('resize', () => { clearTimeout(amarrarPedido); amarrarPedido = 
 
   const manda = dados => window.Envio && typeof window.Envio.manda === 'function'
     ? window.Envio.manda(dados)
-    : new Promise(r => setTimeout(() => r(true), 900));   // protótipo: simulado
+    : Promise.resolve(false);   // sem o módulo de envio, nunca finge que enviou
 
   const agradece = nome => {
     const primeiro = nome.split(/\s+/)[0];

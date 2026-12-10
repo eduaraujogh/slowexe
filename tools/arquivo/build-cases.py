@@ -8,7 +8,8 @@ Conteúdo dos cases: dicionário CASES abaixo. Edite ali, não nos HTMLs gerados
 import os, re, io
 
 # o script vive em tools/, mas le e escreve na raiz do repo
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# arquivado em tools/arquivo/: a raiz do repo fica três níveis acima
+BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TPL  = os.path.join(BASE, 'projeto.html')
 
 # ordem = ordem na grid e na navegação prev/next
@@ -690,6 +691,7 @@ EXTRA_JS = '''<script id="cover-video-js">
 '''
 
 def main():
+    raise SystemExit('build-cases.py esta arquivado: o site novo usa tools/gerar-projetos.py (este arquivo so fornece os dados CASES).')
     tpl = io.open(TPL, encoding='utf-8').read()
     lines = tpl.split('\n')
     # localiza o intervalo do conteúdo do case (pc-hero -> fim do pc-navwrap)

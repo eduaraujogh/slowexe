@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-Páginas de projeto do redesign: redesign/projeto-<slug>.html, uma por case.
+Páginas de projeto do site: projeto-<slug>.html, na raiz, uma por case.
 
-O texto vem do mesmo CASES de tools/build-cases.py (o site atual), então os dois
-contam a mesma história. Aqui só muda o layout. Cada página monta apenas os blocos
+O texto vem do CASES de tools/arquivo/build-cases.py (só os dados; o build antigo
+não roda mais). Aqui só muda o layout. Cada página monta apenas os blocos
 que o case tem: capítulos (Artta, Grupo SBA), resultado em número, vídeo de capa,
-galeria longa ou curta. Cabeçalho, chamada e rodapé vêm de redesign/projetos.html,
+galeria longa ou curta. Cabeçalho, chamada e rodapé vêm de projetos.html,
 para não haver duas cópias do mesmo HTML para manter.
 
-Rode da raiz do repo:  python3 redesign/gerar-projetos.py
+Rode da raiz do repo:  python3 tools/gerar-projetos.py
 """
 import importlib.util, io, os, re
 from PIL import Image
@@ -16,7 +16,7 @@ from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 
-_spec = importlib.util.spec_from_file_location('cases', os.path.join(RAIZ, 'tools', 'build-cases.py'))
+_spec = importlib.util.spec_from_file_location('cases', os.path.join(RAIZ, 'tools', 'arquivo', 'build-cases.py'))
 cases = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(cases)
 CASES = cases.CASES
@@ -75,7 +75,7 @@ def galeria(lista, c):
         w, h = props[a]
         pt = f"{c['name']}, {c['tag_pt'].split('·')[-1].strip().lower()} ({i} de {n})"
         en = f"{c['name']}, {c['tag_en'].split('·')[-1].strip().lower()} ({i} of {n})"
-        return (f'<img src="../assets/cases/{a}" alt="{attr(pt)}" data-en-alt="{attr(en)}" '
+        return (f'<img src="assets/cases/{a}" alt="{attr(pt)}" data-en-alt="{attr(en)}" '
                 f'width="{w}" height="{h}" loading="lazy" decoding="async">')
 
     saida, i, passo = [], 0, 0   # passo % 3 == 0: imagem cheia; senão, um par
@@ -99,19 +99,19 @@ def capa(c, f):
     slug = c['slug']
     if c.get('video') and os.path.exists(os.path.join(VIDEOS_DIR, slug + '.mp4')):
         alt_pt, alt_en = cases.VIDEO_ALT.get(slug, (c['name'], c['name']))
-        return (f'<video class="caso-capa-midia" src="../assets/videos/{slug}.mp4" '
-                f'poster="../assets/videos/{slug}-poster.webp" muted loop playsinline preload="none" '
+        return (f'<video class="caso-capa-midia" src="assets/videos/{slug}.mp4" '
+                f'poster="assets/videos/{slug}-poster.webp" muted loop playsinline preload="none" '
                 f'aria-label="{attr(alt_pt)}" data-en-label="{attr(alt_en)}" data-video-area></video>')
     w, h = proporcao(f[0])
-    return (f'<img class="caso-capa-midia" src="../assets/cases/{f[0]}" alt="{attr(c["name"])}" '
+    return (f'<img class="caso-capa-midia" src="assets/cases/{f[0]}" alt="{attr(c["name"])}" '
             f'width="{w}" height="{h}" style="aspect-ratio:{w}/{h}" fetchpriority="high" decoding="async">')
 
 
 def miniatura(c):
     slug = c['slug']
     if os.path.exists(os.path.join(VIDEOS_DIR, slug + '-quadrado-poster.webp')):
-        return f'../assets/videos/{slug}-quadrado-poster.webp'
-    return f'../assets/cases/{slug}-quadrado.webp'
+        return f'assets/videos/{slug}-quadrado-poster.webp'
+    return f'assets/cases/{slug}-quadrado.webp'
 
 
 def servicos(c):
@@ -236,7 +236,7 @@ def corpo(c, k, total, prev, nxt):
 
 
 def main():
-    base = io.open(os.path.join(AQUI, 'projetos.html'), encoding='utf-8').read()
+    base = io.open(os.path.join(RAIZ, 'projetos.html'), encoding='utf-8').read()
     i0 = base.index('<main id="conteudo">') + len('<main id="conteudo">')
     i1 = base.index('  <section class="chamada"')
     cabeca, cauda = base[:i0], base[i1:]
@@ -249,9 +249,9 @@ def main():
         topo = re.sub(r'<meta name="description" content="[^"]*">',
                       '<meta name="description" content="%s">' % cases.descricao(c), topo, count=1)
         html = topo + '\n<div class="caso">\n' + corpo(c, k, total, prev, nxt) + '</div>\n\n' + cauda
-        destino = os.path.join(AQUI, 'projeto-%s.html' % c['slug'])
+        destino = os.path.join(RAIZ, 'projeto-%s.html' % c['slug'])
         io.open(destino, 'w', encoding='utf-8').write(html)
-        print('gerado  redesign/projeto-%s.html' % c['slug'])
+        print('gerado  projeto-%s.html' % c['slug'])
 
 
 if __name__ == '__main__':
