@@ -12,7 +12,7 @@ e os dados estruturados (JSON-LD). O endereço do site vem só de tools/siteconf
 Idempotente: rodar duas vezes dá o mesmo resultado. Página nova entra em PAGINAS abaixo.
 Os títulos e as descrições vêm do site antigo (já ranqueados), ajustados onde o conteúdo mudou.
 """
-import datetime, html, io, json, os, re, sys
+import datetime, hashlib, html, io, json, os, re, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, 'tools'))
@@ -61,6 +61,12 @@ for slug, (nome, tit, desc) in CASES.items():
     PAGINAS['projeto-%s.html' % slug] = (tit, desc, 'CreativeWork', nome)
 
 SERVICOS = [('Branding', 'marca'), ('Rebranding', 'marca'), ('Sites', 'sites'), ('UI/UX e produto digital', 'produto')]
+
+
+def v(rel):
+    """rel?v=<hash>: o endereço muda quando o arquivo muda, e navegador, Google e redes não ficam com a versão velha"""
+    with open(os.path.join(RAIZ, rel), 'rb') as f:
+        return '%s?v=%s' % (rel, hashlib.md5(f.read()).hexdigest()[:8])
 
 
 def url(pagina):
@@ -116,15 +122,15 @@ def dados(pagina, titulo, desc, tipo, nome):
 def bloco(pagina):
     titulo, desc, tipo, nome = PAGINAS[pagina]
     t, d = html.escape(titulo), html.escape(desc, quote=True)
-    img = URL + '/' + og_imagem(pagina)
+    img = URL + '/' + v(og_imagem(pagina))
     linhas = [
         '<!-- seo:inicio (gerado por tools/seo.py: mude lá, não aqui) -->',
         '<title>%s</title>' % t,
         '<meta name="description" content="%s">' % d,
         '<link rel="canonical" href="%s">' % url(pagina),
-        '<link rel="icon" href="favicon.ico" sizes="any">',
-        '<link rel="icon" href="favicon.svg" type="image/svg+xml">',
-        '<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">',
+        '<link rel="icon" href="%s" sizes="any">' % v('favicon.ico'),
+        '<link rel="icon" href="%s" type="image/svg+xml">' % v('favicon.svg'),
+        '<link rel="apple-touch-icon" href="%s">' % v('assets/icons/apple-touch-icon.png'),
         '<link rel="manifest" href="site.webmanifest">',
         '<meta name="theme-color" content="%s">' % TEMA,
         '<meta property="og:type" content="%s">' % ('article' if tipo == 'CreativeWork' else 'website'),
