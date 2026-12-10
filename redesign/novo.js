@@ -1,3 +1,22 @@
+/* Envio do formulário: o mesmo do site antigo (Web3Forms, mesma chave). A chave é pública por
+   definição: ela vive no código do cliente, e o próprio serviço documenta isso. Os formulários
+   (chamada da home e contato) usam window.Envio.manda(dados) e só mostram o "obrigado" quando
+   a mensagem saiu de verdade. */
+window.Envio = (function () {
+  var CHAVE = 'ccaae9fa-2c8d-488a-b7d7-adba01014357';
+  function manda(dados) {
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.assign({ access_key: CHAVE }, dados))
+    }).then(function (r) {
+      return r.json().then(function (j) { return r.ok && j.success === true; })
+                     .catch(function () { return false; });
+    }).catch(function () { return false; });
+  }
+  return { manda: manda };
+})();
+
 /* Slowexe, redesign: idioma, entrada da hero e o "Fale com a gente" que ganha foco no rodapé. */
 /* seguidor: faz um elemento seguir o mouse dentro de uma área, com atraso suave.
    Só mexe em translate (fica no compositor), mede a área ao entrar, no scroll e no resize,
@@ -329,8 +348,7 @@ addEventListener('resize', () => { clearTimeout(amarrarPedido); amarrarPedido = 
 /* chamada final: um formulário em frase. A pessoa completa "Oi, meu nome é ___" com nome,
    e-mail e/ou telefone; ao enviar, o botão vira um círculo, desenha um check, a frase sobe
    desfocando e o agradecimento entra palavra por palavra.
-   No site real o envio usa window.Envio (Web3Forms, como no contato atual); aqui no protótipo,
-   sem window.Envio, o envio é só simulado, então nenhum teste vira lead de verdade. */
+   O envio usa window.Envio (Web3Forms, definido no topo deste arquivo). */
 (() => {
   const sec = document.querySelector('.chamada');
   if (!sec) return;
