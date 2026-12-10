@@ -2,19 +2,19 @@
 
 > Estúdio de design e tecnologia. Une estratégia, identidade, desenvolvimento e experiência digital para construir marcas e produtos.
 
-A Slowexe é um estúdio fundado por Eduardo Araujo e Bruna Eich. Atende em português e inglês. Contato: hello@slowexe.com ou https://slowexe.com/contato.html
+A Slowexe é um estúdio de design e tecnologia de Curitiba, conduzido por Eduardo Araujo. Atende em português e inglês. Contato: hello@slowexe.com ou https://slowexe.com/contato.html
 
-Serviços prestados: UI/UX Design, Design de App, Auditoria de Produto, Web Design, Landing Pages, Web Redesign, Branding, Rebranding.
+Serviços: branding, rebranding, sites e produtos digitais (UI/UX).
 
-## Serviços
+## Páginas
 
-- [Serviços de branding, UI/UX e web design](https://slowexe.com/servicos.html): Branding, rebranding, UI/UX, design de app, web design e landing pages. Conheça os serviços da Slowexe e o processo por trás de cada entrega.
-- [Branding e identidade visual](https://slowexe.com/servico-branding.html): Construção de marca do posicionamento à identidade visual: símbolo, sistema de cores, tipografia e o manual que mantém tudo consistente na aplicação.
-- [Rebranding de marca: método e transição](https://slowexe.com/servico-rebranding.html): Rebranding com método: diagnóstico do que já existe, decisão entre mudança total ou parcial, e transição sem perder o que a marca já conquistou.
+- [Slowexe | Estúdio de design e tecnologia](https://slowexe.com/): A Slowexe é um estúdio de design e tecnologia. Unimos estratégia, identidade, desenvolvimento e experiência digital para construir marcas e produtos.
+- [Serviços de branding, sites e UI/UX](https://slowexe.com/servicos.html): Branding, rebranding, sites e produtos digitais (UI/UX). Conheça os serviços da Slowexe e o processo por trás de cada entrega.
+- [Projetos e cases de branding e design](https://slowexe.com/projetos.html): Cases de branding, UI/UX e web da Slowexe: Artta, Grupo SBA, Sabores de Curitiba, Thalles Consultoria, Fense Seguros, Duo Garage, Golden Vibes e outros.
+- [Contato e orçamento de projeto](https://slowexe.com/contato.html): Conte sobre o seu projeto e receba retorno em até 24 horas. Fale com o estúdio Slowexe.
 
 ## Projetos
 
-- [Projetos e cases de branding e design](https://slowexe.com/projetos.html): Cases de branding, UI/UX e web da Slowexe: Artta, Grupo SBA, Sabores de Curitiba, Thalles Consultoria, Fense Seguros, Duo Garage, Golden Vibes e outros.
 - [Artta: case de branding e UX/UI](https://slowexe.com/projeto-artta.html): Artta, mercado financeiro · branding e ux/ui. Um projeto de design de ponta a ponta: a marca e o manual que organiza o seu uso.
 - [Bioerde: case de branding](https://slowexe.com/projeto-bioerde.html): Bioerde, agronegócio · branding. Identidade visual e tom de voz construídos para transmitir confiança, modernidade e compromisso com a sustentabilidade.
 - [Duo Garage: case de identidade visual](https://slowexe.com/projeto-duo.html): Duo Garage, revenda de veículos · identidade visual. Identidade minimalista em preto e branco, apoiada no cinza para ganhar elegância.
@@ -23,18 +23,10 @@ Serviços prestados: UI/UX Design, Design de App, Auditoria de Produto, Web Desi
 - [Golden Vibes: case de branding](https://slowexe.com/projeto-golden-vibes.html): Golden Vibes, semijoias · branding. Um logotipo de traço fluido e contemporâneo, com ligaduras desenhadas à mão, como as peças.
 - [Marozi: case de identidade visual](https://slowexe.com/projeto-marozi.html): Marozi, moda · identidade visual. Um emblema geométrico construído a partir de triângulos sobrepostos, que forma uma pedra lapidada no centro.
 - [Riverside: case de identidade visual](https://slowexe.com/projeto-riverside.html): Riverside, outdoor · identidade visual. A letra R, inicial do nome, carrega em seus traços a silhueta de um punho cerrado, o gesto da comemoração.
-- [Sabores de Curitiba: case de identidade visual](https://slowexe.com/projeto-sabores.html): Sabores de Curitiba, gastronomia · identidade visual. O logotipo cresce em ondas, dando movimento ao design e sugerindo as sinapses despertadas…
+- [Sabores de Curitiba: case de identidade visual](https://slowexe.com/projeto-sabores.html): Sabores de Curitiba, gastronomia · identidade visual. O logotipo cresce em ondas, dando movimento ao design e sugerindo as sinapses despertadas pelo sabor.
 - [Grupo SBA: case de identidade visual](https://slowexe.com/projeto-sba.html): Grupo SBA, mercado financeiro · identidade visual. Criamos a marca do grupo e a levamos para dentro de casa: a identidade institucional.
-- [Thalles Consultoria: case de identidade visual](https://slowexe.com/projeto-thalles.html): Thalles Consultoria, consultoria financeira · identidade visual. Usando conceitos da Gestalt, transformamos o T inicial da marca em um isotipo que forma…
+- [Thalles Consultoria: case de identidade visual](https://slowexe.com/projeto-thalles.html): Thalles Consultoria, consultoria financeira · identidade visual. Usando conceitos da Gestalt, transformamos o T inicial da marca em um isotipo.
 
-## Blog
+## Legal
 
-- [Blog sobre branding e design de marca](https://slowexe.com/blog.html): Artigos sobre branding, identidade visual, rebranding e estratégia de marca, escritos pelo estúdio Slowexe.
-- [Do algoritmo à IA: como as marcas são encontradas em 2026](https://slowexe.com/blog-algoritmos-ia-marcas.html): O grafo social morreu e o grafo de interesse tomou o lugar. O que mudou nos algoritmos e por que storytelling virou requisito técnico.
-- [LA28: o Superbloom e a identidade que muda de forma](https://slowexe.com/blog-la28-superbloom.html): Los Angeles revelou o Look of the Games em março de 2026: treze padrões inspirados no superflorescimento da Califórnia e um "A" que nunca é o mesmo.
-- [De "Vencer não é pra todo mundo" a "Why Do It?": a virada da Nike](https://slowexe.com/blog-nike-why-do-it.html): Em 2024 a Nike apostou na dureza competitiva. Em 2025 entregou o "Just Do It" para uma nova geração perguntar por quê, dentro da estratégia Win Now.
-- [Rebranding em 2026: quando sua marca precisa mudar de verdade](https://slowexe.com/blog-rebranding-2026.html): Amazon, Jaguar, Dunkin e Avon mudaram de identidade. Os sinais reais de que sua marca precisa de rebranding e os riscos de errar a mão.
-
-## Contato
-
-- [Contato e orçamento de projeto](https://slowexe.com/contato.html): Conte sobre o seu projeto e receba retorno em até 24 horas. Formulário rápido ou agendamento de uma conversa inicial com o estúdio Slowexe.
+- [Política de Privacidade](https://slowexe.com/privacidade.html)
