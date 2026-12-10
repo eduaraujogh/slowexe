@@ -883,3 +883,20 @@ h1, h2, .sobre-texto, .area-frase, .sv-hero-titulo { text-wrap: balance; }
   .rodape-col ul { gap: 2px; }
   .rodape-col a { display: inline-block; padding-block: 9px; }
 }
+
+/* ---------- página legal (Privacidade) ---------- */
+.legal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; margin: 0 var(--margem); padding: clamp(112px, 12vw, 180px) 0 clamp(96px, 10vw, 160px); }
+.legal-cabeca { grid-column: 1 / 5; align-self: start; position: sticky; top: 96px; }
+.legal-rotulo { margin: 0 0 14px; color: var(--cinza); font-size: 13px; }
+.legal-titulo { margin: 0; font: 500 clamp(36px, 1rem + 3vw, 64px)/1 var(--fonte); letter-spacing: -.045em; max-width: 9ch; }
+.legal-data { margin: 18px 0 0; color: var(--cinza); font-size: 14px; }
+.legal-texto { grid-column: 6 / 13; max-width: 65ch; font-size: 16px; line-height: 1.65; }
+.legal-texto .legal-lead { margin: 0 0 8px; font-size: clamp(19px, 1rem + .4vw, 23px); line-height: 1.45; letter-spacing: -.01em; }
+.legal-texto h2 { margin: 48px 0 12px; font: 500 20px/1.25 var(--fonte); letter-spacing: -.02em; }
+.legal-texto p { margin: 0 0 14px; }
+.legal-lista { margin: 0 0 14px; padding-left: 1.1em; }
+.legal-lista li { margin: 0 0 8px; }
+@media (max-width: 860px) {
+  .legal-cabeca, .legal-texto { grid-column: 1 / -1; position: static; }
+  .legal-texto { margin-top: 48px; }
+}
