@@ -42,6 +42,11 @@ TEMPLATES = ('projeto.html', 'blog-post.html')
 # conteudo, tirar daqui e rodar o build.
 RASCUNHOS = ('projeto-gedisa.html',)
 
+# Desde 28/11/2026 os tres enderecos acima redirecionam com 301 no .htaccess
+# (projeto e projeto-gedisa -> projetos.html, blog-post -> blog.html): nenhum
+# deles e servido em slowexe.com. Os arquivos seguem no repo porque os
+# templates alimentam o build; ver docs/PENDENCIAS.md, item 0.
+
 # Tudo que nao deve ser indexado.
 NAO_INDEXAR = TEMPLATES + RASCUNHOS
 
