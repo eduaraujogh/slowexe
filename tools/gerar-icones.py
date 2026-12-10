@@ -8,7 +8,8 @@ Saídas:
 - favicon.svg e favicon.ico (16, 32 e 48 px) na raiz: o ícone da aba e o que o Google mostra no resultado;
 - assets/icons/apple-touch-icon.png (180), icon-192.png e icon-512.png (o logo do JSON-LD e do manifest);
 - assets/icons/og-image.png (1200x630): a imagem do link no WhatsApp, LinkedIn e a miniatura do Google.
-  O Google recorta o centro num quadrado, então a marca fica centralizada.
+  Só a palavra "Slowexe®", centralizada (o Google recorta o centro num quadrado). Nunca o símbolo
+  empilhado com a palavra: na marca, o símbolo trabalha sozinho, separado da palavra.
 
 O ícone é o símbolo em papel (#f3f2ef) sobre um quadrado tinta (#121211): aparece bem no Google claro e
 no escuro. A og-image usa a palavra "Slowexe®" em Inter Tight, renderizada pelo próprio Chrome.
@@ -58,13 +59,11 @@ def og(saida):
 html,body{margin:0;width:1200px;height:630px;background:%(papel)s;color:%(tinta)s;font-family:"Inter Tight",sans-serif}
 .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
 .s{width:118px;height:118px}
-.p{font-weight:600;font-size:132px;line-height:1;letter-spacing:-.055em;display:flex;align-items:flex-start}
+.p{font-weight:600;font-size:128px;line-height:1;letter-spacing:-.055em;display:flex;align-items:flex-start}
 .p sup{font-size:.22em;letter-spacing:0;margin:.18em 0 0 .04em;font-weight:500}
 .t{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-weight:500;font-size:24px;letter-spacing:-.02em;color:#6b6a66}
 </style></head><body><div class="c">
-<svg class="s" viewBox="%(vb)s"><path fill="%(tinta)s" fill-rule="evenodd" d="%(simbolo)s"/></svg>
-<div class="p">Slowexe<sup>®</sup></div></div>
-<div class="t">Estúdio de design e tecnologia</div></body></html>''' % dict(papel=PAPEL, tinta=TINTA, vb=VB, simbolo=SIMBOLO)
+<div class="p">Slowexe<sup>®</sup></div></div></body></html>''' % dict(papel=PAPEL, tinta=TINTA, vb=VB, simbolo=SIMBOLO)
     chrome(html, 1200, 630, saida)
 
 
