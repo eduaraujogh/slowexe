@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Guardado para usar depois: cards de serviço com line art que se desenha e se desfaz (opção A, 09/12/2026).
+     Os desenhos são gerados por icones-servicos.py. Precisa do --ease e das cores do novo.css. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Ícones animados de serviços</title>
+<link rel="stylesheet" href="../novo.css">
+<style>
+body { background: #121211; color: #f3f2ef; padding: 60px; }
+.escuro { margin: 0; }
+/* A: cards com line art que se desenha e se desfaz */
+.cards-servico { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.card-servico { position: relative; display: flex; flex-direction: column; aspect-ratio: 4 / 5; padding: clamp(20px, 2vw, 28px); border: 1px solid rgba(243, 242, 239, .09); border-radius: 10px; background: #1a1a19; transition: translate .7s var(--ease), border-color .5s, background-color .5s; }
+.card-servico .num { font: 500 13px/1 var(--fonte); color: rgba(243, 242, 239, .45); }
+.card-servico .arte { flex: 1; display: grid; place-items: center; }
+.card-servico .arte svg { width: 58%; max-width: 230px; overflow: visible; transition: scale .9s var(--ease); }
+.card-servico h3 { margin: 0 0 8px; font: 500 clamp(22px, .9rem + .8vw, 30px)/1.1 var(--fonte); letter-spacing: -.03em; }
+.card-servico p { margin: 0 0 20px; font: 500 13px/1.4 var(--fonte); color: rgba(243, 242, 239, .5); }
+.card-servico .saiba { font: 500 13px/1 var(--fonte); }
+.card-servico:hover, .card-servico:focus-visible { translate: 0 -8px; border-color: rgba(243, 242, 239, .22); background: #1f1f1e; }
+.card-servico:hover .arte svg { scale: 1.06; }
+.arte path { stroke-width: .8; stroke-linecap: round; stroke-linejoin: round; }
+.sb-icone path { stroke-width: 1.1; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.arte .t { stroke-dasharray: 1; stroke-dashoffset: 1; animation: desenha 9s cubic-bezier(.65, 0, .35, 1) infinite both; animation-delay: calc(var(--i) * var(--passo) + var(--atraso, 0s)); animation-play-state: paused; }
+.arte .g { stroke-dasharray: 2 2.6; opacity: 0; animation: surge 9s ease-in-out infinite both; animation-delay: calc(var(--i) * .1s + var(--atraso, 0s)); animation-play-state: paused; }
+.cards-servico.rodando .t, .cards-servico.rodando .g { animation-play-state: running; }
+@keyframes desenha { 0% { stroke-dashoffset: 1; } 20%, 62% { stroke-dashoffset: 0; } 82%, 100% { stroke-dashoffset: -1; } }
+@keyframes surge { 0%, 14% { opacity: 0; } 30%, 60% { opacity: .45; } 76%, 100% { opacity: 0; } }
+
+</style></head><body>
+  <section class="servicos-a escuro" id="servicos" aria-labelledby="servicos-titulo">
+    
+    <div class="abertura">
+      <h2 id="servicos-titulo" data-en="What&lt;br&gt;we do">O que<br>fazemos</h2>
+      <a class="linha-link" href="../servicos.html"><span data-en="See all services">Ver todos os serviços</span> →</a>
+    </div>
+    <ol class="cards-servico">
+      <li>
+        <a class="card-servico" href="../servico-branding.html" style="--atraso: 0s">
+          <span class="num">01</span>
+          <div class="arte"><svg style="--passo: .25s" viewBox="34 34 132 132" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path class="t" pathLength="1" style="--i:0" d="M100 38A62 62 0 1 1 99.99 38"/><path class="t" pathLength="1" style="--i:1" d="M100 56L144 100L100 144L56 100Z"/><path class="t" pathLength="1" style="--i:2" d="M100 84L104.5 95.5L116 100L104.5 104.5L100 116L95.5 104.5L84 100L95.5 95.5Z"/><path class="g" style="--i:0" d="M38 100L162 100"/><path class="g" style="--i:1" d="M100 38L100 162"/><path class="g" style="--i:2" d="M56 56L144 144"/><path class="g" style="--i:3" d="M144 56L56 144"/><path class="g" style="--i:4" d="M100 78A22 22 0 1 1 99.99 78"/></svg></div>
+          <div class="card-base">
+            <h3 data-en="Brand">Marca</h3>
+            <p data-en="Branding · Rebranding">Branding · Rebranding</p>
+            <span class="saiba"><span data-en="Learn more">Saiba mais</span> ↗</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card-servico" href="../servicos.html#d-web" style="--atraso: .7s">
+          <span class="num">02</span>
+          <div class="arte"><svg style="--passo: .035s" viewBox="17.7 36.7 164.6 164.6" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path class="t" pathLength="1" style="--i:0" d="M100.0 74.0L176.2 118.0"/><path class="t" pathLength="1" style="--i:1" d="M176.2 118.0L100.0 162.0"/><path class="t" pathLength="1" style="--i:2" d="M100.0 162.0L23.8 118.0"/><path class="t" pathLength="1" style="--i:3" d="M23.8 118.0L100.0 74.0"/><path class="t" pathLength="1" style="--i:4" d="M176.2 124.0L176.2 118.0"/><path class="t" pathLength="1" style="--i:5" d="M100.0 168.0L100.0 162.0"/><path class="t" pathLength="1" style="--i:6" d="M23.8 124.0L23.8 118.0"/><path class="t" pathLength="1" style="--i:7" d="M176.2 124.0L100.0 168.0"/><path class="t" pathLength="1" style="--i:8" d="M100.0 168.0L23.8 124.0"/><path class="t" pathLength="1" style="--i:9" d="M100.0 70.0L169.3 110.0"/><path class="t" pathLength="1" style="--i:10" d="M169.3 110.0L153.7 119.0"/><path class="t" pathLength="1" style="--i:11" d="M153.7 119.0L84.4 79.0"/><path class="t" pathLength="1" style="--i:12" d="M84.4 79.0L100.0 70.0"/><path class="t" pathLength="1" style="--i:13" d="M169.3 118.0L169.3 110.0"/><path class="t" pathLength="1" style="--i:14" d="M153.7 127.0L153.7 119.0"/><path class="t" pathLength="1" style="--i:15" d="M84.4 87.0L84.4 79.0"/><path class="t" pathLength="1" style="--i:16" d="M169.3 118.0L153.7 127.0"/><path class="t" pathLength="1" style="--i:17" d="M153.7 127.0L84.4 87.0"/><path class="t" pathLength="1" style="--i:18" d="M79.2 70.0L113.9 90.0"/><path class="t" pathLength="1" style="--i:19" d="M113.9 90.0L68.8 116.0"/><path class="t" pathLength="1" style="--i:20" d="M68.8 116.0L34.2 96.0"/><path class="t" pathLength="1" style="--i:21" d="M34.2 96.0L79.2 70.0"/><path class="t" pathLength="1" style="--i:22" d="M113.9 110.0L113.9 90.0"/><path class="t" pathLength="1" style="--i:23" d="M68.8 136.0L68.8 116.0"/><path class="t" pathLength="1" style="--i:24" d="M34.2 116.0L34.2 96.0"/><path class="t" pathLength="1" style="--i:25" d="M113.9 110.0L68.8 136.0"/><path class="t" pathLength="1" style="--i:26" d="M68.8 136.0L34.2 116.0"/><path class="t" pathLength="1" style="--i:27" d="M119.1 101.0L148.5 118.0"/><path class="t" pathLength="1" style="--i:28" d="M148.5 118.0L127.7 130.0"/><path class="t" pathLength="1" style="--i:29" d="M127.7 130.0L98.3 113.0"/><path class="t" pathLength="1" style="--i:30" d="M98.3 113.0L119.1 101.0"/><path class="t" pathLength="1" style="--i:31" d="M148.5 130.0L148.5 118.0"/><path class="t" pathLength="1" style="--i:32" d="M127.7 142.0L127.7 130.0"/><path class="t" pathLength="1" style="--i:33" d="M98.3 125.0L98.3 113.0"/><path class="t" pathLength="1" style="--i:34" d="M148.5 130.0L127.7 142.0"/><path class="t" pathLength="1" style="--i:35" d="M127.7 142.0L98.3 125.0"/><path class="t" pathLength="1" style="--i:36" d="M93.1 123.0L122.5 140.0"/><path class="t" pathLength="1" style="--i:37" d="M122.5 140.0L103.5 151.0"/><path class="t" pathLength="1" style="--i:38" d="M103.5 151.0L74.0 134.0"/><path class="t" pathLength="1" style="--i:39" d="M74.0 134.0L93.1 123.0"/><path class="t" pathLength="1" style="--i:40" d="M122.5 145.0L122.5 140.0"/><path class="t" pathLength="1" style="--i:41" d="M103.5 156.0L103.5 151.0"/><path class="t" pathLength="1" style="--i:42" d="M74.0 139.0L74.0 134.0"/><path class="t" pathLength="1" style="--i:43" d="M122.5 145.0L103.5 156.0"/><path class="t" pathLength="1" style="--i:44" d="M103.5 156.0L74.0 139.0"/><path class="g" style="--i:0" d="M100.0 80.0L176.2 124.0"/><path class="g" style="--i:1" d="M100.0 80.0L23.8 124.0"/><path class="g" style="--i:2" d="M100.0 80.0L100.0 74.0"/><path class="g" style="--i:3" d="M100.0 78.0L169.3 118.0"/><path class="g" style="--i:4" d="M100.0 78.0L84.4 87.0"/><path class="g" style="--i:5" d="M100.0 78.0L100.0 70.0"/><path class="g" style="--i:6" d="M79.2 90.0L113.9 110.0"/><path class="g" style="--i:7" d="M79.2 90.0L34.2 116.0"/><path class="g" style="--i:8" d="M79.2 90.0L79.2 70.0"/><path class="g" style="--i:9" d="M119.1 113.0L148.5 130.0"/><path class="g" style="--i:10" d="M119.1 113.0L98.3 125.0"/><path class="g" style="--i:11" d="M119.1 113.0L119.1 101.0"/><path class="g" style="--i:12" d="M93.1 128.0L122.5 145.0"/><path class="g" style="--i:13" d="M93.1 128.0L74.0 139.0"/><path class="g" style="--i:14" d="M93.1 128.0L93.1 123.0"/></svg></div>
+          <div class="card-base">
+            <h3 data-en="Websites">Sites</h3>
+            <p data-en="Web design · Landing pages · Website redesign">Web design · Landing pages · Redesign de site</p>
+            <span class="saiba"><span data-en="Learn more">Saiba mais</span> ↗</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card-servico" href="../servicos.html#d-uiux" style="--atraso: 1.4s">
+          <span class="num">03</span>
+          <div class="arte"><svg style="--passo: .045s" viewBox="50.2 25.6 144.7 144.7" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path class="t" pathLength="1" style="--i:0" d="M77.5 31.0L122.5 57.0"/><path class="t" pathLength="1" style="--i:1" d="M122.5 57.0L115.6 61.0"/><path class="t" pathLength="1" style="--i:2" d="M115.6 61.0L70.6 35.0"/><path class="t" pathLength="1" style="--i:3" d="M70.6 35.0L77.5 31.0"/><path class="t" pathLength="1" style="--i:4" d="M122.5 161.0L122.5 57.0"/><path class="t" pathLength="1" style="--i:5" d="M115.6 165.0L115.6 61.0"/><path class="t" pathLength="1" style="--i:6" d="M70.6 139.0L70.6 35.0"/><path class="t" pathLength="1" style="--i:7" d="M122.5 161.0L115.6 165.0"/><path class="t" pathLength="1" style="--i:8" d="M115.6 165.0L70.6 139.0"/><path class="t" pathLength="1" style="--i:9" d="M74.9 133.5L111.3 154.5"/><path class="t" pathLength="1" style="--i:10" d="M111.3 154.5L111.3 66.5"/><path class="t" pathLength="1" style="--i:11" d="M111.3 66.5L74.9 45.5"/><path class="t" pathLength="1" style="--i:12" d="M74.9 45.5L74.9 133.5"/><path class="t" pathLength="1" style="--i:13" d="M145.0 90.0L174.5 107.0"/><path class="t" pathLength="1" style="--i:14" d="M174.5 107.0L160.6 115.0"/><path class="t" pathLength="1" style="--i:15" d="M160.6 115.0L131.2 98.0"/><path class="t" pathLength="1" style="--i:16" d="M131.2 98.0L145.0 90.0"/><path class="t" pathLength="1" style="--i:17" d="M174.5 111.0L174.5 107.0"/><path class="t" pathLength="1" style="--i:18" d="M160.6 119.0L160.6 115.0"/><path class="t" pathLength="1" style="--i:19" d="M131.2 102.0L131.2 98.0"/><path class="t" pathLength="1" style="--i:20" d="M174.5 111.0L160.6 119.0"/><path class="t" pathLength="1" style="--i:21" d="M160.6 119.0L131.2 102.0"/><path class="t" pathLength="1" style="--i:22" d="M138.1 130.0L160.6 143.0"/><path class="t" pathLength="1" style="--i:23" d="M160.6 143.0L146.8 151.0"/><path class="t" pathLength="1" style="--i:24" d="M146.8 151.0L124.2 138.0"/><path class="t" pathLength="1" style="--i:25" d="M124.2 138.0L138.1 130.0"/><path class="t" pathLength="1" style="--i:26" d="M160.6 147.0L160.6 143.0"/><path class="t" pathLength="1" style="--i:27" d="M146.8 155.0L146.8 151.0"/><path class="t" pathLength="1" style="--i:28" d="M124.2 142.0L124.2 138.0"/><path class="t" pathLength="1" style="--i:29" d="M160.6 147.0L146.8 155.0"/><path class="t" pathLength="1" style="--i:30" d="M146.8 155.0L124.2 142.0"/><path class="g" style="--i:0" d="M77.5 135.0L122.5 161.0"/><path class="g" style="--i:1" d="M77.5 135.0L70.6 139.0"/><path class="g" style="--i:2" d="M77.5 135.0L77.5 31.0"/><path class="g" style="--i:3" d="M145.0 94.0L174.5 111.0"/><path class="g" style="--i:4" d="M145.0 94.0L131.2 102.0"/><path class="g" style="--i:5" d="M145.0 94.0L145.0 90.0"/><path class="g" style="--i:6" d="M131.2 100.0L111.3 88.5"/><path class="g" style="--i:7" d="M138.1 134.0L160.6 147.0"/><path class="g" style="--i:8" d="M138.1 134.0L124.2 142.0"/><path class="g" style="--i:9" d="M138.1 134.0L138.1 130.0"/><path class="g" style="--i:10" d="M124.2 140.0L111.3 124.5"/></svg></div>
+          <div class="card-base">
+            <h3 data-en="Digital product">Produto digital</h3>
+            <p data-en="UI/UX design · App design · Product audit">UI/UX design · Design de app · Auditoria de produto</p>
+            <span class="saiba"><span data-en="Learn more">Saiba mais</span> ↗</span>
+          </div>
+        </a>
+      </li>
+    </ol>
+  </section>
+
+
+<script>document.querySelector('.cards-servico').classList.add('rodando')</script>
+</body></html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projetos · Slowexe</title>
+<meta name="description" content="Trabalhos selecionados da Slowexe: marca e produtos digitais para empresas de vários segmentos.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="novo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- o símbolo da Slowexe: trabalha sozinho, separado da palavra -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="simbolo" viewBox="52.15 1388.8 97.93 97.94">
+    <path d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95ZM136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
+  </symbol>
+</svg>
+
+<div class="pagina">
+<header class="topo" id="topo">
+  <a class="marca" href="./" aria-label="Slowexe, início">
+    <span class="palavra">Slowexe<span class="r" aria-hidden="true">®</span></span>
+  </a>
+  <div class="topo-dir">
+    <div class="idioma" role="group" aria-label="Idioma">
+      <button type="button" data-idioma="pt" aria-pressed="true">PT</button><span aria-hidden="true">/</span><button type="button" data-idioma="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="contato-topo linha-link" href="contato.html"><span data-en="Start a project">Vamos começar</span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+
+<!-- o menu em pílula fica sempre à vista (no celular, embaixo, perto do polegar).
+     A marca preta desliza até o item sob o mouse e volta para a página atual ao sair -->
+<nav class="pilula" aria-label="Principal">
+  <span class="pilula-marca" aria-hidden="true"></span>
+  <a href="./" data-en="Home">Início</a>
+  <a href="projetos.html" class="ativo" aria-current="page" data-en="Work">Projetos</a>
+  <a href="servicos.html" data-en="Services">Serviços</a>
+  <a href="contato.html" class="so-celular" data-en="Contact">Contato</a>
+</nav>
+
+<main id="conteudo">
+  <section class="hero pg-hero" aria-labelledby="titulo">
+    <h1 id="titulo" data-en="Work, <span class=&quot;ano&quot;>©2026</span>">Projetos, <span class="ano">©2026</span></h1>
+    <div class="filtros" role="group" aria-label="Filtrar por serviço" data-en-label="Filter by service">
+      <span class="filtros-marca" aria-hidden="true"></span>
+      <button type="button" aria-pressed="true" data-filtro="todos" data-en="All">Todos</button>
+      <button type="button" aria-pressed="false" data-filtro="marca" data-en="Brand">Marca</button>
+      <button type="button" aria-pressed="false" data-filtro="produto" data-en="Digital product">Produto digital</button>
+    </div>
+  </section>
+
+  <section class="pg-projetos" aria-label="Projetos">
+    <div class="obras-par pg-grade">
+      <article class="obra" data-filtros="marca produto">
+        <a class="obra-link" href="projeto-artta.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img" src="../assets/videos/artta-quadrado-poster.webp" alt="Artta, branding e ux/ui para mercado financeiro" loading="lazy" decoding="async">
+              <video class="obra-video" src="../assets/videos/artta-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info">
+            <h2>Artta</h2>
+            <p><span data-en="Finance">Mercado financeiro</span> · <span data-en="Branding &amp; UX/UI">Branding e UX/UI</span></p>
+          </div>
+          <p class="obra-frase" data-en="The graphic element comes from a 70° angle, the slope of growth.">O elemento gráfico nasce de um ângulo de 70°, a inclinação do crescimento.</p>
+        </a>
+      </article>
+      <article class="obra" data-filtros="marca">
+        <a class="obra-link" href="projeto-sba.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img" src="../assets/videos/sba-quadrado-poster.webp" alt="Grupo SBA, identidade visual para mercado financeiro" loading="lazy" decoding="async">
+              <video class="obra-video" src="../assets/videos/sba-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info">
+            <h2>Grupo SBA</h2>
+            <p><span data-en="Finance">Mercado financeiro</span> · <span data-en="Visual Identity">Identidade Visual</span></p>
+          </div>
+          <p class="obra-frase" data-en="One structure.">Uma estrutura.</p>
+        </a>
+      </article>
+      <article class="obra" data-filtros="marca">
+        <a class="obra-link" href="projeto-sabores.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img" src="../assets/videos/sabores-quadrado-poster.webp" alt="Sabores de Curitiba, identidade visual para gastronomia" loading="lazy" decoding="async">
+              <video class="obra-video" src="../assets/videos/sabores-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info">
+            <h2>Sabores de Curitiba</h2>
+            <p><span data-en="Food &amp; Drink">Gastronomia</span> · <span data-en="Visual Identity">Identidade Visual</span></p>
+          </div>
+          <p class="obra-frase" data-en="Letterforms that grow like synapses fired by the senses at every meal.">Letras que crescem como sinapses despertadas pelos sentidos a cada refeição.</p>
+        </a>
+      </article>
+      <article class="obra" data-filtros="marca">
+        <a class="obra-link" href="projeto-thalles.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img" src="../assets/videos/thalles-quadrado-poster.webp" alt="Thalles Consultoria, identidade visual para consultoria financeira" loading="lazy" decoding="async">
+              <video class="obra-video" src="../assets/videos/thalles-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info">
+            <h2>Thalles Consultoria</h2>
+            <p><span data-en="Financial consulting">Consultoria financeira</span> · <span data-en="Visual Identity">Identidade Visual</span></p>
+          </div>
+          <p class="obra-frase" data-en="Looking at a chart and seeing an arrow pointing at the sky.">Olhar para um gráfico e ver uma flecha apontando para o céu.</p>
+        </a>
+      </article>
+      <article class="obra" data-filtros="marca">
+        <a class="obra-link" href="projeto-fense.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img" src="../assets/videos/fense-quadrado-poster.webp" alt="Fense Seguros, identidade visual para corretora de seguros" loading="lazy" decoding="async">
+              <video class="obra-video" src="../assets/videos/fense-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info">
+            <h2>Fense Seguros</h2>
+            <p><span data-en="Insurance broker">Corretora de seguros</span> · <span data-en="Visual Identity">Identidade Visual</span></p>
+          </div>
+          <p class="obra-frase" data-en="Thinking about the future of those we love.">Pensar no futuro de quem amamos.</p>
+        </a>
+      </article>
+      <article class="obra" data-filtros="marca">
+        <a class="obra-link" href="projeto-duo.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img" src="../assets/videos/duo-quadrado-poster.webp" alt="Duo Garage, identidade visual para revenda de veículos" loading="lazy" decoding="async">
+              <video class="obra-video" src="../assets/videos/duo-quadrado.mp4" muted loop playsinline preload="none" aria-hidden="true" data-video-cartao></video>
+            </div></div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info">
+            <h2>Duo Garage</h2>
+            <p><span data-en="Car dealership">Revenda de veículos</span> · <span data-en="Visual Identity">Identidade Visual</span></p>
+          </div>
+          <p class="obra-frase" data-en="Duo is the two brothers.">Duo são os dois irmãos.</p>
+        </a>
+      </article>
+      <article class="obra" data-filtros="marca">
+        <a class="obra-link" href="projeto-golden-vibes.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img" src="../assets/cases/golden-vibes-quadrado.webp" alt="Golden Vibes, branding para semijoias" loading="lazy" decoding="async">
+            </div></div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info">
+            <h2>Golden Vibes</h2>
+            <p><span data-en="Jewellery">Semijoias</span> · <span data-en="Branding">Branding</span></p>
+          </div>
+          <p class="obra-frase" data-en="Swapping white for deep green pulled the brand out of the segment’s default.">Trocar o branco pelo verde profundo tirou a marca do lugar-comum do segmento.</p>
+        </a>
+      </article>
+      <article class="obra" data-filtros="marca">
+        <a class="obra-link" href="projeto-four-pink.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img" src="../assets/cases/four-pink-quadrado.webp" alt="Four Pink, branding para moda" loading="lazy" decoding="async">
+            </div></div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info">
+            <h2>Four Pink</h2>
+            <p><span data-en="Fashion">Moda</span> · <span data-en="Branding">Branding</span></p>
+          </div>
+          <p class="obra-frase" data-en="Pink without apology: the colour everyone uses carefully became the signature.">Rosa sem pedir licença: a cor que todo mundo usa com cuidado virou assinatura.</p>
+        </a>
+      </article>
+      <article class="obra" data-filtros="marca">
+        <a class="obra-link" href="projeto-marozi.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img" src="../assets/cases/marozi-quadrado.webp" alt="Marozi, identidade visual para moda" loading="lazy" decoding="async">
+            </div></div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info">
+            <h2>Marozi</h2>
+            <p><span data-en="Fashion">Moda</span> · <span data-en="Visual Identity">Identidade Visual</span></p>
+          </div>
+          <p class="obra-frase" data-en="A cut stone: every piece is made to be unique, like street jewellery.">Uma pedra lapidada: cada peça é pensada para ser única, como uma joia de rua.</p>
+        </a>
+      </article>
+      <article class="obra" data-filtros="marca">
+        <a class="obra-link" href="projeto-bioerde.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img" src="../assets/cases/bioerde-quadrado.webp" alt="Bioerde, branding para agronegócio" loading="lazy" decoding="async">
+            </div></div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info">
+            <h2>Bioerde</h2>
+            <p><span data-en="Agribusiness">Agronegócio</span> · <span data-en="Branding">Branding</span></p>
+          </div>
+          <p class="obra-frase" data-en="Raising productivity in the field, consciously.">Aumentar a produtividade do campo de forma consciente.</p>
+        </a>
+      </article>
+      <article class="obra" data-filtros="marca">
+        <a class="obra-link" href="projeto-riverside.html">
+          <div class="obra-cartao">
+            <div class="obra-midia"><div class="obra-zoom">
+              <img class="obra-img" src="../assets/cases/riverside-quadrado.webp" alt="Riverside, identidade visual para outdoor" loading="lazy" decoding="async">
+            </div></div>
+            <div class="obra-visor" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+          </div>
+          <div class="obra-info">
+            <h2>Riverside</h2>
+            <p><span data-en="Outdoor">Outdoor</span> · <span data-en="Visual Identity">Identidade Visual</span></p>
+          </div>
+          <p class="obra-frase" data-en="The letter R carries the silhouette of a fist in its strokes.">A letra R traz em seus traços a silhueta de um punho.</p>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="chamada" aria-labelledby="chamada-titulo">
+    <div class="chamada-lado">
+    <span class="com-r"><svg class="simbolo-vivo chamada-logo" viewBox="52.15 1388.8 97.93 97.94" aria-hidden="true">
+        <defs>
+          <clipPath id="sv-base-2"><path d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95Z"/></clipPath>
+          <mask id="sv-furo-2" maskUnits="userSpaceOnUse" x="52.15" y="1388.8" width="97.93" height="97.94">
+            <rect x="52.15" y="1388.8" width="97.93" height="97.94" fill="#fff"/>
+            <path class="sv-furo" fill="#000" d="M136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
+          </mask>
+        </defs>
+        <g clip-path="url(#sv-base-2)">
+          <path class="sv-base" d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95Z" mask="url(#sv-furo-2)"/>
+          <path class="sv-nucleo" d="M136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
+        </g>
+      </svg><span class="r" aria-hidden="true">®</span></span>
+    <h2 id="chamada-titulo" class="chamada-titulo" data-en="Let's talk about your project">Vamos conversar sobre seu projeto</h2>
+  </div>
+  <div class="chamada-acao">
+    <form class="frase-form" novalidate aria-labelledby="chamada-titulo">
+      <p class="frase">
+        <span data-en="Hi, my name is">Oi, meu nome é</span>
+        <label class="campo"><span class="sr" data-en="Your name">Seu nome</span><input name="nome" type="text" autocomplete="name" required placeholder="seu nome" data-pt-ph="seu nome" data-en-ph="your name"></label><span data-en=". You can reach me at">. Você me encontra em</span>
+        <label class="campo"><span class="sr" data-en="Your email">Seu e-mail</span><input name="email" type="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com" data-pt-ph="seu@email.com" data-en-ph="you@email.com"></label>
+        <span data-en="or at">ou no</span>
+        <label class="campo"><span class="sr" data-en="Your phone">Seu telefone</span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(41) 90000-0000" data-pt-ph="(41) 90000-0000" data-en-ph="+1 555 000 0000"></label>.
+      </p>
+      <div class="frase-acoes">
+        <button class="frase-enviar" type="submit"><span class="frase-enviar-texto" data-en="Send">Enviar</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><svg class="frase-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        <p class="frase-status" aria-live="polite"></p>
+      </div>
+    </form>
+    <div class="frase-obrigado" hidden tabindex="-1">
+      <p class="frase-obrigado-titulo"></p>
+      <p class="frase-obrigado-sub" data-en="We reply within 24 hours.">A resposta chega em até 24 horas.</p>
+    </div>
+    <p class="chamada-email"><span data-en="Rather write?">Prefere escrever?</span> <a class="linha-link" href="mailto:hello@slowexe.com">hello@slowexe.com</a></p>
+  </div>
+</section>
+</main>
+</div>
+
+<footer class="rodape" id="contato">
+  <div class="rodape-topo">
+    <a class="rodape-simbolo" href="./" aria-label="Slowexe, início" data-en-label="Slowexe, home">
+      <span class="com-r"><svg class="simbolo-vivo" viewBox="52.15 1388.8 97.93 97.94" aria-hidden="true">
+        <defs>
+          <clipPath id="sv-base-3"><path d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95Z"/></clipPath>
+          <mask id="sv-furo-3" maskUnits="userSpaceOnUse" x="52.15" y="1388.8" width="97.93" height="97.94">
+            <rect x="52.15" y="1388.8" width="97.93" height="97.94" fill="#fff"/>
+            <path class="sv-furo" fill="#000" d="M136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
+          </mask>
+        </defs>
+        <g clip-path="url(#sv-base-3)">
+          <path class="sv-base" d="M130.69,1408.82l-29.59-20.02-29.72,19.9-19.23,29.08,19.62,29.54,29.34,19.42,28.8-19.12,20.17-29.83-19.38-28.95Z" mask="url(#sv-furo-3)"/>
+          <path class="sv-nucleo" d="M136.88,1439.39l-23.24,11.26-11.1,22.89h-3.07l-11.13-22.96-23.2-11.19v-3.07l23.2-11.43,11.13-23.09h3.07l11.56,23.48,22.78,11.04v3.07Z"/>
+        </g>
+      </svg><span class="r" aria-hidden="true">®</span></span>
+    </a>
+    <p class="rodape-palavra" aria-hidden="true">Slowexe<span class="r" aria-hidden="true">®</span></p>
+  </div>
+
+  <div class="rodape-colunas">
+    <nav class="rodape-col" aria-labelledby="rc-estudio">
+      <h2 id="rc-estudio" data-en="Studio">Estúdio</h2>
+      <ul>
+        <li><a href="./" data-en="Home">Início</a></li>
+        <li><a href="projetos.html" data-en="Work">Projetos</a></li>
+        <li><a href="servicos.html" data-en="Services">Serviços</a></li>
+        <li><a href="contato.html" data-en="Contact">Contato</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-col" aria-labelledby="rc-servicos">
+      <h2 id="rc-servicos" data-en="Services">Serviços</h2>
+      <ul>
+        <li><a href="servicos.html#marca">Branding</a></li>
+        <li><a href="servicos.html#marca">Rebranding</a></li>
+        <li><a href="servicos.html#sites" data-en="Websites">Sites</a></li>
+        <li><a href="servicos.html#produto">UI/UX</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-col" aria-labelledby="rc-conteudo">
+      <h2 id="rc-conteudo" data-en="Legal">Legal</h2>
+      <ul>
+        <li><a href="../privacidade.html" data-en="Privacy">Privacidade</a></li>
+      </ul>
+    </nav>
+    <div class="rodape-contato">
+      <p data-en="Have a project in mind? Write to us and the reply arrives within 24 hours.">Tem um projeto em mente? Escreva para a gente e a resposta chega em até 24 horas.</p>
+      <a class="rodape-email" href="mailto:hello@slowexe.com"><span>hello@slowexe.com</span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+
+  <div class="rodape-base">
+    <p>© 2026 Slowexe</p>
+    <div class="rodape-redes">
+      <a href="https://www.instagram.com/hascunho/" target="_blank" rel="noopener" aria-label="Instagram da Slowexe" data-en-label="Slowexe on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="ponto" cx="17.3" cy="6.7" r="1.1"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/company/slowexe/" target="_blank" rel="noopener" aria-label="LinkedIn da Slowexe" data-en-label="Slowexe on LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8.2 10.6v5.9M11.8 16.5v-5.9M11.8 13.4c0-1.7 1.1-2.9 2.5-2.9s2.4 1 2.4 2.9v3.1"/><circle class="ponto" cx="8.2" cy="7.6" r="1.1"/></svg>
+      </a>
+    </div>
+    <p class="fraco" data-en="Design and technology">Design e tecnologia</p>
+  </div>
+</footer>
+
+<script src="novo.js"></script>
+</body>
+</html>
