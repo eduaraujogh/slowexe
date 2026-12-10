@@ -36,6 +36,17 @@ RedirectMatch 404 ^/\.git(/|$)
   RewriteRule ^(.*)$ https://slowexe.com/$1 [R=301,L]
 </IfModule>
 
+# ---- paginas do site antigo que nao existem mais (virada para o site novo, 10/12/2026) ----
+# 301 diz ao Google que a pagina mudou de vez: ele passa a reputacao para o destino e tira a
+# antiga do indice. O blog e os posts vao para a home; Branding e Rebranding para a secao de
+# marca em Servicos (NE: nao escapar o #); o case da Gedisa e os templates, para Projetos.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^blog(-algoritmos-ia-marcas|-la28-superbloom|-nike-why-do-it|-rebranding-2026|-post)?\.html$ https://slowexe.com/ [R=301,L]
+  RewriteRule ^servico-(re)?branding\.html$ https://slowexe.com/servicos.html#marca [R=301,L,NE]
+  RewriteRule ^projeto(-gedisa)?\.html$ https://slowexe.com/projetos.html [R=301,L]
+</IfModule>
+
 # ---- protecao do navegador ----
 # HSTS: o navegador so usa https neste dominio por 1 ano. Sem includeSubDomains de proposito.
 # nosniff: o navegador nao "adivinha" o tipo de arquivo. SAMEORIGIN: nenhum outro site
