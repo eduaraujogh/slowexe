@@ -112,17 +112,7 @@ def main():
 
     corpo = ler('tools/sites-lp/conteudo.html')
     corpo = corpo.replace('@@FAIXA@@', faixa()).replace('@@GRADE@@', grade()).replace('@@ESTRELA@@', estrela)
-    # faixa de clientes em uma cor: marca que tem versão própria para uso monocromático entra com ela
-    # (SBA e Fense: o símbolo em linhas, tirado dos cases), nunca o símbolo colorido chapado de preto
-    clientes = bloco('index.html', '<section class="clientes"')
-    for velho, novo in [('assets/clientes/sba.png" alt="Grupo SBA" style="--h: 38px"', 'assets/clientes/sba-linha.png" alt="Grupo SBA" style="--h: 38px"'),
-                        ('assets/clientes/sba.png" alt="" style="--h: 38px"', 'assets/clientes/sba-linha.png" alt="" style="--h: 38px"'),
-                        ('assets/clientes/fense.png" alt="Fense Seguros" style="--h: 30px"', 'assets/clientes/fense-linha.png" alt="Fense Seguros" style="--h: 34px"'),
-                        ('assets/clientes/fense.png" alt="" style="--h: 30px"', 'assets/clientes/fense-linha.png" alt="" style="--h: 34px"')]:
-        if velho not in clientes:
-            raise SystemExit('build-sites-lp: a faixa de clientes mudou no index.html: ' + velho)
-        clientes = clientes.replace(velho, novo)
-    corpo = corpo.replace('@@CLIENTES@@', clientes)
+    corpo = corpo.replace('@@CLIENTES@@', bloco('index.html', '<section class="clientes"'))
     corpo = corpo.replace('@@DEPOIMENTOS@@', bloco('index.html', '<section class="depoimentos"'))
     corpo = corpo.replace('@@ETAPAS@@', etapas)
     corpo = re.sub(r'@@SIMBOLO:([\w-]+)(?: ([\w-]+))?@@', lambda m: simbolo(base, m.group(1), m.group(2) or ''), corpo)
