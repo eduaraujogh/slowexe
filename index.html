@@ -27,10 +27,8 @@
 <meta name="twitter:image" content="https://slowexe.com/assets/icons/og-image.png?v=b70c2d1b">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://slowexe.com/#org","name":"Slowexe","url":"https://slowexe.com/","logo":"https://slowexe.com/assets/icons/icon-512.png","image":"https://slowexe.com/assets/icons/og-image.png","description":"Estúdio de design e tecnologia. Une estratégia, identidade, desenvolvimento e experiência digital para construir marcas e produtos.","email":"hello@slowexe.com","founder":{"@type":"Person","name":"Eduardo Araujo"},"knowsAbout":["Branding","Rebranding","Identidade visual","Sites","Web Design","UI/UX Design","Produto digital"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"hello@slowexe.com","url":"https://slowexe.com/contato.html","availableLanguage":["pt-BR","en"]}},{"@type":"WebSite","@id":"https://slowexe.com/#site","url":"https://slowexe.com/","name":"Slowexe","description":"Estúdio de design e tecnologia. Une estratégia, identidade, desenvolvimento e experiência digital para construir marcas e produtos.","inLanguage":"pt-BR","publisher":{"@id":"https://slowexe.com/#org"}}]}</script>
 <!-- seo:fim -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/novo.css">
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/novo.css?v=309a8681">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -89,7 +87,7 @@
   </section>
 
   <section class="vitrine" aria-label="Projetos da Slowexe">
-    <video class="vitrine-video" src="assets/videos/servicos-reel.mp4" poster="assets/videos/servicos-reel-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Reel com projetos de marca e site da Slowexe"></video>
+    <video class="vitrine-video" poster="assets/videos/servicos-reel-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Reel com projetos de marca e site da Slowexe"><source src="assets/videos/servicos-reel-960.mp4" type="video/mp4" media="(max-width: 767px)"><source src="assets/videos/servicos-reel.mp4" type="video/mp4"></video>
   </section>
 
   <section class="apresentacao" id="sobre" aria-labelledby="apresentacao-titulo">
@@ -261,10 +259,10 @@
           <figure class="sv-quadro" data-g="0" data-t="cortina" data-tempo="1500" data-cliente="Fense Seguros" data-tipo="Identidade visual" data-tipo-en="Visual identity"><video src="assets/videos/fense-quadrado.mp4" poster="assets/videos/fense-quadrado-poster.webp" muted loop playsinline preload="none"></video></figure>
           <figure class="sv-quadro" data-g="0" data-t="cortina" data-tempo="1500" data-cliente="Duo Garage" data-tipo="Identidade visual" data-tipo-en="Visual identity"><video src="assets/videos/duo-quadrado.mp4" poster="assets/videos/duo-quadrado-poster.webp" muted loop playsinline preload="none"></video></figure>
           <figure class="sv-quadro" data-g="0" data-t="cortina" data-tempo="1500" data-cliente="Thalles Consultoria" data-tipo="Identidade visual" data-tipo-en="Visual identity"><video src="assets/videos/thalles-quadrado.mp4" poster="assets/videos/thalles-quadrado-poster.webp" muted loop playsinline preload="none"></video></figure>
-          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Alva" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/alva-desk.webp" alt="" loading="lazy" decoding="async"></div></div></figure>
-          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Vesta" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/vesta-desk.webp" alt="" loading="lazy" decoding="async"></div></div></figure>
-          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Sálvia" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/salvia-desk.webp" alt="" loading="lazy" decoding="async"></div></div></figure>
-          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Albuquerque" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/albuquerque-desk.webp" alt="" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Alva" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/alva-desk.webp" srcset="assets/sites/alva-desk-520.webp 520w, assets/sites/alva-desk.webp 760w" sizes="(max-width: 767px) 290px, 520px" alt="" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Vesta" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/vesta-desk.webp" srcset="assets/sites/vesta-desk-520.webp 520w, assets/sites/vesta-desk.webp 760w" sizes="(max-width: 767px) 290px, 520px" alt="" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Sálvia" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/salvia-desk.webp" srcset="assets/sites/salvia-desk-520.webp 520w, assets/sites/salvia-desk.webp 760w" sizes="(max-width: 767px) 290px, 520px" alt="" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sv-quadro" data-g="1" data-t="lado" data-tempo="3200" data-cliente="Albuquerque" data-tipo="Site institucional" data-tipo-en="Corporate website"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><img src="assets/sites/albuquerque-desk.webp" srcset="assets/sites/albuquerque-desk-520.webp 520w, assets/sites/albuquerque-desk.webp 760w" sizes="(max-width: 767px) 290px, 520px" alt="" loading="lazy" decoding="async"></div></div></figure>
           <figure class="sv-quadro" data-g="2" data-t="sobe" data-tempo="8000" data-cliente="Meu Estúdio IA" data-tipo="Plataforma de agentes de conteúdo" data-tipo-en="Content agents platform"><div class="sv-navegador"><span class="sv-barra"><i></i><i></i><i></i></span><div class="sv-janela"><video src="assets/videos/meuestudio-desk.mp4" poster="assets/videos/meuestudio-desk-poster.webp" muted loop playsinline preload="none"></video></div></div></figure>
           <figure class="sv-quadro" data-g="2" data-t="sobe" data-tempo="1500" data-cliente="Artta" data-tipo="Painel da plataforma" data-tipo-en="Platform dashboard"><img src="assets/cases/artta-plataformas-02.webp" alt="" loading="lazy" decoding="async"></figure>
           <figure class="sv-quadro" data-g="2" data-t="sobe" data-tempo="5500" data-cliente="Artta" data-tipo="Plataforma financeira" data-tipo-en="Financial platform"><video src="assets/videos/artta-quadrado.mp4" poster="assets/videos/artta-quadrado-poster.webp" muted loop playsinline preload="none"></video></figure>
@@ -442,6 +440,6 @@
   </div>
 </footer>
 
-<script src="assets/novo.js"></script>
+<script src="assets/novo.js?v=aea4d0ba"></script>
 </body>
 </html>

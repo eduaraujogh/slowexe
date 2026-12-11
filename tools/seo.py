@@ -166,6 +166,9 @@ def aplicar(pagina):
     if not ancora:
         raise SystemExit('seo.py: %s sem <meta name="viewport">' % pagina)
     s = s[:ancora.end()] + bloco(pagina) + '\n' + s[ancora.end():]
+    # CSS e JS ficam um mês em cache: o ?v=<hash> muda quando o arquivo muda, e quem já visitou recebe a versão nova
+    for rel in ('assets/novo.css', 'assets/novo.js'):
+        s = re.sub(r'"%s(?:\?v=[0-9a-f]+)?"' % re.escape(rel), lambda m, rel=rel: '"%s"' % v(rel), s)
     io.open(caminho, 'w', encoding='utf-8', newline='\n').write(s)
 
 

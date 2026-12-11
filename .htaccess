@@ -59,12 +59,13 @@ RedirectMatch 404 ^/\.git(/|$)
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
-# ---- cache: imagem e video sao versionados pelo nome, HTML nunca ----
+# ---- cache: imagem, video e fonte sao versionados pelo nome; CSS e JS pelo ?v= do seo.py; HTML nunca ----
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/webp            "access plus 1 year"
   ExpiresByType image/svg+xml         "access plus 1 year"
   ExpiresByType video/mp4             "access plus 1 year"
+  ExpiresByType font/woff2            "access plus 1 year"
   ExpiresByType text/css              "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
   ExpiresByType text/html             "access plus 0 seconds"
