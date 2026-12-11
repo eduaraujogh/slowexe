@@ -22,6 +22,10 @@ SITE_URL_ANTIGOS = [
     'https://eduaraujogh.github.io/slowexe',
 ]
 
+# Páginas com endereço sem .html (o .htaccess serve /site com o site.html e redireciona site.html para /site).
+# Canonical, sitemap e check.py usam este endereço.
+ENDERECO_LIMPO = {'site.html': 'site'}
+
 NOME = 'Slowexe'
 AUTOR = 'Eduardo Araujo'
 LOCALE = 'pt_BR'

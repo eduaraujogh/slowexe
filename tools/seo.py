@@ -38,6 +38,9 @@ PAGINAS = {
     'contato.html': ('Contato e orçamento de projeto | Slowexe',
                      'Conte sobre o seu projeto e receba retorno em até 24 horas. Fale com o estúdio Slowexe.',
                      'ContactPage', 'Contato'),
+    'site.html': ('Criação de sites para empresas | Slowexe',
+                   'Sites institucionais e landing pages sob medida, rápidos no celular e prontos para o Google. Peça um orçamento para a Slowexe.',
+                   'WebPage', 'Sites'),
     'privacidade.html': ('Política de Privacidade | Slowexe',
                          'Como a Slowexe trata os dados de quem visita o site: o que coletamos, por que, com quem compartilhamos e como exercer seus direitos pela LGPD.',
                          'WebPage', 'Política de Privacidade'),
@@ -70,7 +73,7 @@ def v(rel):
 
 
 def url(pagina):
-    return URL + '/' if pagina == 'index.html' else '%s/%s' % (URL, pagina)
+    return URL + '/' if pagina == 'index.html' else '%s/%s' % (URL, cfg.ENDERECO_LIMPO.get(pagina, pagina))
 
 
 def og_imagem(pagina):
@@ -86,6 +89,14 @@ def trilha(pagina, nome):
         itens.append({'@type': 'ListItem', 'position': 2, 'name': 'Projetos', 'item': url('projetos.html')})
     itens.append({'@type': 'ListItem', 'position': len(itens) + 1, 'name': nome, 'item': url(pagina)})
     return {'@type': 'BreadcrumbList', 'itemListElement': itens}
+
+
+def perguntas(pagina):
+    """pergunta e resposta de cada <details> da página (em português), para o FAQ estruturado"""
+    s = io.open(os.path.join(RAIZ, pagina), encoding='utf-8').read()
+    limpa = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t)).strip()
+    return [(limpa(q), limpa(r)) for q, r in
+            re.findall(r'<details[^>]*><summary><(?:span|h3)[^>]*>(.*?)</(?:span|h3)>.*?</summary><p[^>]*>(.*?)</p></details>', s, re.S)]
 
 
 def dados(pagina, titulo, desc, tipo, nome):
@@ -115,7 +126,13 @@ def dados(pagina, titulo, desc, tipo, nome):
                 {'@type': 'ListItem', 'position': i + 1,
                  'item': {'@type': 'Service', 'name': n, 'provider': org, 'url': '%s#%s' % (url(pagina), a)}}
                 for i, (n, a) in enumerate(SERVICOS)]}
+        if pagina == 'site.html':
+            principal['about'] = {'@type': 'Service', 'name': 'Criação de sites', 'serviceType': 'Web design', 'provider': org,
+                                  'areaServed': 'BR', 'url': url(pagina)}
         grafo = [principal, trilha(pagina, nome)]
+        if pagina == 'site.html':
+            grafo.append({'@type': 'FAQPage', 'mainEntity': [
+                {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in perguntas(pagina)]})
     return json.dumps({'@context': 'https://schema.org', '@graph': grafo}, ensure_ascii=False, separators=(',', ':'))
 
 
@@ -167,14 +184,14 @@ def aplicar(pagina):
         raise SystemExit('seo.py: %s sem <meta name="viewport">' % pagina)
     s = s[:ancora.end()] + bloco(pagina) + '\n' + s[ancora.end():]
     # CSS e JS ficam um mês em cache: o ?v=<hash> muda quando o arquivo muda, e quem já visitou recebe a versão nova
-    for rel in ('assets/novo.css', 'assets/novo.js'):
+    for rel in ('assets/novo.css', 'assets/novo.js', 'assets/sites.css', 'assets/sites.js'):
         s = re.sub(r'"%s(?:\?v=[0-9a-f]+)?"' % re.escape(rel), lambda m, rel=rel: '"%s"' % v(rel), s)
     io.open(caminho, 'w', encoding='utf-8', newline='\n').write(s)
 
 
 def sitemap():
     hoje = datetime.date.today().isoformat()
-    ordem = ['index.html', 'servicos.html', 'projetos.html'] + sorted(p for p in PAGINAS if p.startswith('projeto-')) + ['contato.html', 'privacidade.html']
+    ordem = ['index.html', 'servicos.html', 'site.html', 'projetos.html'] + sorted(p for p in PAGINAS if p.startswith('projeto-')) + ['contato.html', 'privacidade.html']
     itens = ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (url(p), hoje) for p in ordem)
     io.open(os.path.join(RAIZ, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % itens)
@@ -187,7 +204,7 @@ def llms():
               'A Slowexe é um estúdio de design e tecnologia de Curitiba, conduzido por %s. Atende em português e inglês. '
               'Contato: hello@slowexe.com ou %s' % (cfg.AUTOR, url('contato.html')), '',
               'Serviços: branding, rebranding, sites e produtos digitais (UI/UX).', '', '## Páginas', '']
-    for p in ['index.html', 'servicos.html', 'projetos.html', 'contato.html']:
+    for p in ['index.html', 'servicos.html', 'site.html', 'projetos.html', 'contato.html']:
         t, d, _, _ = PAGINAS[p]
         linhas.append('- [%s](%s): %s' % (t.replace(' | Slowexe', ''), url(p), d))
     linhas += ['', '## Projetos', '']

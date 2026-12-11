@@ -47,6 +47,16 @@ RedirectMatch 404 ^/\.git(/|$)
   RewriteRule ^projeto(-gedisa)?\.html$ https://slowexe.com/projetos.html [R=301,L]
 </IfModule>
 
+# landing page de sites (anúncios): endereço curto slowexe.com/site, servido pelo site.html.
+# /site/ e /site.html (e o rascunho sites.html) levam para /site, então o Google só conhece um endereço.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{THE_REQUEST} \s/sites?\.html[\s?#] [NC]
+  RewriteRule ^sites?\.html$ https://slowexe.com/site [R=301,L]
+  RewriteRule ^site/$ https://slowexe.com/site [R=301,L]
+  RewriteRule ^site$ /site.html [L]
+</IfModule>
+
 # ---- protecao do navegador ----
 # HSTS: o navegador so usa https neste dominio por 1 ano. Sem includeSubDomains de proposito.
 # nosniff: o navegador nao "adivinha" o tipo de arquivo. SAMEORIGIN: nenhum outro site

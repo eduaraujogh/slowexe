@@ -114,7 +114,7 @@ def sitemap(nomes):
         erro('sitemap.xml', 'não existe')
         return
     locs = set(re.findall(r'<loc>([^<]+)</loc>', xml))
-    esperado = {URL + '/' if n == 'index.html' else '%s/%s' % (URL, n) for n in nomes}
+    esperado = {URL + '/' if n == 'index.html' else '%s/%s' % (URL, cfg.ENDERECO_LIMPO.get(n, n)) for n in nomes}
     for falta in sorted(esperado - locs):
         erro('sitemap.xml', 'falta %s' % falta)
     for sobra in sorted(locs - esperado):

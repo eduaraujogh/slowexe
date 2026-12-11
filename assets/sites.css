@@ -1,0 +1,136 @@
+/* Landing page de sites (sites.html). Só esta página carrega este arquivo; o resto vem do novo.css.
+   Mesmos tokens, mesma fonte, mesmos raios: nada aqui cria cor ou estilo novo de marca. */
+
+html.lp { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html.lp { scroll-behavior: auto; } }
+.lp section[id] { scroll-margin-top: 24px; }
+
+/* botão principal: a pílula preta do menu, maior */
+.lp-botao {
+  display: inline-flex; align-items: center; gap: 12px; width: fit-content;
+  height: 48px; padding: 0 10px 0 22px; border-radius: 999px;
+  background: var(--tinta); color: var(--papel); font: 500 15px/1 var(--fonte);
+  transition: background .35s var(--ease);
+}
+.lp-botao .seta { width: 30px; height: 30px; padding: 8px; border-radius: 50%; background: var(--papel); color: var(--tinta); transition: translate .45s var(--ease); }
+.lp-botao:hover { background: #000; }
+.lp-botao:hover .seta { translate: 3px 0; }
+
+/* hero: o mesmo da home, com o título um pouco maior (é a única mensagem da página) */
+.lp-hero { min-height: min(72vh, 680px); }
+.lp-hero h1 { max-width: 15em; }
+
+/* ---------- vitrine: esteira de sites, cada um rolando dentro da própria janela ---------- */
+.lp-vitrine { padding: 0; }
+.lp-trilho {
+  display: flex; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.lp-faixa { flex: none; display: flex; gap: 20px; margin: 0; padding: 0 20px 0 0; list-style: none; animation: esteira 90s linear infinite; animation-play-state: paused; }
+.lp-vitrine.rodando .lp-faixa { animation-play-state: running; }
+.lp-trilho:hover .lp-faixa { animation-play-state: paused; }
+.lp-faixa li { flex: none; width: clamp(280px, 30vw, 600px); }
+.lp-faixa figure { position: relative; margin: 0; aspect-ratio: 10 / 9; border-radius: var(--raio); overflow: hidden; background: #e6e5e1; }
+.lp-faixa .sv-navegador { inset: 8% 8% 0; }
+.lp-faixa .vidro { right: auto; max-width: calc(100% - 20px); padding-right: 16px; gap: 10px; }
+.lp-faixa .sv-janela img { animation: lp-rola 22s cubic-bezier(.45, 0, .55, 1) infinite alternate; animation-play-state: paused; }
+.lp-vitrine.rodando .sv-janela img { animation-play-state: running; }
+.lp-faixa li:nth-child(2n) .sv-janela img { animation-duration: 26s; animation-delay: -6s; }
+.lp-faixa li:nth-child(3n) .sv-janela img { animation-duration: 30s; animation-delay: -12s; }
+/* o site em vídeo: inteiro na janela, com o fundo creme do próprio vídeo preenchendo as sobras */
+.lp-faixa .lp-video { background: #f6f4f0; }
+.lp-faixa .lp-video video { object-fit: contain; object-position: center; }
+@keyframes lp-rola { 0%, 8% { translate: 0 0; } 92%, 100% { translate: 0 calc(-100% + 100cqh); } }
+
+/* ---------- trabalhos: a grade com os sites; com o mouse, o site rola até o fim ---------- */
+.lp-trabalhos, .lp-inclui, .lp-tipos, .lp-duvidas { margin: 0 var(--margem); }
+.lp-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 20px; margin: 0; padding: 0; list-style: none; }
+.lp-site-midia { position: relative; aspect-ratio: 4 / 5; border-radius: var(--raio); overflow: hidden; background: #e6e5e1; }
+.lp-site-midia .sv-navegador { inset: 9% 9% 0; transition: translate .9s var(--ease); }
+.lp-site .sv-janela img { transition: translate 1.4s var(--ease); }
+.lp-site-info { margin: 14px 0 0; font-size: 15px; line-height: 1.4; }
+.lp-site-info b { font-weight: 500; }
+.lp-site-info span { color: var(--cinza); }
+@media (hover: hover) and (pointer: fine) {
+  .lp-site:hover .sv-navegador { translate: 0 -2%; }
+  .lp-site:hover .sv-janela img { translate: 0 calc(-100% + 100cqh); transition: translate 10s cubic-bezier(.45, 0, .2, 1); }
+}
+@media (hover: none), (pointer: coarse) {
+  .lp-site.visto .sv-janela img { animation: rola 3.4s cubic-bezier(.45, 0, .2, 1) both .5s; }
+}
+
+/* ---------- o que vem em todo projeto ---------- */
+.lp-itens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 20px; margin: 0; padding: 0; list-style: none; }
+.lp-itens li { padding-top: 22px; border-top: 1px solid var(--linha); }
+.lp-itens .estrela { display: block; width: 12px; height: 12px; margin-bottom: clamp(28px, 3vw, 48px); }
+.lp-itens h3, .lp-tipos-lista h3 { margin: 0 0 10px; font: 500 clamp(20px, .8rem + .75vw, 28px)/1.2 var(--fonte); letter-spacing: -.025em; }
+.lp-itens p, .lp-tipos-lista p { margin: 0; max-width: 34ch; font-size: 15px; line-height: 1.55; color: var(--cinza); text-wrap: pretty; }
+
+/* ---------- tipos de site: cartões brancos que viram tinta com o mouse ---------- */
+/* subgrid: número, espaço, título e texto ficam na mesma altura nos três cartões, qualquer que seja o tamanho do texto */
+.lp-tipos-lista {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(clamp(120px, 14vw, 230px), 1fr) auto auto;
+  gap: 0 20px; margin: 0; padding: 0; list-style: none;
+}
+.lp-tipos-lista li {
+  display: grid; grid-row: span 4; grid-template-rows: subgrid; padding: clamp(24px, 2.4vw, 40px);
+  border-radius: var(--raio); background: var(--branco);
+  transition: background .6s var(--ease), color .6s var(--ease);
+}
+.lp-tipos-lista .num { font: 500 13px/1 var(--fonte); color: var(--cinza); transition: color .6s var(--ease); }
+.lp-tipos-lista .num { grid-row: 1; }
+.lp-tipos-lista h3 { grid-row: 3; font-size: clamp(28px, 1rem + 1.5vw, 44px); line-height: 1.05; letter-spacing: -.04em; }
+.lp-tipos-lista p { grid-row: 4; transition: color .6s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .lp-tipos-lista li:hover { background: var(--tinta); color: var(--papel); }
+  .lp-tipos-lista li:hover .num, .lp-tipos-lista li:hover p { color: #a9a8a3; }
+}
+
+/* ---------- dúvidas: lista que abre e fecha ---------- */
+.lp-perguntas { border-bottom: 1px solid var(--linha); interpolate-size: allow-keywords; }
+.lp-perguntas details { border-top: 1px solid var(--linha); }
+.lp-perguntas summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: clamp(20px, 2vw, 28px) 0; cursor: pointer; list-style: none;
+  font: 500 clamp(18px, .8rem + .6vw, 24px)/1.25 var(--fonte); letter-spacing: -.02em;
+}
+.lp-perguntas summary::-webkit-details-marker { display: none; }
+.lp-perguntas summary h3 { margin: 0; font: inherit; letter-spacing: inherit; text-wrap: balance; }
+.lp-perguntas summary i { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--branco); transition: background .4s var(--ease), rotate .5s var(--ease); }
+.lp-perguntas summary i::before, .lp-perguntas summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; margin: -.75px 0 0 -6px; background: currentColor; transition: rotate .5s var(--ease); }
+.lp-perguntas summary i::after { rotate: 90deg; }
+.lp-perguntas details[open] summary i { background: var(--tinta); color: var(--papel); }
+.lp-perguntas details[open] summary i::after { rotate: 0deg; }
+.lp-perguntas summary:hover i { background: var(--tinta); color: var(--papel); }
+.lp-perguntas details p { margin: 0; padding: 0 0 clamp(22px, 2vw, 30px); max-width: 62ch; font-size: 16px; line-height: 1.6; color: var(--cinza); text-wrap: pretty; }
+.lp-perguntas details::details-content { block-size: 0; overflow: hidden; transition: block-size .5s var(--ease), content-visibility .5s allow-discrete; }
+.lp-perguntas details[open]::details-content { block-size: auto; }
+@media (prefers-reduced-motion: reduce) { .lp-perguntas details::details-content { transition: none; } }
+.lp-duvidas { padding-bottom: clamp(96px, 10vw, 160px); }
+
+/* a chamada final ganha espaço em cima (vem depois das dúvidas) */
+.lp-whats { margin-top: 6px; }
+
+@media (max-width: 1100px) {
+  .lp-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-itens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .lp-hero { min-height: 0; }
+  .lp-faixa li { width: 72vw; }
+  .lp-itens, .lp-tipos-lista { grid-template-columns: 1fr; }
+  .lp-itens { gap: 36px; }
+  .lp-itens .estrela { margin-bottom: 20px; }
+  .lp-tipos-lista { grid-template-rows: none; gap: 12px; }
+  .lp-tipos-lista li { display: flex; flex-direction: column; grid-row: auto; }
+  .lp-tipos-lista h3 { margin-top: 56px; }
+  .lp-grade { gap: 32px 12px; }
+  .lp-site-info { font-size: 14px; }
+  .lp-site-info span { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-faixa, .lp-faixa .sv-janela img, .lp-site .sv-janela img { animation: none !important; }
+  .lp-trilho { overflow-x: auto; }
+  .lp-faixa[aria-hidden="true"] { display: none; }
+}
